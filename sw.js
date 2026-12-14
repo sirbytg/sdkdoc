@@ -32,23 +32,37 @@ function differs(a, b) {
   }).catch(function () { return false; });
 }
 
-/* 同一页面在 Pages 上有两种地址（notes.html 会被 308 到 notes，根目录是 / 或 /index.html）：
-   去掉 .html、把根目录记作 /index，方便判断“是不是同一个页面” */
+/* 同一页面在 Pages 上有几种地址：notes.html 会被 308 到 notes，index.html 会被 308 到根地址。
+   查缓存时把这几种写法都找一遍，保证站内点链接不用联网 */
+function variants(url) {
+  var u = new URL(url), p = u.pathname, bare = p.replace(/\.html$/, ""), list = [url];
+  if (p === "/") {
+    list.push(u.origin + "/index.html");
+  } else {
+    if (/\/index$/.test(bare)) list.push(u.origin + bare.slice(0, -5));   // index.html → 所在目录
+    list.push(u.origin + (bare === p ? p + ".html" : bare));            // notes ↔ notes.html
+  }
+  return list;
+}
+
+/* 判断“是不是同一个页面”用：去掉 .html，根目录记作 /index */
 function norm(p) {
   p = p.replace(/\.html$/, "");
   return (p === "/" || p === "") ? "/index" : p;
-}
-function variants(url) {
-  var u = new URL(url), p = u.pathname, list = [url];
-  if (p === "/") list.push(u.origin + "/index.html");
-  else if (/\.html$/.test(p)) list.push(u.origin + p.slice(0, -5));
-  else list.push(u.origin + p + ".html");
-  return list;
 }
 
 /* 跟着 308 跳过来的响应不直接存，重新包成干净的 200 */
 function storable(res) {
   return new Response(res.clone().body, { status: 200, statusText: "OK", headers: res.headers });
+}
+
+/* 存进缓存：请求时的地址存一份；如果中间被跳转过，最终地址也存一份 */
+function save(req, res) {
+  return caches.open(CACHE).then(function (c) {
+    return c.put(req, storable(res)).then(function () {
+      return res.redirected ? c.put(res.url, storable(res)) : null;
+    });
+  });
 }
 
 function updated(path) {
@@ -79,7 +93,7 @@ self.addEventListener("fetch", function (e) {
     var found = [];
     return Promise.all(variants(req.url).map(function (u) {
       return c.match(u, { ignoreVary: true }).then(function (m) { if (m) found.push(m); });
-    })).then(function () { return found[0] || null; });   // 两种地址哪边有缓存就用哪边
+    })).then(function () { return found[0] || null; });   // 几种地址哪边有缓存就用哪边
   });
 
   // 背景：拉最新和缓存比一下；不一致就写进缓存并提示页面
@@ -89,14 +103,18 @@ self.addEventListener("fetch", function (e) {
     var served = cached ? cached.clone() : null;   // cached 的正文要交给页面，比对前先留一份
     return fetch(fresh).then(function (res) {
       if (!res || !res.ok || res.type !== "basic") return cached || res;
-      if (!served) {   // 第一次见这个地址：直接存下来
-        return caches.open(CACHE).then(function (c) { return c.put(req, storable(res)); })
-          .then(function () { return res; });
+      if (!served) {
+        // 第一次见这个地址：存下来。跟着跳转拿回来的响应不能直接交给页面导航
+        //（浏览器会判成错误），改回一个跳转，让浏览器自己走一步，下一步就从缓存出
+        var hop = null;
+        if (res.redirected) {
+          try { hop = Response.redirect(res.url, 302); } catch (err) { hop = null; }
+        }
+        return save(req, res).then(function () { return hop || res; });
       }
       return differs(served, res).then(function (changed) {
         if (!changed) return res;
-        return caches.open(CACHE).then(function (c) { return c.put(req, storable(res)); })
-          .then(function () { updated(path); return res; });
+        return save(req, res).then(function () { updated(path); return res; });
       });
     }).catch(function () { return cached; });
   });
