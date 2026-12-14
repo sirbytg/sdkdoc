@@ -59,7 +59,9 @@
   /* ---------- 导航高亮 ---------- */
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".links a"));
   var targets = navLinks.map(function (a) {
-    return document.querySelector(a.getAttribute("href"));
+    var href = a.getAttribute("href") || "";
+    if (href.charAt(0) !== "#") return null;   // 外链/跨页链接不参与高亮
+    try { return document.querySelector(href); } catch (e) { return null; }
   });
 
   function highlight() {

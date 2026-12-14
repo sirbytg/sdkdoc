@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>折腾笔记 · 免费资源清单 | 画风</title>
+<meta name="description" content="画风整理的免费资源笔记：国内不绑卡的免费大模型 API、免费云主机、免费域名与托管，以及踩过的坑。">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* ---------- 笔记页专用 ---------- */
+  .nav-lite{display:flex;gap:20px;font-size:.95rem;color:var(--ink-2)}
+  .nav-lite a{position:relative;padding:4px 0;transition:color .2s}
+  .nav-lite a:hover,.nav-lite a.on{color:var(--ink)}
+  .nav-lite a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
+  @media (max-width:760px){.nav-lite{display:none}}
+
+  .n-hero{padding:72px 0 8px;max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px}
+  .n-hero .eyebrow{font-size:.76rem;letter-spacing:.24em;color:var(--ink-3);font-weight:600;margin-bottom:14px}
+  .n-hero h1{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:800;letter-spacing:-.02em}
+  .n-hero .sub{margin-top:14px;color:var(--ink-2);font-size:1rem;max-width:34em}
+  .n-meta{margin-top:20px;display:flex;flex-wrap:wrap;gap:8px}
+  .n-meta span{font-size:.76rem;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--card)}
+
+  .g-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}
+  .g-head h2{font-size:1.18rem;font-weight:750;letter-spacing:-.01em}
+  .g-head em{font-style:normal;font-size:.74rem;color:var(--ink-3);font-family:var(--mono)}
+
+  .lst{display:grid;gap:10px}
+  .it{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .22s ease,border-color .22s
+  }
+  .it:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--ring)}
+  .it-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .it-h h3{font-size:1rem;font-weight:700;letter-spacing:-.01em}
+  .tag{font-size:.7rem;line-height:1;padding:4px 8px;border-radius:999px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+  .tag.ok{color:#0d6b46;background:rgba(22,163,110,.12);border:1px solid rgba(22,163,110,.22)}
+  .tag.todo{color:#8a5a00;background:rgba(214,158,46,.14);border:1px solid rgba(214,158,46,.26)}
+  .tag.warn{color:#a12a2a;background:rgba(214,74,74,.12);border:1px solid rgba(214,74,74,.24)}
+  html[data-theme="dark"] .tag.ok{color:#7ee0b0;background:rgba(63,209,200,.12);border-color:rgba(63,209,200,.24)}
+  html[data-theme="dark"] .tag.todo{color:#f0c36a;background:rgba(240,195,106,.12);border-color:rgba(240,195,106,.22)}
+  html[data-theme="dark"] .tag.warn{color:#ff9c9c;background:rgba(255,120,120,.12);border-color:rgba(255,120,120,.22)}
+  .it-q{margin-top:7px;font-size:.92rem;color:var(--accent);font-weight:600}
+  html[data-theme="dark"] .it-q{color:var(--accent)}
+  .it-n{margin-top:6px;font-size:.88rem;color:var(--ink-2);line-height:1.7}
+  .it-n code{font-family:var(--mono);font-size:.84em;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+
+  .risk{background:var(--card);border:1px solid var(--line);border-left:3px solid #d64a4a;border-radius:12px;padding:16px 18px}
+  .risk ol{margin:0;padding-left:20px;display:grid;gap:9px}
+  .risk li{font-size:.9rem;color:var(--ink-2);line-height:1.7}
+  .risk b{color:var(--ink)}
+
+  .back{display:inline-flex;align-items:center;gap:7px;margin-top:26px;font-size:.9rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);transition:.2s}
+  .back:hover{color:var(--ink);border-color:var(--ring);transform:translateX(-2px)}
+</style>
+</head>
+<body>
+
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">画</span><span class="brand-name">画风</span></a>
+    <nav class="nav-lite">
+      <a href="index.html">主页</a>
+      <a href="notes.html" class="on">折腾笔记</a>
+      <a href="index.html#contact">联系我</a>
+    </nav>
+    <button class="theme" id="themeBtn" type="button" aria-label="切换深浅色">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.7 8.7 0 1 0 10.9 10.9Z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="n-hero">
+    <p class="eyebrow">NOTES · 白嫖清单</p>
+    <h1>折腾笔记</h1>
+    <p class="sub">我试过的免费额度、免费域名、免费云主机，以及哪些地方真的会咬人。都是国内能上手、不用绑信用卡的那种。</p>
+    <div class="n-meta">
+      <span>最后更新 2026.12.14</span>
+      <span>共 20 条资源</span>
+      <span>状态会变，用前自己核对</span>
+    </div>
+  </section>
+
+  <!-- 01 免费大模型 API -->
+  <section class="sec reveal" id="api">
+    <div class="sec-head"><span class="num">01</span><h2>免费大模型 API</h2><span class="line"></span></div>
+    <p class="g-head"><em>国内直连 · 不用信用卡（但基本都要实名）</em></p>
+    <div class="lst">
+
+      <article class="it">
+        <div class="it-h"><h3>腾讯云 TokenHub</h3><span class="tag ok">已领</span></div>
+        <p class="it-q">每个语言模型 100 万 token，有效期 1 年</p>
+        <p class="it-n">一个 Key 走 OpenAI 兼容协议，能调 DeepSeek-V4.1-Flash、混元、GLM、Kimi、MiniMax 等。实名但不用信用卡，<b>不开后付费，额度用完自动停、不扣钱</b>。活动到 2026-12-31。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>智谱 GLM-Flash</h3><span class="tag ok">长期免费</span></div>
+        <p class="it-q">Flash 系列模型免费调用</p>
+        <p class="it-n">手机号注册即可，是我现在的默认备胎。响应快，日常问答、写小脚本够用。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>魔搭 ModelScope</h3><span class="tag ok">每日刷新</span></div>
+        <p class="it-q">每天 2000 次调用，零点重置</p>
+        <p class="it-n">开源模型最全，Qwen、DeepSeek 系都有。适合拿来做对比测试，缺点是单次限流比较紧。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>阿里云百炼</h3><span class="tag warn">记得开用完即停</span></div>
+        <p class="it-q">新用户每个模型 100 万 token，90 天</p>
+        <p class="it-n">要实名，且额度只在<b>北京地域</b>生效。免费额度只抵推理 token，不抵其它费用——不设「用完即停」就是等着被按量扣费。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>腾讯混元 Hunyuan-Lite</h3><span class="tag ok">长期免费</span></div>
+        <p class="it-q">Lite 档长期免费</p>
+        <p class="it-n">轻量任务、批量处理文本时用它，不心疼。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>讯飞星火 Spark Lite</h3><span class="tag ok">免费档</span></div>
+        <p class="it-q">Lite 版本免费</p>
+        <p class="it-n">手机号注册。上下文偏短，长文总结不太行。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>硅基流动 SiliconFlow</h3><span class="tag todo">部分要刷脸</span></div>
+        <p class="it-q">9B 以下开源模型有免费档</p>
+        <p class="it-n">模型推理速度快，但免费档排队明显，高峰期要等。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>火山方舟「安心体验」</h3><span class="tag warn">续用要实名</span></div>
+        <p class="it-q">每个模型 50 万 token</p>
+        <p class="it-n">豆包系模型都在这。同样要在额度用完前打开「用完即停」，否则转按量计费。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>有道龙虾 LobsterAI</h3><span class="tag todo">积分制</span></div>
+        <p class="it-q">新用户 250+ 积分（14 天）＋每日登录 100 积分（30 天）</p>
+        <p class="it-n">跑 DeepSeek V4.1 Flash，4 路并发、80K+ 上下文。实测首字延迟 0.5～0.7 秒，速度不慢。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>讯飞 Loomy</h3><span class="tag todo">积分制</span></div>
+        <p class="it-q">每日签到 5000 积分，12 小时刷新</p>
+        <p class="it-n">覆盖 V4.1 Flash、Qwen3.8 Flash、GLM5.3 Flash 等 1M 上下文模型，适合先试再决定充不充钱。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>TokenRouter</h3><span class="tag todo">备用</span></div>
+        <p class="it-q">V4.1 Flash 免费档 $0 / 1M tokens</p>
+        <p class="it-n">兼容 OpenAI 和 Codex 协议，承诺零数据留存。免费档是动态限流，当兜底用，别指望稳定。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 02 云主机 -->
+  <section class="sec reveal" id="cloud">
+    <div class="sec-head"><span class="num">02</span><h2>免费云主机</h2><span class="line"></span></div>
+    <p class="g-head"><em>先说结论：这一块免费的最不靠谱</em></p>
+    <div class="lst">
+
+      <article class="it">
+        <div class="it-h"><h3>Prized</h3><span class="tag warn">额度可能不到账</span></div>
+        <p class="it-q">新账号 $30 额度，不绑卡（prized.dev）</p>
+        <p class="it-n">
+          按小时计费、休眠只收存储。最便宜的 Nano 是 2 核 2G / 40G 盘，折合 $10 一个月，$30 够开三个多月。
+          <b>三个坑</b>：① 没有公网 IP，做网站得套 Cloudflare Tunnel；② 没有显卡，GPU 要 $2.88/小时且必须付费计划，建模渲染想都别想；③ 有博主实测两次注册额度都没到账。
+        </p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>免费主机的通用套路</h3><span class="tag warn">认准这些信号</span></div>
+        <p class="it-q">"送 N 美元""永久免费"这类说法</p>
+        <p class="it-n">凡是先用"注册就送"把你勾进去、再让你充点钱激活的，八成是漏斗。真要试，就用临时邮箱、零充值，跑通再说。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 03 域名与托管 -->
+  <section class="sec reveal" id="domain">
+    <div class="sec-head"><span class="num">03</span><h2>域名与托管</h2><span class="line"></span></div>
+    <p class="g-head"><em>这个站现在用的就是这一套，零成本</em></p>
+    <div class="lst">
+
+      <article class="it">
+        <div class="it-h"><h3>DigitalPlat</h3><span class="tag ok">在用</span></div>
+        <p class="it-q">免费二级域名，后缀有 dpdns.org 等</p>
+        <p class="it-n">现在这个站的域名就从这儿来。可以完全托管到 Cloudflare，改 NS 后自己管解析。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>DNSHE</h3><span class="tag todo">备用</span></div>
+        <p class="it-q">免费二级域名，有效期 1 年，到期前 180 天可免费续</p>
+        <p class="it-n">
+          后缀一堆可选：de5.net、cc.cd、new.tg、ccwu.cc、bbrookt.com…<b>优先选正经后缀</b>——bbrookt.com &gt; new.tg &gt; ddns.ge，小国的 .cd 类直接跳过，随时可能被收回。
+        </p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>Cloudflare Pages</h3><span class="tag ok">在用</span></div>
+        <p class="it-q">静态托管免费：请求不限，单文件上限 25 MiB</p>
+        <p class="it-n">每月约 500 次构建、100 个自定义域名。推仓库就自动部署，改完十几秒就上线。开源项目还能申请 Pro 版。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>Cloudflare Email Routing</h3><span class="tag todo">只收不发</span></div>
+        <p class="it-q">自定义域名邮箱，免费、地址数量不限</p>
+        <p class="it-n">一条 MX 记录，把 <code>任意名字@你的域名</code> 全部转发到 QQ / Gmail。比小厂免费域名邮箱稳得多——那些还有跑路风险。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>Cloudflare Drop</h3><span class="tag todo">临时用</span></div>
+        <p class="it-q">临时静态页托管，不卖域名</p>
+        <p class="it-n">适合发个单页给朋友看，长期站点还是放 Pages。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 04 工具 -->
+  <section class="sec reveal" id="tools">
+    <div class="sec-head"><span class="num">04</span><h2>顺手的小工具</h2><span class="line"></span></div>
+    <div class="lst">
+
+      <article class="it">
+        <div class="it-h"><h3>Watt Toolkit</h3><span class="tag todo">开源</span></div>
+        <p class="it-q">原名 Steam++，本地加速 Steam 社区、GitHub 等</p>
+        <p class="it-n">只加速它内置的域名列表，对普通网页无效。<b>只从 GitHub 官方仓库下载</b>，第三方打包站的都是改过的。</p>
+      </article>
+
+      <article class="it">
+        <div class="it-h"><h3>鱼皮 AI 导航</h3><span class="tag todo">查渠道</span></div>
+        <p class="it-q">ai.codefather.cn</p>
+        <p class="it-n">能筛"国内直连""不用绑卡"，收录 50+ 官方来源。找免费额度时比乱搜强，但信息有时滞后，进官网自己再看一眼。</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- 05 避坑 -->
+  <section class="sec reveal" id="risk">
+    <div class="sec-head"><span class="num">05</span><h2>踩过的坑</h2><span class="line"></span></div>
+    <div class="risk">
+      <ol>
+        <li><b>免费额度用完不会自动停。</b>百炼、方舟这类，一定先去控制台打开「用完即停”，不然超了就从余额里扣。</li>
+        <li><b><code>pages.dev</code> 国内打不开是常态。</b>不是你的站坏了——是 DNS 被污染加上没有国内节点。绑自己的域名能缓解，但流量还是走 Cloudflare 共享 IP，首屏 1 秒多算正常。</li>
+        <li><b>免费二级域不能备案，也不属于你。</b>域名注册方随时可能收回或改规则，别把长期的东西押在上面。</li>
+        <li><b>用免费域名邮箱注册主账号有风险。</b>收验证码可以，Apple ID、银行这类别碰。</li>
+        <li><b>令牌只给最小权限。</b>给 GitHub 的 token 限定单个仓库、只读写的 Contents 权限、设 7 天到期，用完立刻 Revoke。</li>
+        <li><b>"送 N 美元"的云主机，先别充钱。</b>注册完先去账单页确认额度到底有没有进账，没到就是没到。</li>
+      </ol>
+    </div>
+    <a class="back" href="index.html">← 回主页</a>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <span>© 2026 画风</span>
+  <span class="dot">·</span>
+  <span>用 HTML 和 CSS 手写</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">已复制</div>
+
+<script src="script.js"></script>
+</body>
+</html>
