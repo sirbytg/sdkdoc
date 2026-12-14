@@ -268,34 +268,6 @@ html[data-theme="dark"] .btn.main{color:#0a0d12;font-weight:700}
 .what h3{font-size:16px;font-weight:700;margin-bottom:5px}
 .what p{font-size:14.5px;color:var(--ink-2)}
 
-/* ---------- 联系 ---------- */
-.contact{padding:28px}
-.contact-lead{font-size:15.5px;color:var(--ink-2);margin-bottom:20px}
-.mail-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.mail{
-  font-family:var(--mono);font-size:15px;color:var(--accent);
-  border-bottom:1px solid color-mix(in srgb,var(--accent) 40%,transparent);
-  padding-bottom:2px;transition:opacity .2s;
-}
-.mail:hover{opacity:.75}
-.copy{
-  font:inherit;font-size:12.5px;padding:5px 12px;border-radius:8px;cursor:pointer;
-  border:1px solid var(--line);background:var(--card);color:var(--ink-2);transition:.2s;
-}
-.copy:hover{color:var(--accent);border-color:var(--ring)}
-.socials{display:flex;gap:10px;margin-top:22px}
-.socials a{
-  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
-  border:1px solid var(--line);background:var(--card);color:var(--ink-2);
-  transition:transform .2s ease,color .2s ease,background .2s ease,box-shadow .2s ease;
-}
-.socials a:hover{
-  transform:translateY(-3px);color:#fff;
-  background:linear-gradient(140deg,var(--accent),var(--accent-2));
-  border-color:transparent;box-shadow:0 12px 24px -12px var(--ring);
-}
-.socials svg{width:20px;height:20px;fill:currentColor}
-
 /* ---------- 页脚 ---------- */
 .foot{
   max-width:var(--maxw);margin:0 auto;padding:56px 22px 64px;
@@ -674,7 +646,15 @@ mstsc /v:localhost:3390</pre>
       }
     });
   }
+
+  /* ---------- 离线缓存：二次访问直出 ---------- */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
 })();
+
 </script>
 </body>
 </html>
