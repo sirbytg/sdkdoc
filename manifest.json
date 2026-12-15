@@ -1,0 +1,19 @@
+{
+  "name": "画风 · 编程与 AI 学习",
+  "short_name": "画风",
+  "description": "免费大模型 API 速查、踩过的坑、建站路线图，以及折腾笔记。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#090e16",
+  "theme_color": "#090e16",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 # 安全响应头 · Cloudflare Pages 自动读取根目录 _headers
-# 说明：页面样式与脚本全部内联，所以 script/style 保留 'unsafe-inline'；
+# 说明：script/style 保留 'unsafe-inline'，页面里仍有内联样式与脚本；
 #       除此之外不允许任何外部来源，站点本身也不引第三方资源。
+#       注：新增页面引用的 /assets/base.css 与 /assets/site.js 是同源文件，
+#       被 'self' 覆盖，不需要额外放开任何来源。
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains

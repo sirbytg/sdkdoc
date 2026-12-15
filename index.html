@@ -200,6 +200,9 @@ html[data-theme="dark"] .card:hover{border-color:#42608a;box-shadow:0 12px 30px 
 html[data-theme="dark"] .ico{background:rgba(100,156,245,.11);color:#8db4ff}
 html[data-theme="dark"] .code{background:#0b1220;border-color:var(--line)}
 html[data-theme="dark"] .timeline li::before{background:var(--bg)}
+
+/* 代码块内长行不撑破容器：让 pre 里的 code 变成块级，继承 pre 的横向滚动 */
+pre code{display:block;min-width:0;max-width:100%}
 </style>
 <script>
 /* 渲染前先定好主题：新版默认深色，用户手动选择后仍记住选择 */
@@ -250,6 +253,9 @@ try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t=
   <a href="#ai">AI 学习</a>
   <a href="#about">关于我</a>
   <a href="notes">免费资源 ↗</a>
+  <a href="api">API 速查 ↗</a>
+  <a href="risk">踩过的坑 ↗</a>
+  <a href="road">建站路线 ↗</a>
 </nav>
   <section class="sec reveal" id="work">
     <div class="sec-head"><span class="num">01</span><h2>我在做什么</h2><span class="line"></span></div>

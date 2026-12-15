@@ -1,0 +1,8 @@
+# 画风 · https://sdjckjsd.dpdns.org/
+User-agent: *
+Allow: /
+
+# 这些是站内工具页，对收录没价值
+Disallow: /404.html
+
+Sitemap: https://sdjckjsd.dpdns.org/sitemap.xml

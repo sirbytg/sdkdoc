@@ -182,6 +182,9 @@ html[data-theme="dark"] .it{background:var(--card);border-color:var(--line);box-
 html[data-theme="dark"] .it:hover{border-color:#42608a;box-shadow:0 12px 30px rgba(0,0,0,.23)}
 html[data-theme="dark"] .it-n code{background:#0b1220;border-color:var(--line)}
 html[data-theme="dark"] .risk{background:#151a27;border-color:#2a3244;border-left-color:#e97979}
+
+/* 代码块内长行不撑破容器：让 pre 里的 code 变成块级，继承 pre 的横向滚动 */
+pre code{display:block;min-width:0;max-width:100%}
 </style>
 <script>
 /* 渲染前先定好主题：新版默认深色，用户手动选择后仍记住选择 */
@@ -195,6 +198,9 @@ try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t=
     <nav class="nav-lite" aria-label="站内导航">
       <a href="./">主页</a>
       <a href="notes" class="on">折腾笔记</a>
+      <a href="api">API 速查</a>
+      <a href="risk">踩过的坑</a>
+      <a href="road">建站路线</a>
     </nav>
     <button class="theme" id="themeBtn" type="button" aria-label="切换深浅色">
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
