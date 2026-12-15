@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>折腾笔记 · 免费资源清单 | 画风</title>
 <meta name="description" content="画风整理的免费资源笔记：国内不绑卡的免费大模型 API、免费云主机、免费域名与托管，以及踩过的坑。">
-<meta name="theme-color" content="#f6f8fc">
+<meta name="theme-color" content="#090e16">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="画风">
 <meta property="og:title" content="折腾笔记 · 免费资源清单 | 画风">
@@ -153,9 +153,39 @@ html[data-theme="dark"] .it-q{color:var(--accent)}
 .n-hero::after{content:"";position:absolute;right:7%;top:-64px;width:230px;height:230px;border:1px solid rgba(255,255,255,.18);border-radius:24px;transform:rotate(18deg);pointer-events:none}
 .n-hero .n-inner{z-index:1}
 </style>
+<style>
+/* ---------- 完整深色模式：与首页统一的深夜蓝视觉 ---------- */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#090e16;--bg-2:#101827;--card:#111a29;
+  --ink:#eef3fb;--ink-2:#a7b4c7;--ink-3:#7b8aa0;
+  --line:#223047;--accent:#78a9ff;--accent-2:#78a9ff;--accent-3:#78a9ff;
+  --accent-soft:rgba(100,156,245,.12);--ring:rgba(120,169,255,.42);
+}
+html[data-theme="dark"] body{background:var(--bg)}
+html[data-theme="dark"] .top{background:rgba(9,14,22,.92);border-bottom-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-theme="dark"] .theme{background:#111a29;border-color:var(--line)}
+html[data-theme="dark"] .n-hero{
+  background:
+    radial-gradient(circle at 80% 12%,rgba(66,123,220,.19),transparent 34%),
+    linear-gradient(135deg,#111b2d 0%,#0c1422 58%,#101a2b 100%);
+  border-bottom:1px solid var(--line);
+}
+html[data-theme="dark"] .n-hero::after{border-color:rgba(133,174,244,.13)}
+html[data-theme="dark"] .n-hero .eyebrow{color:#8ca2c2}
+html[data-theme="dark"] .n-hero .sub{color:#b1bfd2}
+html[data-theme="dark"] .n-meta span{color:#b7c7dc;background:rgba(120,169,255,.08);border-color:#304563}
+html[data-theme="dark"] .n-jump a{background:#142137;color:#c9dbfb;border:1px solid #2b4060}
+html[data-theme="dark"] .n-jump a span{color:#8295b2}
+html[data-theme="dark"] .n-jump a:hover{color:#fff;border-color:#5277aa;background:#192945}
+html[data-theme="dark"] .it{background:var(--card);border-color:var(--line);box-shadow:0 8px 26px rgba(0,0,0,.12)}
+html[data-theme="dark"] .it:hover{border-color:#42608a;box-shadow:0 12px 30px rgba(0,0,0,.23)}
+html[data-theme="dark"] .it-n code{background:#0b1220;border-color:var(--line)}
+html[data-theme="dark"] .risk{background:#151a27;border-color:#2a3244;border-left-color:#e97979}
+</style>
 <script>
-/* 渲染前先定好主题，深色模式不闪白屏；js 类配合样式：脚本没跑起来时区块照样显示 */
-try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0f141c":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
+/* 渲染前先定好主题：新版默认深色，用户手动选择后仍记住选择 */
+try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#090e16":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
 </script>
 </head>
 <body>
@@ -345,13 +375,13 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
   "use strict";
 
   var root = document.documentElement;
-  var KEY = "huafeng-theme";
+  var KEY = "huafeng-theme-v2";
   var meta = document.querySelector('meta[name="theme-color"]');
 
   /* ---------- 深浅色（首屏主题已在 <head> 里先设好，这里只管同步和切换） ---------- */
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    if (meta) meta.setAttribute("content", t === "dark" ? "#0a0c10" : "#f6f7f9");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#090e16" : "#f6f8fc");
     try { localStorage.setItem(KEY, t); } catch (e) {}
   }
   applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
