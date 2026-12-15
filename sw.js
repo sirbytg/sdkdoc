@@ -1,7 +1,7 @@
 /* 画风 · 站点离线缓存
    策略：有缓存先直出（秒开），后台拉最新；内容确实变了就通知页面提示“点击刷新”
    断网或请求失败时回退到缓存。改版后把 VERSION 改一下即可清空旧缓存 */
-var VERSION = "huafeng-2026-12-15-3";
+var VERSION = "huafeng-2026-12-15-4";
 var CACHE = VERSION;
 var SHELL = ["./", "./notes"];    // 装好后顺手预缓存；写不带 .html 的地址，Pages 上不会再被跳转
 var pending = null;              // 最近一次发现的更新 { path, t }
