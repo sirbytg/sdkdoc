@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>折腾笔记 · 免费资源清单 | 画风</title>
 <meta name="description" content="画风整理的免费资源笔记：国内不绑卡的免费大模型 API、免费云主机、免费域名与托管，以及踩过的坑。">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="画风">
 <meta property="og:title" content="折腾笔记 · 免费资源清单 | 画风">
@@ -54,17 +54,76 @@
   .risk b{color:var(--ink)}
   .back{display:inline-flex;align-items:center;gap:7px;margin-top:26px;font-size:.9rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:8px 16px;background:var(--card);transition:.2s}
   .back:hover{color:var(--ink);border-color:var(--ring);transform:translateX(-2px)}
+<style>
+/* ---------- Apple / 华为 风格统一 + 笔记页排版优化 ---------- */
+:root{--bg:#ffffff;--bg-2:#f5f5f7;--card:#ffffff;--ink:#1d1d1f;--ink-2:#6e6e73;--ink-3:#86868b;--line:rgba(0,0,0,.10);--accent:#0071e3;--accent-2:#0071e3;--accent-3:#0071e3;--accent-soft:rgba(0,113,227,.08);--shadow-sm:none;--shadow-md:none;--ring:rgba(0,113,227,.32);--radius:16px;--maxw:900px}
+html[data-theme="dark"]{--bg:#000000;--bg-2:#161617;--card:#161617;--ink:#f5f5f7;--ink-2:#a1a1a6;--ink-3:#86868b;--line:rgba(255,255,255,.12);--accent:#2997ff;--accent-2:#2997ff;--accent-3:#2997ff;--accent-soft:rgba(41,151,255,.12);--ring:rgba(41,151,255,.32)}
+.blobs{display:none!important}
+.brand-mark{display:none!important}
+.brand{font-weight:600}
+.brand-name{display:inline!important;letter-spacing:.02em}
+.top-inner{height:56px}
+.nav-lite{font-size:13.5px}
+.nav-lite a{color:var(--ink-2)}
+.nav-lite a.on{color:var(--ink);font-weight:600}
+.nav-lite a.on::after{display:none}
+.theme{width:34px;height:34px;border-radius:50%;background:transparent}
+.n-hero{padding-top:88px}
+.n-hero h1{font-size:clamp(2.2rem,6vw,3.1rem);font-weight:700;letter-spacing:-.035em}
+.n-hero .sub{font-size:1.02rem;line-height:1.72;max-width:36em}
+.n-meta span{font-size:.74rem;padding:4px 12px;color:var(--ink-3)}
+.n-jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.n-jump a{display:inline-flex;align-items:center;gap:7px;font-size:.8rem;color:var(--ink-2);border:1px solid var(--line);border-radius:999px;padding:6px 13px;transition:color .18s,border-color .18s}
+.n-jump a:hover{color:var(--ink);border-color:rgba(0,0,0,.28)}
+.n-jump a span{font-family:var(--mono);font-size:.68rem;color:var(--ink-3)}
+.sec{padding:56px 22px 8px;scroll-margin-top:76px}
+.sec-head{margin-bottom:18px}
+.sec-head .num{color:var(--ink-3);font-size:11.5px}
+.sec-head h2{font-size:22px;font-weight:700}
+.g-head{margin:-6px 0 16px}
+.g-head em{font-size:.72rem;color:var(--ink-3)}
+.lst{gap:12px}
+.it{padding:18px 20px;border-radius:16px;box-shadow:none}
+.it:hover{transform:none;box-shadow:none;border-color:rgba(0,0,0,.26)}
+html[data-theme="dark"] .it:hover{border-color:rgba(255,255,255,.3)}
+.it-h{gap:12px}
+.it-h h3{font-size:1.02rem;font-weight:600}
+.it-h .tag{margin-left:auto}
+.tag{font-size:.68rem;padding:3px 9px;font-weight:500;letter-spacing:0;border-radius:999px}
+.tag.ok{color:#0a7d4b;background:rgba(10,125,75,.07);border-color:rgba(10,125,75,.18)}
+.tag.todo{color:#8a5a00;background:rgba(178,120,0,.07);border-color:rgba(178,120,0,.18)}
+.tag.warn{color:#b3261e;background:rgba(179,38,30,.07);border-color:rgba(179,38,30,.18)}
+html[data-theme="dark"] .tag.ok{color:#5fdc9f;background:rgba(95,220,159,.10);border-color:rgba(95,220,159,.20)}
+html[data-theme="dark"] .tag.todo{color:#e8c06a;background:rgba(232,192,106,.10);border-color:rgba(232,192,106,.20)}
+html[data-theme="dark"] .tag.warn{color:#ff8f88;background:rgba(255,143,136,.10);border-color:rgba(255,143,136,.20)}
+.it-q{margin-top:8px;font-size:.9rem;font-weight:600;color:var(--ink)}
+.it-n{margin-top:6px;font-size:.9rem;color:var(--ink-2);line-height:1.75}
+.risk{border-left-width:2px;border-radius:14px;padding:18px 20px}
+.risk li{font-size:.92rem}
+.back{margin-top:30px;font-size:.86rem;padding:9px 18px}
+.back:hover{transform:none;border-color:rgba(0,0,0,.3)}
+.foot{border-top:1px solid var(--line);margin-top:44px;padding-top:28px}
+@media (max-width:760px){.n-hero{padding-top:56px}.sec{padding:44px 18px 6px}.it{padding:16px 16px}.it-h .tag{margin-left:0}}
+</style></style>
+<style>
+/* 顶栏排布再收一下：导航靠右，切换按钮留出呼吸 */
+.nav-lite{margin-left:auto}
+.theme{margin-left:14px}
+.it-q{margin-top:6px}
+</style>
+<style>
+/* 深色下摘要也用正文色，别抢标题 */
+html[data-theme="dark"] .it-q{color:var(--ink)}
 </style>
 <script>
 /* 渲染前先定好主题，深色模式不闪白屏；js 类配合样式：脚本没跑起来时区块照样显示 */
-try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0a0c10":"#f6f7f9"}catch(e){}document.documentElement.className+=" js";
+try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#000000":"#ffffff"}catch(e){}document.documentElement.className+=" js";
 </script>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="top">
   <div class="top-inner">
-    <a class="brand" href="./"><span class="brand-mark">画</span><span class="brand-name">画风</span></a>
+    <a class="brand" href="./"><span class="brand-name">画风</span></a>
     <nav class="nav-lite" aria-label="站内导航">
       <a href="./">主页</a>
       <a href="notes" class="on">折腾笔记</a>
@@ -85,6 +144,13 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
       <span>共 20 条资源</span>
       <span>状态会变，用前自己核对</span>
     </div>
+    <nav class="n-jump" aria-label="分类快捷跳转">
+      <a href="#api">大模型 API <span>11</span></a>
+      <a href="#cloud">免费云主机 <span>2</span></a>
+      <a href="#domain">域名与托管 <span>5</span></a>
+      <a href="#tools">顺手小工具 <span>2</span></a>
+      <a href="#risk">踩过的坑</a>
+    </nav>
   </section>
   <section class="sec reveal" id="api">
     <div class="sec-head"><span class="num">01</span><h2>免费大模型 API</h2><span class="line"></span></div>
@@ -232,7 +298,7 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
 <footer class="foot">
   <span>© 2026 画风</span>
   <span class="dot">·</span>
-  <span>用 HTML 和 CSS 手写</span>
+  <span>用 HTML 和 CSS AI编写</span>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
