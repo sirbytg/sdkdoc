@@ -3,7 +3,7 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "huafeng-speed-v6";
+var VERSION = "huafeng-speed-v7";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var PAGES = ["./", "./notes", "./api", "./risk", "./road", "/404.html"];
@@ -61,6 +61,24 @@ self.addEventListener("fetch", function (e) {
   if (req.headers.get("range")) return;
 
   var url = key(req.url);
+
+  /* 页面本身（HTML）：永远先要网络的新版，改版立刻生效；
+     只有彻底断网、连不上时才退回缓存，绝不拿旧页面冒充新版。 */
+  if (req.mode === "navigate") {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.ok && res.type === "basic") save(url, res.clone());
+        return res;
+      }).catch(function () {
+        return caches.open(CACHE).then(function (c) {
+          return c.match(url, { ignoreVary: true });
+        }).then(function (hit) {
+          return hit || fetch(req);
+        });
+      })
+    );
+    return;
+  }
 
   e.respondWith(caches.open(CACHE).then(function (c) {
     return c.match(url, { ignoreVary: true }).then(function (hit) {

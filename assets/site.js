@@ -125,7 +125,7 @@
           navigator.serviceWorker.controller.postMessage({ type: "hf-hello", path: location.pathname, since: since });
         }
       };
-      navigator.serviceWorker.register("sw.js").then(hello, function () {}).catch(function () {});
+      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(hello, function () {}).catch(function () {});
     });
     navigator.serviceWorker.addEventListener("message", function (e) {
       if (e.data && e.data.type === "hf-updated") {
