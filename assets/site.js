@@ -82,6 +82,13 @@
     window.addEventListener("load", sweep);
   }
 
+  /* ---------- 兜底：动画没触发也要显示，绝不留白 ---------- */
+  setTimeout(function () {
+    [].slice.call(document.querySelectorAll(".reveal:not(.in)")).forEach(function (el) {
+      el.classList.add("in", "pre");
+    });
+  }, 2500);
+
   /* ---------- 提示条（可点击的才接收鼠标事件） ---------- */
   var toast = document.getElementById("toast");
   var toastTimer = null;
