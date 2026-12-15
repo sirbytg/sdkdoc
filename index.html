@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>画风・编程与 AI 学习</title>
 <meta name="description" content="画风的个人主页：在济南做电商客服，业余折腾网站和 AI，顺手记下能直接用的技术技巧。">
-<meta name="theme-color" content="#f6f7f9">
+<meta name="theme-color" content="#f6f8fc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="画风">
 <meta property="og:title" content="画风 · 个人主页">
@@ -80,13 +80,105 @@
   .more-link{color:var(--accent);border-bottom-color:transparent}
   .more-link:hover{border-bottom-color:var(--accent)}
 </style>
+<style>
+/* ---------- 参考鱼皮 AI 导航：内容平台的信息架构与蓝色体系 ---------- */
+:root{
+  --bg:#f6f8fc;--bg-2:#eef3fa;--card:#ffffff;
+  --ink:#1f2937;--ink-2:#6b7280;--ink-3:#9ca3af;
+  --line:#e8ecf3;
+  --accent:#1777ff;--accent-2:#1777ff;--accent-3:#1777ff;
+  --accent-soft:#eaf1ff;--ring:rgba(23,119,255,.3);
+  --radius:12px;--maxw:1160px;
+}
+html[data-theme="dark"]{
+  --bg:#0f141c;--bg-2:#161d28;--card:#1a212c;
+  --ink:#e7ecf3;--ink-2:#a5b0bd;--ink-3:#7c8796;
+  --line:#28303d;
+  --accent:#5c9dff;--accent-2:#5c9dff;--accent-3:#5c9dff;
+  --accent-soft:#1d2c43;--ring:rgba(92,157,255,.3);
+}
+body{line-height:1.7}
+.top{background:var(--card);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.top-inner{height:60px;gap:20px}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:0}
+.links a{font-size:14px;padding:7px 12px;border-radius:6px;color:var(--ink-2)}
+.links a:hover{color:var(--accent);background:var(--accent-soft)}
+.links a.on{color:var(--accent);font-weight:600}
+.theme{background:var(--card);border-radius:6px;width:34px;height:34px}
+.hero{max-width:none;margin:0;padding:0;position:relative;
+  background:linear-gradient(135deg,#1777ff 0%,#3d8bff 55%,#56b0ff 100%)}
+.hero-inner{max-width:var(--maxw);margin:0 auto;padding:56px 24px 58px;position:relative;z-index:1}
+.hero .eyebrow{color:rgba(255,255,255,.72);font-size:11px;letter-spacing:.26em;margin-bottom:16px}
+.hero h1{color:#fff;font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.hero h1 .grad{color:#fff;-webkit-text-fill-color:#fff;background:none}
+.hero .lead{color:rgba(255,255,255,.86);font-size:15px;line-height:1.8;max-width:640px;margin-top:14px}
+.hero .chips{display:none}
+.hero .cta{margin-top:26px}
+.hero .btn{border-radius:6px;font-size:14px;font-weight:500;padding:10px 22px}
+.hero .btn.main{background:#fff;color:#1777ff}
+.hero .btn.main:hover{opacity:.92}
+.hero .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
+.hero-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero-deco i{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:24px;transform:rotate(18deg)}
+.hero-deco i:nth-child(1){width:260px;height:260px;right:8%;top:-70px}
+.hero-deco i:nth-child(2){width:170px;height:170px;right:22%;bottom:-70px;border-radius:20px}
+.hero-deco i:nth-child(3){width:80px;height:80px;right:40%;top:38px;border-radius:14px;background:rgba(255,255,255,.08);border:none}
+.blobs{display:none}
+.cats{max-width:var(--maxw);margin:22px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:9px}
+.cats a{font-size:13px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
+  border-radius:6px;padding:7px 14px;transition:.18s}
+.cats a:hover{color:var(--accent);border-color:var(--accent)}
+.sec{padding:40px 24px 6px;scroll-margin-top:76px}
+.sec-head{margin-bottom:16px;gap:12px}
+.sec-head .num{display:none}
+.sec-head h2{font-size:20px;font-weight:600;letter-spacing:0;display:flex;align-items:center;gap:9px}
+.sec-head h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+.sec-head .line{display:none}
+.sec-sub{margin:0 0 16px;font-size:13px;color:var(--ink-3)}
+.grid{grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);
+  box-shadow:0 1px 2px rgba(31,41,55,.03)}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(23,119,255,.10);border-color:#cfe0fb}
+html[data-theme="dark"] .card:hover{border-color:#33506f;box-shadow:0 8px 22px rgba(0,0,0,.4)}
+.tip h3{font-size:15.5px;font-weight:600;margin-bottom:7px}
+.tip p{font-size:13.5px;line-height:1.75;color:var(--ink-2)}
+.card p{font-size:13.5px}
+.tip h3::before{display:none}
+.ico{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-bottom:12px}
+.ico svg{width:18px;height:18px}
+.code{margin-top:10px;border-radius:6px;background:var(--bg-2);border-color:var(--line);font-size:.76rem;line-height:1.7;padding:10px 12px}
+html[data-theme="dark"] .code{background:var(--bg-2);border-color:var(--line)}
+.fine{font-size:.8rem!important;line-height:1.65}
+.fine code{border-radius:4px}
+.two{grid-template-columns:1.5fr 1fr;gap:16px}
+.stat b{font-size:28px;color:var(--accent);-webkit-text-fill-color:var(--accent)}
+.timeline li{padding-bottom:22px}
+.what h3{font-size:15px}
+.what p{font-size:13.5px}
+.when{font-size:12px}
+.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:26px;font-size:12.5px;color:var(--ink-3)}
+@media (max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+  .grid{grid-template-columns:1fr}
+  .hero-inner{padding:40px 18px 42px}
+  .sec{padding:32px 18px 4px}
+  .cats{padding:0 18px;gap:7px}
+  .cats a{font-size:12px;padding:6px 11px}
+  .two{grid-template-columns:1fr}
+}
+</style>
+<style>
+/* 深色下头部主按钮的文字色盖过之前的通用规则 */
+html[data-theme="dark"] .hero .btn.main{color:#0a57c4;font-weight:600}
+</style>
 <script>
 /* 渲染前先定好主题，深色模式不闪白屏；js 类配合样式：脚本没跑起来时区块照样显示 */
-try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0a0c10":"#f6f7f9"}catch(e){}document.documentElement.className+=" js";
+try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0f141c":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
 </script>
 </head>
 <body>
-<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
 <header class="top">
   <div class="top-inner">
     <a class="brand" href="#top"><span class="brand-name">画风</span></a>
@@ -107,22 +199,29 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
   </div>
 </header>
 <main id="top">
-  <section class="hero">
-    <p class="eyebrow">HELLO, WORLD</p>
-    <h1><span class="grad">编程</span>与 AI 学习</h1>
-    <p class="lead">
-      一直在学两件事：把代码写明白，把 AI 用明白。<br>
-      学到哪记到哪，踩过的坑都留在下面。
-    </p>
-    <div class="chips">
-      <span>前端入门</span><span>JavaScript</span><span>Python</span><span>AI 工具</span><span>边学边记</span>
-    </div>
+  <section class="hero" id="top">
+  <div class="hero-deco" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="hero-inner">
+    <p class="eyebrow">编程 · AI · 免费资源</p>
+    <h1>学编程、用 AI，<span class="grad">从这里开始</span></h1>
+    <p class="lead">前端入门、Python 基础、AI 用法，还有我自己试出来的免费额度和踩过的坑。例子能直接抄，学到哪记到哪。</p>
     <div class="cta">
-      <a class="btn main" href="#code">前端入门</a>
-      <a class="btn ghost" href="#tips">实用技巧</a>
+      <a class="btn main" href="#code">学前端</a>
+      <a class="btn ghost" href="notes">免费资源笔记</a>
     </div>
-    <div class="mouse" aria-hidden="true"><span></span></div>
-  </section>
+  </div>
+</section>
+<nav class="cats" aria-label="分类导航">
+  <a href="#work">我在做什么</a>
+  <a href="#now">最近折腾</a>
+  <a href="#tips">实用技巧</a>
+  <a href="#how">建站方法</a>
+  <a href="#code">前端入门</a>
+  <a href="#py">Python 学习</a>
+  <a href="#ai">AI 学习</a>
+  <a href="#about">关于我</a>
+  <a href="notes">免费资源 ↗</a>
+</nav>
   <section class="sec reveal" id="work">
     <div class="sec-head"><span class="num">01</span><h2>我在做什么</h2><span class="line"></span></div>
     <div class="grid">
