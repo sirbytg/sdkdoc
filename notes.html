@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>折腾笔记 · 免费资源清单 | 画风</title>
 <meta name="description" content="画风整理的免费资源笔记：国内不绑卡的免费大模型 API、免费云主机、免费域名与托管，以及踩过的坑。">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#f6f8fc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="画风">
 <meta property="og:title" content="折腾笔记 · 免费资源清单 | 画风">
@@ -115,9 +115,48 @@ html[data-theme="dark"] .tag.warn{color:#ff8f88;background:rgba(255,143,136,.10)
 /* 深色下摘要也用正文色，别抢标题 */
 html[data-theme="dark"] .it-q{color:var(--ink)}
 </style>
+<style>
+/* ---------- 笔记页同步鱼皮配色体系 ---------- */
+:root{--bg:#f6f8fc;--bg-2:#eef3fa;--card:#ffffff;--ink:#1f2937;--ink-2:#6b7280;--ink-3:#9ca3af;--line:#e8ecf3;--accent:#1777ff;--accent-2:#1777ff;--accent-3:#1777ff;--accent-soft:#eaf1ff;--ring:rgba(23,119,255,.3);--radius:12px;--maxw:1000px}
+html[data-theme="dark"]{--bg:#0f141c;--bg-2:#161d28;--card:#1a212c;--ink:#e7ecf3;--ink-2:#a5b0bd;--ink-3:#7c8796;--line:#28303d;--accent:#5c9dff;--accent-2:#5c9dff;--accent-3:#5c9dff;--accent-soft:#1d2c43;--ring:rgba(92,157,255,.3)}
+.top{background:var(--card);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
+.top-inner{height:60px}
+.nav-lite a{font-size:14px}
+.nav-lite a.on{color:var(--accent);font-weight:600}
+.theme{background:var(--card);border-radius:6px;width:34px;height:34px}
+.n-hero{max-width:none;margin:0;padding:46px 24px 44px;background:linear-gradient(135deg,#1777ff,#3d8bff 55%,#56b0ff);position:relative;overflow:hidden}
+.n-hero .eyebrow{color:rgba(255,255,255,.75)}
+.n-hero h1{color:#fff;font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.01em}
+.n-hero .sub{color:rgba(255,255,255,.88);font-size:14.5px;max-width:620px}
+.n-meta span{color:rgba(255,255,255,.85);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+.n-jump a{background:#fff;color:#1f2937;border:none;font-size:13px;padding:7px 14px;border-radius:6px}
+.n-jump a span{color:#6b7280}
+.n-jump a:hover{color:#1777ff}
+.n-inner{max-width:var(--maxw);margin:0 auto;position:relative}
+.sec{padding:34px 24px 4px;scroll-margin-top:76px}
+.sec-head h2{font-size:20px;font-weight:600;display:flex;align-items:center;gap:9px}
+.sec-head h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
+.sec-head .line{display:none}
+.g-head em{color:var(--ink-3);font-size:.74rem}
+.it{padding:18px 20px;border-radius:var(--radius);border-color:var(--line);box-shadow:0 1px 2px rgba(31,41,55,.03)}
+.it:hover{transform:translateY(-2px);border-color:#cfe0fb;box-shadow:0 8px 20px rgba(23,119,255,.09)}
+html[data-theme="dark"] .it:hover{border-color:#33506f}
+.it-h h3{font-size:15.5px;font-weight:600}
+.it-q{color:var(--accent);font-size:.88rem;font-weight:600}
+html[data-theme="dark"] .it-q{color:var(--accent)}
+.it-n{font-size:.9rem;color:var(--ink-2);line-height:1.75}
+.risk{border-color:var(--line);border-left-color:#e35d6a;border-radius:10px}
+.foot{border-top:1px solid var(--line)}
+@media (max-width:640px){.n-hero{padding:34px 18px 36px}.sec{padding:30px 18px 4px}}
+</style>
+<style>
+/* 星芒头部里再藏一组浅装饰块，呼应首页 */
+.n-hero::after{content:"";position:absolute;right:7%;top:-64px;width:230px;height:230px;border:1px solid rgba(255,255,255,.18);border-radius:24px;transform:rotate(18deg);pointer-events:none}
+.n-hero .n-inner{z-index:1}
+</style>
 <script>
 /* 渲染前先定好主题，深色模式不闪白屏；js 类配合样式：脚本没跑起来时区块照样显示 */
-try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#000000":"#ffffff"}catch(e){}document.documentElement.className+=" js";
+try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#0f141c":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
 </script>
 </head>
 <body>
@@ -135,7 +174,7 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
   </div>
 </header>
 <main>
-  <section class="n-hero">
+  <section class="n-hero"><div class="n-inner">
     <p class="eyebrow">NOTES · 白嫖清单</p>
     <h1>折腾笔记</h1>
     <p class="sub">我试过的免费额度、免费域名、免费云主机，以及哪些地方真的会咬人。都是国内能上手、不用绑信用卡的那种。</p>
@@ -151,7 +190,7 @@ try{var t=localStorage.getItem("huafeng-theme");if(t!=="dark"&&t!=="light")t=win
       <a href="#tools">顺手小工具 <span>2</span></a>
       <a href="#risk">踩过的坑</a>
     </nav>
-  </section>
+</div></section>
   <section class="sec reveal" id="api">
     <div class="sec-head"><span class="num">01</span><h2>免费大模型 API</h2><span class="line"></span></div>
     <p class="g-head"><em>国内直连 · 不用信用卡（但基本都要实名）</em></p>
