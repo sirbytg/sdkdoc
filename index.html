@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>画风・编程与 AI 学习</title>
 <meta name="description" content="画风的个人主页：在济南做电商客服，业余折腾网站和 AI，顺手记下能直接用的技术技巧。">
-<meta name="theme-color" content="#090e16">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="画风">
 <meta property="og:title" content="画风 · 个人主页">
@@ -165,48 +165,43 @@ html[data-theme="dark"] .code{background:var(--bg-2);border-color:var(--line)}
 }
 </style>
 <style>
-/* ---------- 完整深色模式：深夜蓝背景、低亮度头图、清晰对比 ---------- */
+/* ---------- Apple 风深色模式：纯黑背景、深灰层级、系统蓝 ---------- */
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#090e16;--bg-2:#101827;--card:#111a29;
-  --ink:#eef3fb;--ink-2:#a7b4c7;--ink-3:#7b8aa0;
-  --line:#223047;--accent:#78a9ff;--accent-2:#78a9ff;--accent-3:#78a9ff;
-  --accent-soft:rgba(100,156,245,.12);--ring:rgba(120,169,255,.42);
+  --bg:#000000;--bg-2:#1c1c1e;--card:#1c1c1e;
+  --ink:#f5f5f7;--ink-2:#a1a1a6;--ink-3:#86868b;
+  --line:rgba(255,255,255,.12);
+  --accent:#2997ff;--accent-2:#2997ff;--accent-3:#2997ff;
+  --accent-soft:rgba(41,151,255,.13);--ring:rgba(41,151,255,.34);
+  --shadow-sm:none;--shadow-md:none;
 }
-html[data-theme="dark"] body{background:var(--bg)}
-html[data-theme="dark"] .top{background:rgba(9,14,22,.92);border-bottom-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-theme="dark"] body{background:#000000}
+html[data-theme="dark"] .top{background:rgba(0,0,0,.82);border-bottom-color:rgba(255,255,255,.10);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
 html[data-theme="dark"] .theme,
-html[data-theme="dark"] .cats a{background:#111a29;border-color:var(--line)}
+html[data-theme="dark"] .cats a{background:#1c1c1e;border-color:rgba(255,255,255,.10)}
 html[data-theme="dark"] .theme:hover,
-html[data-theme="dark"] .cats a:hover{color:#a9c7ff;border-color:#4b6893;background:#152238}
-html[data-theme="dark"] .hero{
-  background:
-    radial-gradient(circle at 80% 12%,rgba(66,123,220,.19),transparent 34%),
-    radial-gradient(circle at 10% 95%,rgba(57,91,153,.13),transparent 38%),
-    linear-gradient(135deg,#111b2d 0%,#0c1422 58%,#101a2b 100%);
-  border-bottom:1px solid var(--line);
-}
-html[data-theme="dark"] .hero h1{color:#f4f7fd}
-html[data-theme="dark"] .hero .eyebrow{color:#8ca2c2}
-html[data-theme="dark"] .hero .lead{color:#b1bfd2}
-html[data-theme="dark"] .hero .btn.main{background:#3c82f7;color:#fff;font-weight:600;box-shadow:0 8px 24px rgba(34,102,214,.20)}
-html[data-theme="dark"] .hero .btn.main:hover{background:#5795f7;opacity:1}
-html[data-theme="dark"] .hero .btn.ghost{border-color:#405674;color:#d8e4f5;background:rgba(17,26,41,.28)}
-html[data-theme="dark"] .hero .btn.ghost:hover{background:rgba(120,169,255,.09);border-color:#7894bd}
-html[data-theme="dark"] .hero-deco i{border-color:rgba(133,174,244,.13)}
-html[data-theme="dark"] .hero-deco i:nth-child(3){background:rgba(120,169,255,.055)}
-html[data-theme="dark"] .card{background:var(--card);border-color:var(--line);box-shadow:0 8px 26px rgba(0,0,0,.13)}
-html[data-theme="dark"] .card:hover{border-color:#42608a;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-html[data-theme="dark"] .ico{background:rgba(100,156,245,.11);color:#8db4ff}
-html[data-theme="dark"] .code{background:#0b1220;border-color:var(--line)}
-html[data-theme="dark"] .timeline li::before{background:var(--bg)}
+html[data-theme="dark"] .cats a:hover{color:#f5f5f7;border-color:rgba(255,255,255,.20);background:#2c2c2e}
+html[data-theme="dark"] .hero{background:#000000;border-bottom:1px solid rgba(255,255,255,.08)}
+html[data-theme="dark"] .hero-deco{display:none}
+html[data-theme="dark"] .hero h1{color:#f5f5f7}
+html[data-theme="dark"] .hero .eyebrow{color:#86868b}
+html[data-theme="dark"] .hero .lead{color:#a1a1a6}
+html[data-theme="dark"] .hero .btn.main{background:#0a84ff;color:#ffffff;font-weight:600;box-shadow:none}
+html[data-theme="dark"] .hero .btn.main:hover{background:#0a84ff;opacity:.82}
+html[data-theme="dark"] .hero .btn.ghost{border-color:rgba(255,255,255,.24);color:#f5f5f7;background:transparent}
+html[data-theme="dark"] .hero .btn.ghost:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.40)}
+html[data-theme="dark"] .card{background:#1c1c1e;border-color:rgba(255,255,255,.08);box-shadow:none}
+html[data-theme="dark"] .card:hover{transform:none;border-color:rgba(255,255,255,.20);box-shadow:none}
+html[data-theme="dark"] .ico{background:#2c2c2e;color:#2997ff}
+html[data-theme="dark"] .code{background:#111112;border-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .timeline li::before{background:#000000}
 
 /* 代码块内长行不撑破容器：让 pre 里的 code 变成块级，继承 pre 的横向滚动 */
 pre code{display:block;min-width:0;max-width:100%}
 </style>
 <script>
 /* 渲染前先定好主题：新版默认深色，用户手动选择后仍记住选择 */
-try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#090e16":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
+try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#000000":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
 </script>
 </head>
 <body>
@@ -627,7 +622,7 @@ token ≈ 半个到一个汉字
   /* ---------- 深浅色（首屏主题已在 <head> 里先设好，这里只管同步和切换） ---------- */
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    if (meta) meta.setAttribute("content", t === "dark" ? "#090e16" : "#f6f8fc");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#000000" : "#f6f8fc");
     try { localStorage.setItem(KEY, t); } catch (e) {}
   }
   applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");

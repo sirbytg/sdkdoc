@@ -11,7 +11,7 @@
   /* ---------- 深浅色（首屏主题已在 <head> 里先设好，这里只管同步和切换） ---------- */
   function applyTheme(t) {
     root.setAttribute("data-theme", t);
-    if (meta) meta.setAttribute("content", t === "dark" ? "#090e16" : "#f6f8fc");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#000000" : "#f6f8fc");
     try { localStorage.setItem(KEY, t); } catch (e) {}
   }
   applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");

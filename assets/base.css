@@ -37,31 +37,51 @@ html[data-theme="dark"] .it-q{color:var(--accent)}
 @media (max-width:640px){.n-hero{padding:34px 18px 36px}.sec{padding:30px 18px 4px}}
 
 
-/* ---------- 完整深色模式：与首页统一的深夜蓝视觉 ---------- */
+/* ---------- Apple 风深色模式：全站共用纯黑、深灰、系统蓝 ---------- */
 html[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#090e16;--bg-2:#101827;--card:#111a29;
-  --ink:#eef3fb;--ink-2:#a7b4c7;--ink-3:#7b8aa0;
-  --line:#223047;--accent:#78a9ff;--accent-2:#78a9ff;--accent-3:#78a9ff;
-  --accent-soft:rgba(100,156,245,.12);--ring:rgba(120,169,255,.42);
+  --bg:#000000;--bg-2:#1c1c1e;--card:#1c1c1e;
+  --ink:#f5f5f7;--ink-2:#a1a1a6;--ink-3:#86868b;
+  --line:rgba(255,255,255,.12);
+  --accent:#2997ff;--accent-2:#2997ff;--accent-3:#2997ff;
+  --accent-soft:rgba(41,151,255,.13);--ring:rgba(41,151,255,.34);
+  --shadow-sm:none;--shadow-md:none;
 }
-html[data-theme="dark"] body{background:var(--bg)}
-html[data-theme="dark"] .top{background:rgba(9,14,22,.92);border-bottom-color:var(--line);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-html[data-theme="dark"] .theme{background:#111a29;border-color:var(--line)}
-html[data-theme="dark"] .n-hero{
-  background:
-    radial-gradient(circle at 80% 12%,rgba(66,123,220,.19),transparent 34%),
-    linear-gradient(135deg,#111b2d 0%,#0c1422 58%,#101a2b 100%);
-  border-bottom:1px solid var(--line);
-}
-html[data-theme="dark"] .n-hero::after{border-color:rgba(133,174,244,.13)}
-html[data-theme="dark"] .n-hero .eyebrow{color:#8ca2c2}
-html[data-theme="dark"] .n-hero .sub{color:#b1bfd2}
-html[data-theme="dark"] .n-meta span{color:#b7c7dc;background:rgba(120,169,255,.08);border-color:#304563}
-html[data-theme="dark"] .n-jump a{background:#142137;color:#c9dbfb;border:1px solid #2b4060}
-html[data-theme="dark"] .n-jump a span{color:#8295b2}
-html[data-theme="dark"] .n-jump a:hover{color:#fff;border-color:#5277aa;background:#192945}
-html[data-theme="dark"] .it{background:var(--card);border-color:var(--line);box-shadow:0 8px 26px rgba(0,0,0,.12)}
-html[data-theme="dark"] .it:hover{border-color:#42608a;box-shadow:0 12px 30px rgba(0,0,0,.23)}
-html[data-theme="dark"] .it-n code{background:#0b1220;border-color:var(--line)}
-html[data-theme="dark"] .risk{background:#151a27;border-color:#2a3244;border-left-color:#e97979}
+html[data-theme="dark"] body{background:#000000}
+html[data-theme="dark"] .top{background:rgba(0,0,0,.82);border-bottom-color:rgba(255,255,255,.10);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+html[data-theme="dark"] .theme,
+html[data-theme="dark"] .n-meta span,
+html[data-theme="dark"] .n-jump a{background:#1c1c1e;border-color:rgba(255,255,255,.10);color:#a1a1a6}
+html[data-theme="dark"] .n-jump a:hover{background:#2c2c2e;border-color:rgba(255,255,255,.22);color:#f5f5f7}
+html[data-theme="dark"] .n-hero{background:#000000}
+html[data-theme="dark"] .n-hero::after{display:none}
+html[data-theme="dark"] .n-hero .eyebrow,
+html[data-theme="dark"] .n-hero .sub{color:#a1a1a6}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .it,
+html[data-theme="dark"] .pit,
+html[data-theme="dark"] .box,
+html[data-theme="dark"] .tbl-wrap,
+html[data-theme="dark"] .nf-acts a,
+html[data-theme="dark"] .nf-links a{background:#1c1c1e;border-color:rgba(255,255,255,.08);box-shadow:none}
+html[data-theme="dark"] .card:hover,
+html[data-theme="dark"] .it:hover,
+html[data-theme="dark"] .pit:hover,
+html[data-theme="dark"] .nf-links a:hover{transform:none;border-color:rgba(255,255,255,.20);box-shadow:none}
+html[data-theme="dark"] .pit{border-left-color:#ff453a}
+html[data-theme="dark"] .risk{background:#1c1c1e;border-color:rgba(255,255,255,.10);border-left-color:#ff453a}
+html[data-theme="dark"] .cmd pre,
+html[data-theme="dark"] .it-n code,
+html[data-theme="dark"] td code{background:#111112;border-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .cmd .cp,
+html[data-theme="dark"] .search input,
+html[data-theme="dark"] .filters button{background:#1c1c1e;border-color:rgba(255,255,255,.12)}
+html[data-theme="dark"] .filters button.on{background:rgba(41,151,255,.14);border-color:rgba(41,151,255,.34);color:#2997ff}
+html[data-theme="dark"] .bar{background:rgba(0,0,0,.88);border-bottom-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] thead th{background:#1c1c1e}
+html[data-theme="dark"] tbody tr:hover td{background:rgba(255,255,255,.04)}
+html[data-theme="dark"] .btn.main,
+html[data-theme="dark"] .nf-acts a.main{background:#0a84ff;border-color:#0a84ff;color:#ffffff;box-shadow:none}
+html[data-theme="dark"] .tag.ok{color:#30d158;background:rgba(48,209,88,.11);border-color:rgba(48,209,88,.22)}
+html[data-theme="dark"] .tag.todo{color:#ffd60a;background:rgba(255,214,10,.10);border-color:rgba(255,214,10,.20)}
+html[data-theme="dark"] .tag.warn{color:#ff6961;background:rgba(255,69,58,.11);border-color:rgba(255,69,58,.22)}
