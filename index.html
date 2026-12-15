@@ -24,7 +24,7 @@
   html[data-theme="dark"] .code{background:#0b0f14;border-color:rgba(233,238,245,.09)}
   .fine{margin-top:10px!important;font-size:.82rem!important;color:var(--ink-3)!important;line-height:1.65}
   .fine b{color:var(--ink-2)}
-  .fine code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap;word-break:normal}
+  .fine code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:normal;overflow-wrap:anywhere}
   .more-link{
     display:inline-flex;align-items:center;gap:6px;margin-top:20px;
     font-size:.9rem;color:var(--accent);font-weight:600;
@@ -602,10 +602,19 @@ token ≈ 半个到一个汉字
       };
       navigator.serviceWorker.register("sw.js").then(hello, function () {}).catch(function () {});
     });
+    // 刚打开就发现更新（还没滚动、没点过）直接刷新，几乎无感；已经在看了就只弹提示
+    var loadedAt = performance.timeOrigin || Date.now();
+    var touched = false, autoReloaded = false;
+    // 只认真人动作：滚动条位置被浏览器自动恢复也会触发 scroll，所以不拿它当依据
+    ["wheel", "touchmove", "pointerdown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { touched = true; }, { once: true, passive: true });
+    });
+    function plain(p) { return String(p || "").split("?")[0].replace(/index\.html$/, "/").replace(/\.html$/, ""); }
     navigator.serviceWorker.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "hf-updated") {
-        showToast("内容有更新，点这里刷新", function () { location.reload(); });
-      }
+      var d = e.data || {};
+      if (d.type !== "hf-updated" || plain(d.path) !== plain(location.pathname)) return;   // 另一页更新不用提示，下次进去就是新版
+      if (!touched && !autoReloaded && Date.now() - loadedAt < 3000) { autoReloaded = true; location.reload(); return; }
+      showToast("内容有更新，点这里刷新", function () { location.reload(); });
     });
   }
 })();
