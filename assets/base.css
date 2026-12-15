@@ -48,7 +48,7 @@ html[data-theme="dark"]{
   --shadow-sm:none;--shadow-md:none;
 }
 html[data-theme="dark"] body{background:#000000}
-html[data-theme="dark"] .top{background:rgba(0,0,0,.82);border-bottom-color:rgba(255,255,255,.10);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+html[data-theme="dark"] .top{background:#000000;border-bottom-color:rgba(255,255,255,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
 html[data-theme="dark"] .theme,
 html[data-theme="dark"] .n-meta span,
 html[data-theme="dark"] .n-jump a{background:#1c1c1e;border-color:rgba(255,255,255,.10);color:#a1a1a6}
@@ -77,7 +77,7 @@ html[data-theme="dark"] .cmd .cp,
 html[data-theme="dark"] .search input,
 html[data-theme="dark"] .filters button{background:#1c1c1e;border-color:rgba(255,255,255,.12)}
 html[data-theme="dark"] .filters button.on{background:rgba(41,151,255,.14);border-color:rgba(41,151,255,.34);color:#2997ff}
-html[data-theme="dark"] .bar{background:rgba(0,0,0,.88);border-bottom-color:rgba(255,255,255,.10)}
+html[data-theme="dark"] .bar{background:#000000;border-bottom-color:rgba(255,255,255,.12)}
 html[data-theme="dark"] thead th{background:#1c1c1e}
 html[data-theme="dark"] tbody tr:hover td{background:rgba(255,255,255,.04)}
 html[data-theme="dark"] .btn.main,
