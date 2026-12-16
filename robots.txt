@@ -1,4 +1,4 @@
-# 戒色宝典 · https://sdjckjsd.dpdns.org/
+# 戒色网站 · https://sdjckjsd.dpdns.org/
 User-agent: *
 Allow: /
 

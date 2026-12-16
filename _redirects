@@ -1,4 +1,4 @@
-# 戒色宝典 · Cloudflare Pages 路由规则
+# 戒色网站 · Cloudflare Pages 路由规则
 #
 # 纯静态站，无前端路由，不需要 SPA 兜底。
 # 已删除的旧页面（/notes /ai /api /risk /road）301 回首页，避免旧外链 404。
