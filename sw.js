@@ -3,11 +3,11 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "jiese-v15";
+var VERSION = "jiese-v16";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var NAV_TIMEOUT = 1200;
-var PAGES = ["./", "./legal", "/404.html"];
+var PAGES = ["./", "/404.html"];
 var ASSETS = ["/favicon.svg", "/assets/qr.png"];
 
 self.addEventListener("install", function (e) {
@@ -33,7 +33,6 @@ function key(url) {
   u.hash = "";
   if (u.pathname === "/index.html") u.pathname = "/";
   if (u.pathname === "/ai.html") u.pathname = "/ai";
-  if (u.pathname === "/legal.html") u.pathname = "/legal";
   if (u.pathname === "/notes.html") u.pathname = "/notes";
   if (u.pathname === "/api.html") u.pathname = "/api";
   if (u.pathname === "/risk.html") u.pathname = "/risk";
