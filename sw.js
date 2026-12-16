@@ -3,11 +3,11 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "jiese-v33";
+var VERSION = "jiese-v34";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var NAV_TIMEOUT = 1200;
-var PAGES = ["./", "/404.html"];
+var PAGES = ["/404.html"];
 var ASSETS = ["/favicon.svg", "/assets/qr.png"];
 
 self.addEventListener("install", function (e) {
@@ -23,7 +23,16 @@ self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {
     return Promise.all(keys.filter(function (k) { return k !== CACHE; })
       .map(function (k) { return caches.delete(k); }));
-  }).then(function () { return self.clients.claim(); }));
+  }).then(function () { return self.clients.claim(); })
+    .then(function () {
+      /* 新版本装上后，把还开着旧页面的标签页自动刷一次，避免用户一直看到改版前的内容 */
+      return self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    }).then(function (list) {
+      (list || []).forEach(function (c) {
+        if (!c.url || c.url.indexOf("?") !== -1 || !c.navigate) return;
+        try { var pr = c.navigate(c.url); if (pr && pr.catch) pr.catch(function () {}); } catch (err) {}
+      });
+    }));
 });
 
 /* 同一页面的不同写法归到一把钥匙，避免 / 和 /index.html 各存一份 */
@@ -37,6 +46,8 @@ function key(url) {
   if (u.pathname === "/api.html") u.pathname = "/api";
   if (u.pathname === "/risk.html") u.pathname = "/risk";
   if (u.pathname === "/road.html") u.pathname = "/road";
+  if (u.pathname === "/s11.html") u.pathname = "/s11";
+  if (/^\/s\d+\.html$/.test(u.pathname)) u.pathname = u.pathname.slice(0, -5);
   return u.href;
 }
 
@@ -63,6 +74,9 @@ self.addEventListener("fetch", function (e) {
   if (req.headers.get("range")) return;
 
   var url = key(req.url);
+
+  /* 带查询串的访问（比如二维码里的 ?v=2）一律不走缓存，直接拿线上最新版 */
+  if (new URL(req.url).search) return;
 
   /* 页面本身（HTML）：有缓存时最多等 NAV_TIMEOUT；
      等不到就先出缓存页（后台继续拿新版），避免点链接像卡死。
