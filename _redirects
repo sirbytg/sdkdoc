@@ -9,6 +9,7 @@
 
 # 清理 .html 后缀
 /index.html      /                301
+/admin.html      /admin           301
 /legal            /               301
 /legal.html       /               301
 

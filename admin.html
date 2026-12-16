@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>内容管理 · 戒色网站</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#3b7bf0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#101828;font-family:"PingFang SC","Microsoft YaHei","微软雅黑",Helvetica,Tahoma,sans-serif;font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:#2a63d6;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.bar{background:#fff;border-bottom:1px solid #e6eaf0;position:sticky;top:0;z-index:30}
+.bar .in{max-width:1440px;margin:0 auto;height:60px;display:flex;align-items:center;gap:11px;padding:0 22px}
+.logo{width:34px;height:34px;border-radius:9px;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.brand{font-size:16px;font-weight:700}
+.tag{font-size:12px;color:#7c8798;background:#eef2f9;border-radius:6px;padding:2px 8px;margin-left:2px}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px;color:#475467}
+.dot{width:7px;height:7px;border-radius:50%;background:#d0d5dd;display:inline-block;margin-right:6px}
+.dot.on{background:#12b76a}
+.wrap{max-width:1440px;margin:0 auto;padding:20px 22px 60px}
+
+/* 登录卡 */
+.gate{max-width:560px;margin:56px auto;background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:34px 34px 28px}
+.gate h1{font-size:21px;margin:0 0 8px;font-weight:800}
+.gate p{color:#475467;font-size:14px;margin:0 0 16px}
+.gate ol{color:#475467;font-size:13.5px;margin:0 0 20px;padding-left:20px}
+.gate li{margin:6px 0}
+.gate input{width:100%;height:46px;border:1px solid #d7deea;border-radius:10px;padding:0 14px;font-size:14px;font-family:ui-monospace,Menlo,monospace;outline:none}
+.gate input:focus{border-color:#3b7bf0;box-shadow:0 0 0 3px rgba(59,123,240,.12)}
+.gate .row{display:flex;gap:10px;margin-top:14px}
+.btn{height:44px;padding:0 20px;border-radius:10px;border:0;background:#3b7bf0;color:#fff;font-size:14.5px;font-weight:600}
+.btn.ghost{background:#fff;color:#475467;border:1px solid #d7deea}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.hint{font-size:12.5px;color:#98a2b3;margin:14px 0 0;line-height:1.7}
+
+/* 主体两栏 */
+.main{display:grid;grid-template-columns:288px 1fr;gap:18px;align-items:start}
+.panel{background:#fff;border:1px solid #e6eaf0;border-radius:14px}
+.side{padding:14px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);display:flex;flex-direction:column}
+.search{width:100%;height:38px;border:1px solid #e2e8f2;border-radius:9px;padding:0 12px;font-size:13.5px;outline:none;margin-bottom:10px}
+.search:focus{border-color:#3b7bf0}
+.list{overflow:auto;flex:1;margin:0 -4px}
+.list a{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:#475467;line-height:1.5}
+.list a:hover{background:#f4f7fd}
+.list a.on{background:#eaf1ff;color:#2a63d6;font-weight:600}
+.list .num{color:#98a2b3;font-size:12px;margin-right:6px}
+
+.edit{padding:24px 26px 26px}
+.edit .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.edit h2{font-size:18px;margin:0;font-weight:800;flex:1}
+.field{margin:14px 0 0}
+.field label{display:block;font-size:12.5px;color:#7c8798;margin-bottom:6px;letter-spacing:.02em}
+.field input,.field textarea{width:100%;border:1px solid #e2e8f2;border-radius:10px;padding:11px 13px;font-size:14.5px;outline:none;font-family:inherit;line-height:1.85;background:#fff}
+.field input:focus,.field textarea:focus{border-color:#3b7bf0;box-shadow:0 0 0 3px rgba(59,123,240,.1)}
+#body{min-height:420px;resize:vertical;font-size:14.5px}
+.tools{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.status{font-size:13px;color:#475467;margin-left:2px}
+.status.err{color:#d92d20}
+.status.ok{color:#0d9f6e}
+.msg{margin-top:14px;font-size:13.5px;border-radius:10px;padding:12px 14px;display:none;white-space:pre-wrap}
+.msg.show{display:block}
+.msg.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}
+.msg.err{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
+.msg.info{background:#eff6ff;color:#1d4ed8;border:1px solid #c7dcff}
+.tips{font-size:12.5px;color:#98a2b3;line-height:1.8;margin:10px 0 0}
+.preview{width:100%;height:640px;border:1px solid #e6eaf0;border-radius:12px;background:#fff;margin-top:8px}
+.tabs{display:flex;gap:6px;margin:18px 0 0}
+.tabs button{height:36px;padding:0 16px;border-radius:9px 9px 0 0;border:1px solid #e6eaf0;border-bottom:0;background:#f7f9fd;color:#475467;font-size:13.5px}
+.tabs button.on{background:#fff;color:#2a63d6;font-weight:600}
+.pane{display:none}
+.pane.on{display:block}
+
+@media (max-width:980px){
+  .main{grid-template-columns:1fr}
+  .side{position:static;max-height:260px}
+  .edit{padding:18px 16px 22px}
+  .wrap{padding:14px 14px 50px}
+  #body{min-height:340px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <div class="logo">戒色</div>
+    <a class="brand" href="/">戒色网站</a>
+    <span class="tag">内容管理</span>
+    <div class="right">
+      <span><span class="dot" id="dot"></span><span id="conn">未连接</span></span>
+      <a href="/" target="_blank">看前台</a>
+      <a href="#" id="logout" style="display:none">退出</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 未登录 -->
+  <div class="gate" id="gate">
+    <h1>连接 GitHub 仓库</h1>
+    <p>这个站是纯静态的，没有服务器。后台直接把改动提交到仓库，Cloudflare Pages 会在 30 秒内自动上线。</p>
+    <ol>
+      <li>打开 <a href="https://github.com/settings/tokens/new?scopes=repo&description=jiese-admin" target="_blank" rel="noopener">GitHub Token 生成页</a>（已预选 repo 权限）</li>
+      <li>随便填个名字，过期时间选「No expiration」或 90 天，点底部 <b>Generate token</b></li>
+      <li>复制以 <code>ghp_</code> 开头的那串，粘到下面</li>
+    </ol>
+    <input id="token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
+    <p class="msg" id="gateMsg" style="margin:0 0 12px"></p>
+    <div class="row" style="margin-top:0">
+      <button class="btn" id="connect">连接</button>
+      <button class="btn ghost" id="forget" style="display:none">清除</button>
+    </div>
+    <p class="hint">Token 只存在你本机浏览器（localStorage），不会发到除 api.github.com 以外的地方。换设备要重新填一次。</p>
+  </div>
+
+  <!-- 已登录 -->
+  <div class="main" id="app" style="display:none">
+    <aside class="panel side">
+      <input class="search" id="search" placeholder="搜索季号或标题…">
+      <div class="list" id="list"></div>
+    </aside>
+
+    <section class="panel edit">
+      <div class="hd">
+        <h2 id="cur">选一季开始编辑</h2>
+        <span class="status" id="meta"></span>
+      </div>
+
+      <div class="tabs">
+        <button class="on" data-pane="edit">编辑</button>
+        <button data-pane="preview">预览</button>
+        <button data-pane="help">格式说明</button>
+      </div>
+
+      <div class="pane on" id="pane-edit">
+        <div class="field">
+          <label>标题（会同步到首页目录）</label>
+          <input id="title" placeholder="破戒后的心态调整、精不液化、JJ长度问题" disabled>
+        </div>
+        <div class="field">
+          <label>正文（空行分段；<code>## </code>小标题；<code>- </code>列表项）</label>
+          <textarea id="body" spellcheck="false" disabled></textarea>
+        </div>
+        <div class="tools">
+          <button class="btn" id="save" disabled>保存并上线</button>
+          <button class="btn ghost" id="reload" disabled>放弃改动</button>
+          <span class="status" id="status"></span>
+        </div>
+        <p class="tips">保存后约 30 秒生效。手机端第一次可能看到缓存旧页，刷新一次即可。</p>
+      </div>
+
+      <div class="pane" id="pane-preview">
+        <iframe class="preview" id="pv" title="预览"></iframe>
+      </div>
+
+      <div class="pane" id="pane-help">
+        <p class="tips" style="font-size:13.5px;color:#475467">
+          正文就是纯文本，规则只有三条：<br><br>
+          <b>空行分段</b>：一个空行分开两段，会变成两个段落。<br>
+          <b>## 开头</b>：整行会被做成带蓝色竖线的小标题，例如 <code>## 精不液化的问题</code>。<br>
+          <b>- 开头</b>：连续几行以 <code>- </code> 开头，会合并成浅色圆角清单块。序号可以直接写在文字里，如 <code>- 1. 只戒不学</code>。<br><br>
+          别的都不用管，页头、页脚、上一季下一季按钮、版权声明都是自动生成的。
+        </p>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </section>
+  </div>
+</div>
+
+<script>
+var OWNER = "sirbytg", REPO = "sdkdoc", BRANCH = "main", SITE = "https://sdjckjsd.dpdns.org";
+var TOKEN_KEY = "jiese_admin_token";
+var token = localStorage.getItem(TOKEN_KEY) || "";
+var toc = [];          // [{n,title}]
+var indexText = null;   // 首页 HTML 缓存
+var indexSha = null;
+var cur = null;         // 当前季
+var curSha = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+function b64enc(str){
+  var bytes = new TextEncoder().encode(str), bin = "";
+  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+function b64dec(b64){
+  var bin = atob((b64 || "").replace(/\s/g, ""));
+  var bytes = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function gateMsg(text, kind){
+  var el = $("gateMsg");
+  el.className = "msg show " + (kind || "info");
+  el.textContent = text;
+}
+
+function msg(text, kind){
+  var el = $("msg");
+  el.className = "msg show " + (kind || "info");
+  el.textContent = text;
+}
+
+async function api(url, opts){
+  opts = opts || {};
+  var headers = Object.assign({
+    "Accept": "application/vnd.github+json",
+    "Authorization": "Bearer " + token
+  }, opts.headers || {});
+  var r = await fetch(url, Object.assign({}, opts, { headers: headers }));
+  var data = null;
+  try { data = await r.json(); } catch (e) {}
+  if (!r.ok) {
+    var m = (data && data.message) || ("HTTP " + r.status);
+    throw new Error(m + (r.status === 401 ? "（Token 无效或已过期）" : r.status === 404 ? "（没有这个文件或无权限）" : ""));
+  }
+  return data;
+}
+
+async function getFile(path){
+  var j = await api("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + path + "?ref=" + BRANCH + "&t=" + Date.now());
+  return { text: b64dec(j.content), sha: j.sha };
+}
+
+async function putFile(path, text, sha, message){
+  return api("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + path, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ message: message, content: b64enc(text), sha: sha, branch: BRANCH })
+  });
+}
+
+function setConn(on){
+  $("dot").className = "dot" + (on ? " on" : "");
+  $("conn").textContent = on ? "已连接" : "未连接";
+  $("logout").style.display = on ? "" : "none";
+}
+
+async function connect(){
+  var t = $("token").value.trim();
+  if (!t) { msg("先粘贴 Token", "err"); return; }
+  token = t;
+  $("connect").disabled = true;
+  try {
+    var repo = await api("https://api.github.com/repos/" + OWNER + "/" + REPO);
+    if (!(repo.permissions && repo.permissions.push)) throw new Error("这个 Token 没有写入权限，重新生成时请勾选 repo");
+    localStorage.setItem(TOKEN_KEY, token);
+    await boot();
+  } catch (e) {
+    gateMsg("连接失败：" + e.message, "err");
+    token = "";
+    localStorage.removeItem(TOKEN_KEY);
+  } finally {
+    $("connect").disabled = false;
+  }
+}
+
+async function loadIndex(force){
+  if (indexText && !force) return;
+  var f = await getFile("index.html");
+  indexText = f.text; indexSha = f.sha;
+}
+
+function parseToc(){
+  var re = /<a class="in" href="\/s(\d+)">([^<]+)<\/a>/g, m, out = [];
+  while ((m = re.exec(indexText))) {
+    out.push({ n: parseInt(m[1], 10), title: m[2].replace(/^第\d+季：/, "") });
+  }
+  out.sort(function(a, b){ return a.n - b.n; });
+  toc = out;
+}
+
+function renderList(){
+  var q = $("search").value.trim();
+  var html = toc.filter(function(it){
+    if (!q) return true;
+    return String(it.n).indexOf(q) === 0 || it.title.indexOf(q) >= 0;
+  }).map(function(it){
+    return '<a href="#" data-n="' + it.n + '"' + (cur && cur.n === it.n ? ' class="on"' : '') + '>' +
+      '<span class="num">' + it.n + '</span>' + esc(it.title) + '</a>';
+  }).join("");
+  $("list").innerHTML = html;
+}
+
+/* 页面 HTML -> 可编辑文本 */
+function pageToText(pageHtml){
+  var doc = new DOMParser().parseFromString(pageHtml, "text/html");
+  var h1 = doc.querySelector("article h1");
+  var title = h1 ? h1.textContent.trim() : "";
+  var art = doc.querySelector("article");
+  var lines = [];
+  if (art) {
+    Array.prototype.forEach.call(art.children, function(el){
+      var tag = el.tagName.toLowerCase();
+      if (el.classList.contains("eyebrow") || el.classList.contains("meta") || el.classList.contains("rule") ||
+          el.classList.contains("ends") || el.classList.contains("tip")) return;
+      if (tag === "h1") return;
+      if (tag === "h3") { lines.push("## " + el.textContent.trim()); lines.push(""); return; }
+      if (tag === "p") { lines.push(el.textContent.trim()); lines.push(""); return; }
+      if (tag === "ul") {
+        Array.prototype.forEach.call(el.children, function(li){
+          lines.push("- " + li.textContent.trim());
+        });
+        lines.push("");
+      }
+    });
+  }
+  return { title: title, text: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() };
+}
+
+/* 可编辑文本 -> article 内部 HTML */
+function textToBlocks(text){
+  var out = [], buf = [], listBuf = [];
+  function flushP(){ if (buf.length) { out.push(["p", buf.join("")]); buf = []; } }
+  function flushL(){
+    if (listBuf.length >= 2) out.push(["ul", listBuf.slice()]);
+    else listBuf.forEach(function(x){ out.push(["p", x]); });
+    listBuf = [];
+  }
+  text.split(/\n/).forEach(function(raw){
+    var line = raw.replace(/\s+$/, "");
+    if (!line.trim()) { flushL(); flushP(); return; }
+    if (/^##\s+/.test(line)) { flushL(); flushP(); out.push(["h3", line.replace(/^##\s+/, "").trim()]); return; }
+    if (/^-\s+/.test(line)) { flushP(); listBuf.push(line.replace(/^-\s+/, "").trim()); return; }
+    flushL(); buf.push(line.trim());
+  });
+  flushL(); flushP();
+  return out;
+}
+
+function buildArticle(n, title, text){
+  var b = textToBlocks(text), html = [];
+  b.forEach(function(item){
+    if (item[0] === "h3") html.push("    <h3>" + esc(item[1]) + "</h3>");
+    else if (item[0] === "p") html.push("    <p>" + esc(item[1]) + "</p>");
+    else {
+      html.push('    <ul class="facts">');
+      item[1].forEach(function(li){ html.push("      <li>" + esc(li) + "</li>"); });
+      html.push("    </ul>");
+    }
+  });
+  var prev = n > 1 ? '      <a class="btn line" href="/s' + (n - 1) + '">上一季</a>\n' : "";
+  var next = n < 140 ? '      <a class="btn line" href="/s' + (n + 1) + '">下一季</a>\n' : "";
+  return '<article class="card">\n' +
+    '    <p class="eyebrow">《戒为良药》· ' + cn(n) + '</p>\n' +
+    '    <h1>' + esc(title) + '</h1>\n' +
+    '    <div class="meta">\n      <span>作者 <b>飞翔</b></span>\n    </div>\n' +
+    '    <div class="rule"></div>\n\n' +
+    html.join("\n\n") + '\n\n' +
+    '    <div class="ends">\n      <a class="btn" href="/">回到目录</a>\n' + prev + next + '    </div>\n' +
+    '    <p class="tip">本文著作权归原作者「飞翔」及原发布方所有，本站仅作非商业性分享，并已注明出处。如权利人认为不合适，可要求下架，本站将在核实后 48 小时内删除。</p>\n' +
+    '  </article>';
+}
+
+var DIG = ["零","一","二","三","四","五","六","七","八","九"];
+function cn(n){
+  if (n <= 10) return "第" + (n === 10 ? "十" : DIG[n]) + "季";
+  if (n < 20) return "第十" + DIG[n % 10] + "季";
+  if (n < 100) { var a = Math.floor(n / 10), b = n % 10; return "第" + DIG[a] + "十" + (b ? DIG[b] : "") + "季"; }
+  var h = Math.floor(n / 100), r = n % 100;
+  if (r === 0) return "第" + DIG[h] + "百季";
+  if (r < 10) return "第" + DIG[h] + "百零" + DIG[r] + "季";
+  if (r < 20) return "第" + DIG[h] + "百一十" + (r % 10 ? DIG[r % 10] : "") + "季";
+  var x = Math.floor(r / 10), y = r % 10;
+  return "第" + DIG[h] + "百" + DIG[x] + "十" + (y ? DIG[y] : "") + "季";
+}
+
+/* 用原页面的 head/tail 拼回完整页面，样式不会跑 */
+function assemble(origHtml, n, title, text){
+  var head = origHtml.split("<main>")[0];
+  var tail = origHtml.split("</main>")[1] || "";
+  head = head.replace(/<title>[\s\S]*?<\/title>/, "<title>第" + n + "季：" + esc(title) + " · 戒色网站</title>");
+  head = head.replace(/<meta name="description" content="[\s\S]*?">/,
+    '<meta name="description" content="《戒为良药》第' + n + '季全文：' + esc(title) + '。作者飞翔。">');
+  return head + "<main>\n  " + buildArticle(n, title, text) + "\n</main>" + tail;
+}
+
+async function openSeason(n){
+  cur = { n: n };
+  renderList();
+  $("cur").textContent = "第 " + n + " 季";
+  $("meta").textContent = "读取中…";
+  $("status").textContent = "";
+  try {
+    var f = await getFile("s" + n + ".html");
+    curSha = f.sha;
+    cur.orig = f.text;
+    var parsed = pageToText(f.text);
+    $("title").value = parsed.title;
+    $("body").value = parsed.text;
+    $("title").disabled = $("body").disabled = $("save").disabled = $("reload").disabled = false;
+    var item = toc.filter(function(t){ return t.n === n; })[0];
+    $("meta").textContent = "目录标题：" + (item ? item.title : "—") + " · 正文约 " + parsed.text.replace(/\s/g, "").length + " 字";
+    var idx = document.querySelector('.list a[data-n="' + n + '"]');
+    if (idx) { var l = $("list").querySelector(".on"); if (l) l.classList.remove("on"); idx.classList.add("on"); idx.scrollIntoView({ block: "nearest" }); }
+    $("msg").className = "msg";
+    renderPreview(n);
+  } catch (e) {
+    $("meta").textContent = "";
+    msg("读取失败：" + e.message, "err");
+  }
+}
+
+function renderPreview(n){
+  var title = $("title").value.trim() || "（无标题）";
+  var text = $("body").value;
+  var html = assemble(cur.orig, n, title, text);
+  $("pv").srcdoc = html;
+}
+
+async function save(){
+  if (!cur) return;
+  var n = cur.n, title = $("title").value.trim(), text = $("body").value;
+  if (!title) { msg("标题不能为空", "err"); return; }
+  if (!text.trim()) { msg("正文不能为空", "err"); return; }
+  $("save").disabled = true;
+  $("status").textContent = "提交中…";
+  try {
+    var page = assemble(cur.orig, n, title, text);
+    await putFile("s" + n + ".html", page, curSha, "后台更新 第" + n + "季：" + title);
+    $("status").textContent = "正文已提交";
+    /* 首页目录条目同步 */
+    await loadIndex(true);
+    var re = new RegExp('(<a class="in" href="/s' + n + '">第' + n + '季：)([^<]*)(</a>)');
+    if (re.test(indexText)) {
+      var newLabel = "第" + n + "季：" + title;
+      var next = indexText.replace(re, function(_, a, _old, c){ return a + esc(newLabel) + c; });
+      if (next !== indexText) {
+        await putFile("index.html", next, indexSha, "同步首页目录：第" + n + "季标题");
+        indexText = next;
+        for (var i = 0; i < toc.length; i++) if (toc[i].n === n) toc[i].title = title;
+        renderList();
+      }
+    }
+    /* 重新取一次 sha，方便连续编辑 */
+    var again = await getFile("s" + n + ".html");
+    curSha = again.sha; cur.orig = again.text;
+    $("status").textContent = "";
+    msg("已提交第 " + n + " 季。Cloudflare Pages 约 30 秒后生效。\n线上地址：" + SITE + "/s" + n, "ok");
+  } catch (e) {
+    $("status").textContent = "";
+    msg("提交失败：" + e.message + "\n如果提示 sha 不匹配，点「放弃改动」重新读取再改。", "err");
+  } finally {
+    $("save").disabled = false;
+  }
+}
+
+async function boot(){
+  setConn(true);
+  $("gate").style.display = "none";
+  $("app").style.display = "";
+  try {
+    await loadIndex(true);
+    parseToc();
+    if (!toc.length) throw new Error("没解析到目录，检查仓库里的 index.html");
+    renderList();
+    msg("已连接 sirbytg/sdkdoc，共 " + toc.length + " 季。左侧选一季开始编辑。", "info");
+  } catch (e) {
+    msg("读取目录失败：" + e.message, "err");
+  }
+}
+
+/* 事件 */
+$("connect").addEventListener("click", connect);
+$("token").addEventListener("keydown", function(e){ if (e.key === "Enter") connect(); });
+$("token").addEventListener("input", function(){ $("forget").style.display = this.value ? "" : "none"; });
+$("forget").addEventListener("click", function(){ $("token").value = ""; $("forget").style.display = "none"; });
+$("logout").addEventListener("click", function(e){
+  e.preventDefault();
+  localStorage.removeItem(TOKEN_KEY);
+  token = ""; indexText = null; indexSha = null; cur = null;
+  setConn(false);
+  $("app").style.display = "none";
+  $("gate").style.display = "";
+  $("msg").className = "msg";
+});
+$("search").addEventListener("input", renderList);
+$("list").addEventListener("click", function(e){
+  var a = e.target.closest("a[data-n]");
+  if (!a) return;
+  e.preventDefault();
+  openSeason(parseInt(a.getAttribute("data-n"), 10));
+});
+$("save").addEventListener("click", save);
+$("reload").addEventListener("click", function(){ if (cur) openSeason(cur.n); });
+["title", "body"].forEach(function(id){
+  $(id).addEventListener("input", function(){ if (cur) renderPreview(cur.n); });
+});
+document.querySelectorAll(".tabs button").forEach(function(b){
+  b.addEventListener("click", function(){
+    document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.remove("on"); });
+    document.querySelectorAll(".pane").forEach(function(x){ x.classList.remove("on"); });
+    b.classList.add("on");
+    $("pane-" + b.getAttribute("data-pane")).classList.add("on");
+    if (b.getAttribute("data-pane") === "preview" && cur) renderPreview(cur.n);
+  });
+});
+
+/* 启动 */
+if (token) { connect(); } else {
+  setConn(false);
+  $("token").focus();
+}
+</script>
+</body>
+</html>
