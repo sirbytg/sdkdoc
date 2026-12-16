@@ -312,19 +312,6 @@ export async function onRequest(context) {
     try { return await request.json(); } catch (e) { return {}; }
   };
 
-  /* ---- 临时诊断（用完即删） ---- */
-  if (path === "/_diag") {
-    const out = {};
-    try { out.salt = randHex(8); } catch (e) { out.saltErr = String(e); }
-    try {
-      const t0 = Date.now();
-      out.hash = await hashPassword("test123", "abc");
-      out.ms = Date.now() - t0;
-    } catch (e) { out.hashErr = String((e && e.message) || e); }
-    out.subtle = typeof crypto.subtle;
-    return json(out);
-  }
-
   /* ---- 注册 ---- */
   if (path === "/register" && method === "POST") {
     const { username, password } = await body();
