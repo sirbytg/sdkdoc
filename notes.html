@@ -213,6 +213,20 @@ try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t=
   .links a,.nav-lite a{font-size:13px!important}
 }
 </style>
+<style id="footfin">
+footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-2);border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px}
+.foot .m-nav{max-width:var(--maxw);margin:0 auto;padding:20px 22px 0}
+.foot-top{max-width:var(--maxw);margin:0 auto;padding:26px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.foot-links{display:flex;flex-wrap:wrap;align-items:center;min-width:0}
+.foot-links a{color:var(--ink-3);font-size:12.5px;line-height:1.9;transition:color .18s}
+.foot-links a:hover{color:var(--ink)}
+.foot-links a+a::before{content:"|";margin:0 11px;opacity:.3}
+.foot-lang{display:flex;align-items:center;gap:7px;color:var(--ink-3);font-size:12.5px}
+.foot-lang svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
+.foot-copy{max-width:var(--maxw);margin:0 auto;padding:0 22px 34px;color:var(--ink-3);font-size:12.5px;line-height:1.9}
+.foot-copy .dot{opacity:.4;margin:0 4px}
+@media (max-width:760px){.foot-top{padding:18px 18px 8px}.foot-copy{padding:0 18px 26px}.foot .m-nav{padding:16px 18px 0}.foot-lang{width:100%}.foot-links{gap:0 15px}.foot-links a+a::before{content:none;margin:0}.foot-copy .made,.foot-copy .dot{display:none}}
+</style>
 </head>
 <body>
 <header class="top">
@@ -393,14 +407,22 @@ try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t=
   </section>
 </main>
 <footer class="foot">
-  <span>© 2026 画风</span>
-  <span class="dot">·</span>
-  <span>用 HTML 和 CSS AI编写</span>
   <nav class="m-nav" aria-label="更多页面">
     <a href="risk">踩过的坑</a>
     <a href="road">建站路线</a>
     <a href="./">主页</a>
   </nav>
+  <div class="foot-top">
+    <nav class="foot-links" aria-label="页脚导航">
+      <a href="legal#sitemap">网站地图</a>
+      <a href="legal#terms">使用条款</a>
+      <a href="legal#privacy">隐私声明</a>
+      <a href="legal#cookies">关于 Cookies</a>
+      <a href="legal#legal">法律信息</a>
+    </nav>
+    <p class="foot-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>China · 简体中文</span></p>
+  </div>
+  <p class="foot-copy">版权所有 © 画风 2026。保留一切权利。<span class="dot">·</span><span class="made">用 HTML 和 CSS AI 编写</span></p>
 </footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
