@@ -1,14 +1,14 @@
-/* 画风 · 访问加速（网络优先 + 超时兜底）
+/* 戒色宝典 · 访问加速（网络优先 + 超时兜底）
    网络正常时永远拿最新版；网络慢或卡住时，不等了，直接用本机缓存秒开。
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "huafeng-speed-v10";
+var VERSION = "jiese-v1";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var NAV_TIMEOUT = 1200;
-var PAGES = ["./", "./ai", "./notes", "./api", "./risk", "./road", "./legal", "/404.html"];
-var ASSETS = ["/assets/base.css", "/assets/site.js", "/favicon.svg"];
+var PAGES = ["./", "./legal", "/404.html"];
+var ASSETS = ["/favicon.svg", "/assets/qr.png"];
 
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) {

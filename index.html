@@ -1,798 +1,248 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>画风・编程与 AI 学习</title>
-<meta name="description" content="画风的个人主页：在济南做电商客服，业余折腾网站和 AI，顺手记下能直接用的技术技巧。">
-<meta name="theme-color" content="#000000">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="画风">
-<meta property="og:title" content="画风 · 个人主页">
-<meta property="og:description" content="画风的个人主页：在济南做电商客服，业余折腾网站和 AI，顺手记下能直接用的技术技巧。">
-<meta name="twitter:card" content="summary">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
-<style>:root{--bg:#f6f7f9;--bg-2:#eef1f5;--card:#ffffff;--ink:#0f1419;--ink-2:#4a5560;--ink-3:#66717c;--line:rgba(15,20,25,.09);--accent:#3b6fe0;--accent-2:#6a4cf6;--accent-3:#16a3a3;--accent-soft:rgba(59,111,224,.09);--shadow-sm:0 1px 2px rgba(15,20,25,.05),0 2px 8px rgba(15,20,25,.04);--shadow-md:0 2px 6px rgba(15,20,25,.05),0 18px 40px -12px rgba(15,20,25,.14);--ring:rgba(59,111,224,.35);--radius:18px;--sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--maxw:880px;color-scheme:light}html[data-theme="dark"]{color-scheme:dark;--bg:#0a0c10;--bg-2:#0e1116;--card:#12161c;--ink:#e9eef5;--ink-2:#a9b3bf;--ink-3:#7a8591;--line:rgba(233,238,245,.10);--accent:#6e9bff;--accent-2:#a08bff;--accent-3:#3fd1c8;--accent-soft:rgba(110,155,255,.12);--shadow-sm:0 1px 2px rgba(0,0,0,.4);--shadow-md:0 2px 6px rgba(0,0,0,.35),0 22px 50px -18px rgba(0,0,0,.7);--ring:rgba(110,155,255,.4)}*{box-sizing:border-box}html{scroll-behavior:smooth}@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background .3s ease,color .3s ease}a{color:inherit;text-decoration:none}h1,h2,h3{margin:0;line-height:1.25;letter-spacing:-.01em}p{margin:0}.top{position:sticky;top:0;z-index:50;background:var(--bg);background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid transparent;transition:border-color .25s ease,background .25s ease}.top.scrolled{border-bottom-color:var(--line)}.top-inner{max-width:var(--maxw);margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;font-weight:700;flex:0 0 auto}.brand-name{white-space:nowrap}.brand-name{font-size:16.5px;letter-spacing:.4px}.links{display:flex;gap:2px;margin-left:auto;min-width:0;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}.links a{flex:0 0 auto;white-space:nowrap;padding:7px 13px;border-radius:10px;font-size:14.5px;color:var(--ink-2);transition:color .2s,background .2s}.links a:hover{color:var(--ink);background:var(--accent-soft)}.links a.on{color:var(--accent)}html[data-theme="dark"] .links a.on{color:var(--accent)}.theme{width:36px;height:36px;border-radius:11px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink-2);display:grid;place-items:center;transition:.2s}.theme:hover{color:var(--accent);border-color:var(--ring)}.theme svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}.theme .i-moon{display:none}html[data-theme="dark"] .theme .i-sun{display:none}html[data-theme="dark"] .theme .i-moon{display:block;fill:currentColor;stroke:none}.hero{max-width:var(--maxw);margin:0 auto;padding:76px 22px 30px}.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase;margin-bottom:12px}.hero h1{font-size:clamp(38px,8vw,66px);font-weight:800;letter-spacing:-.03em;line-height:1.06}.grad{background:linear-gradient(100deg,var(--accent),var(--accent-2) 60%,var(--accent-3));-webkit-background-clip:text;background-clip:text;color:transparent}.lead{margin-top:20px;font-size:17px;color:var(--ink-2);max-width:560px}.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border-radius:13px;font-size:15px;font-weight:600;transition:transform .18s ease,box-shadow .22s ease,background .2s}.btn.main{color:#fff;background:linear-gradient(120deg,var(--accent),var(--accent-2));box-shadow:0 10px 26px -10px var(--ring)}.btn.main:hover{transform:translateY(-2px);box-shadow:0 16px 34px -12px var(--ring)}html[data-theme="dark"] .btn.main{color:#0a0d12;font-weight:700}.btn.ghost{color:var(--ink);border:1px solid var(--line);background:var(--card);box-shadow:var(--shadow-sm)}.btn.ghost:hover{transform:translateY(-2px);border-color:var(--ring);color:var(--accent)}@keyframes wheel{0%,100%{opacity:.2;top:7px}50%{opacity:1;top:14px}}.sec{max-width:var(--maxw);margin:0 auto;padding:64px 22px 18px;scroll-margin-top:70px}.sec-head{display:flex;align-items:center;gap:14px;margin-bottom:26px}.sec-head .num{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.1em}.sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.01em}.sec-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}.two{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.grid>*{min-width:0}.card{background:var(--card);background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow-sm);transition:transform .22s ease,box-shadow .28s ease,border-color .28s ease}.card p{color:var(--ink-2);font-size:15.5px}.card p + p{margin-top:12px}.card strong{color:var(--ink)}.stats{display:flex;flex-direction:column;justify-content:center}.stat{display:flex;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px dashed var(--line)}.stat:first-child{padding-top:0}.stat b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;min-width:46px;background:linear-gradient(120deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}.stat span{font-size:13.5px;color:var(--ink-3)}.stat-note{padding-top:14px;font-size:12.5px !important;color:var(--ink-3) !important}.tip:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:var(--ring)}.ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);margin-bottom:16px}.ico svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.tip h3{font-size:16.5px;font-weight:700;margin-bottom:8px}.tip p{font-size:14.5px;line-height:1.7}.timeline{list-style:none;margin:0;padding:0 0 0 8px;position:relative}.timeline::before{content:"";position:absolute;left:8px;top:8px;bottom:14px;width:1px;background:linear-gradient(180deg,var(--ring),var(--line))}.timeline li{position:relative;padding:0 0 26px 30px;display:flex;gap:18px;flex-wrap:wrap}.timeline li::before{content:"";position:absolute;left:-1px;top:9px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}.when{font-family:var(--mono);font-size:12.5px;color:var(--ink-3);min-width:68px;padding-top:2px}.what h3{font-size:16px;font-weight:700;margin-bottom:5px}.what p{font-size:14.5px;color:var(--ink-2)}.foot{max-width:var(--maxw);margin:0 auto;padding:56px 22px 64px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--ink-3);font-size:13px}.foot .dot{opacity:.5}.toast{position:fixed;left:50%;bottom:34px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:11px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:99;box-shadow:0 12px 30px -10px rgba(0,0,0,.4)}.toast.show{opacity:1;transform:translate(-50%,0)}.toast.act{pointer-events:auto;cursor:pointer}html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.3,1),transform .7s cubic-bezier(.2,.7,.3,1)}html.js .reveal.in{opacity:1;transform:none}html.js .reveal.pre{transition:none}@media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1;transform:none;transition:none}}@media (max-width:760px){.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.hero{padding:52px 20px 22px}.lead{font-size:16px}.sec{padding:52px 20px 10px}.sec-head h2{font-size:20px}.card{padding:22px}.links a{padding:6px 7px;font-size:12.5px}.top-inner{gap:8px;padding:0 10px}.top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}.timeline li{gap:6px;flex-direction:column;padding-left:26px}.when{min-width:0}}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>戒为良药</title>
+<meta name="description" content="戒为良药 目录：戒色宝典全季索引，共 140 季。">
+<meta name="theme-color" content="#7294d7">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<meta name="referrer" content="no-referrer">
 <style>
-  .sec-sub{margin:-6px 0 18px;font-size:.9rem;color:var(--ink-3)}
-  .code{
-    margin:12px 0 0;padding:11px 13px;border-radius:11px;
-    background:var(--bg-2);border:1px solid var(--line);
-    font-family:var(--mono);font-size:.79rem;line-height:1.75;color:var(--ink);
-    overflow-x:auto;white-space:pre;-webkit-overflow-scrolling:touch;
-  }
-  html[data-theme="dark"] .code{background:#0b0f14;border-color:rgba(233,238,245,.09)}
-  .fine{margin-top:10px!important;font-size:.82rem!important;color:var(--ink-3)!important;line-height:1.65}
-  .fine b{color:var(--ink-2)}
-  .fine code{font-family:var(--mono);font-size:.92em;background:var(--bg-2);border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap;word-break:normal}
-  
-  
-
-  /* ---------- 参考 Apple / 华为：素色打底、大留白、全站只留一个强调色 ---------- */
-  :root{
-    --bg:#ffffff;--bg-2:#f5f5f7;--card:#ffffff;
-    --ink:#1d1d1f;--ink-2:#424245;--ink-3:#86868b;
-    --line:rgba(0,0,0,.10);
-    --accent:#0071e3;--accent-2:#0071e3;--accent-3:#0071e3;
-    --accent-soft:rgba(0,113,227,.08);--ring:rgba(0,113,227,.28);
-    --shadow-sm:none;--shadow-md:none;
-    --radius:18px;
-  }
-  html[data-theme="dark"]{
-    --bg:#000000;--bg-2:#1d1d1f;--card:#161617;
-    --ink:#f5f5f7;--ink-2:#c7c7cc;--ink-3:#8e8e93;
-    --line:rgba(255,255,255,.15);
-    --accent:#2997ff;--accent-2:#2997ff;--accent-3:#2997ff;
-    --accent-soft:rgba(41,151,255,.14);--ring:rgba(41,151,255,.34);
-    --shadow-sm:none;--shadow-md:none;
-  }
-  
-  .top{background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
-  .brand-name{font-weight:600;letter-spacing:0;font-size:17px}
-  .links a{font-size:13.5px;padding:7px 11px;border-radius:8px;color:var(--ink-2)}
-  .links a:hover{background:transparent;color:var(--ink)}
-  .links a.on{color:var(--ink);font-weight:600}
-  .theme{background:transparent;border-color:var(--line);border-radius:10px}
-  .hero{padding-top:96px}
-  .hero h1{font-size:clamp(42px,7.6vw,74px);font-weight:700;letter-spacing:-.035em}
-  .grad{background:none;color:var(--accent);-webkit-text-fill-color:var(--accent)}
-  .lead{font-size:19px;line-height:1.7;color:var(--ink-2);max-width:620px}
-  
-  .btn{border-radius:980px;font-weight:500;font-size:15px;padding:12px 26px}
-  .btn.main{background:var(--accent);color:#fff;box-shadow:none}
-  .btn.main:hover{transform:none;box-shadow:none;opacity:.88}
-  html[data-theme="dark"] .btn.main{color:#fff;font-weight:500}
-  .btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--ink)}
-  .btn.ghost:hover{transform:none;border-color:var(--ink-3);color:var(--ink)}
-  
-  .sec-head .num{color:var(--ink-3);font-weight:500}
-  .sec-head h2{font-size:26px;letter-spacing:-.02em}
-  .card{background:var(--card);border:1px solid var(--line);box-shadow:none}
-  .tip:hover{transform:none;border-color:rgba(0,0,0,.24);box-shadow:none}
-  html[data-theme="dark"] .tip:hover{border-color:rgba(255,255,255,.30)}
-  .tip h3::before{display:none}
-  .ico{background:var(--bg-2);color:var(--ink-2)}
-  .stat b{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
-  
-  
-</style>
-<style>
-/* ---------- 参考鱼皮 AI 导航：内容平台的信息架构与蓝色体系 ---------- */
-:root{
-  --bg:#f6f8fc;--bg-2:#eef3fa;--card:#ffffff;
-  --ink:#1f2937;--ink-2:#6b7280;--ink-3:#9ca3af;
-  --line:#e8ecf3;
-  --accent:#1777ff;--accent-2:#1777ff;--accent-3:#1777ff;
-  --accent-soft:#eaf1ff;--ring:rgba(23,119,255,.3);
-  --radius:12px;--maxw:1160px;
+*{box-sizing:border-box}
+body{margin:0;background:#f0f0f0;color:#333;font-family:"Microsoft YaHei","微软雅黑",Helvetica,Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none}
+.bar{background:#7294d7;position:relative;z-index:30}
+.bar .in{width:840px;max-width:100%;margin:0 auto;height:60px;display:flex;align-items:center;position:relative}
+.logo{width:40px;height:40px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.1;letter-spacing:1px;flex:0 0 auto;text-align:center}
+.brand{color:#fff;font-size:23px;margin-left:12px;letter-spacing:1px;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:10px;min-width:0}
+nav a{color:#fff;font-size:16px;line-height:60px;padding:0 5px;white-space:nowrap;opacity:.95}
+nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.mbtn{display:none}
+.wrap{width:840px;max-width:100%;margin:22px auto 0;display:flex;gap:20px;align-items:flex-start}
+.card{flex:1 1 auto;min-width:0;background:#fff;padding:34px 40px 34px;min-height:620px}
+h1{font-size:20px;font-weight:400;color:#333;margin:0 0 8px;line-height:1.4}
+.date{font-size:12px;color:#999;margin:0 0 26px}
+ul{list-style:none;margin:0;padding:0}
+li{position:relative;padding:8px 0 8px 26px;line-height:1.6}
+li::before{content:"";position:absolute;left:4px;top:19px;width:6px;height:6px;border-radius:50%;background:#4a7cd0}
+li a{color:#4a7cd0;font-size:16px}
+li a:hover{text-decoration:underline}
+.meta{margin:30px 0 0;padding-top:18px;border-top:1px solid #eee;font-size:13px;color:#999}
+.meta span+span{margin-left:16px}
+.note{margin:14px 0 0;font-size:12px;color:#aaa;line-height:1.8}
+.qr{flex:0 0 133px;background:#fff;padding:14px 12px 16px;text-align:center}
+.qr img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.qr p{margin:10px 0 0;font-size:13px;color:#999;line-height:1.5}
+.foot{width:840px;max-width:100%;margin:18px auto 40px;font-size:12px;color:#999;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 2px}
+.foot a{color:#999}
+.foot a:hover{color:#4a7cd0}
+@media (max-width:860px){
+  .bar .in{width:100%;height:60px;padding:0 14px;justify-content:center}
+  .logo{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:11px}
+  .brand{display:block;margin:0;font-size:20px;letter-spacing:2px}
+  .mbtn{display:flex;position:absolute;right:6px;top:0;height:60px;width:44px;align-items:center;justify-content:center;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}
+  nav{display:none;position:absolute;left:0;right:0;top:60px;margin:0;flex-direction:column;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:4px 0}
+  nav.open{display:flex}
+  nav a{color:#333;font-size:16px;line-height:48px;padding:0 22px;border-bottom:1px solid #f3f3f3;opacity:1}
+  nav a:last-child{border-bottom:0}
+  .wrap{width:100%;margin:0 auto;display:block;padding:0}
+  .card{padding:26px 20px 30px;min-height:0}
+  h1{font-size:24px;font-weight:400;margin-bottom:6px}
+  .date{font-size:14px;margin-bottom:22px}
+  li{padding:9px 0 9px 20px;line-height:1.5}
+  li::before{top:17px;width:6px;height:6px;left:2px}
+  li a{font-size:16px}
+  .qr{display:none}
+  .foot{width:100%;padding:0 16px 26px;margin:6px auto 0}
 }
-html[data-theme="dark"]{
-  --bg:#0f141c;--bg-2:#161d28;--card:#1a212c;
-  --ink:#e7ecf3;--ink-2:#a5b0bd;--ink-3:#7c8796;
-  --line:#28303d;
-  --accent:#5c9dff;--accent-2:#5c9dff;--accent-3:#5c9dff;
-  --accent-soft:#1d2c43;--ring:rgba(92,157,255,.3);
-}
-body{line-height:1.7}
-.top{background:var(--card);border-bottom:1px solid var(--line);backdrop-filter:none;-webkit-backdrop-filter:none}
-.top-inner{height:60px;gap:20px}
-.brand-name{font-size:17px;font-weight:700;letter-spacing:0}
-.links a{font-size:14px;padding:7px 12px;border-radius:6px;color:var(--ink-2)}
-.links a:hover{color:var(--accent);background:var(--accent-soft)}
-.links a.on{color:var(--accent);font-weight:600}
-.theme{background:var(--card);border-radius:6px;width:34px;height:34px}
-.hero{max-width:none;margin:0;padding:0;position:relative;
-  background:linear-gradient(135deg,#1777ff 0%,#3d8bff 55%,#56b0ff 100%)}
-.hero-inner{max-width:var(--maxw);margin:0 auto;padding:56px 24px 58px;position:relative;z-index:1}
-.hero .eyebrow{color:rgba(255,255,255,.72);font-size:11px;letter-spacing:.26em;margin-bottom:16px}
-.hero h1{color:#fff;font-size:clamp(30px,4.6vw,46px);font-weight:700;letter-spacing:-.01em;line-height:1.25}
-.hero h1 .grad{color:#fff;-webkit-text-fill-color:#fff;background:none}
-.hero .lead{color:rgba(255,255,255,.86);font-size:15px;line-height:1.8;max-width:640px;margin-top:14px}
-.hero 
-.hero .cta{margin-top:26px}
-.hero .btn{border-radius:6px;font-size:14px;font-weight:500;padding:10px 22px}
-.hero .btn.main{background:#fff;color:#1777ff}
-.hero .btn.main:hover{opacity:.92}
-.hero .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
-.hero .btn.ghost:hover{background:rgba(255,255,255,.12);border-color:#fff}
-.hero-deco{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.hero-deco i{position:absolute;border:1px solid rgba(255,255,255,.16);border-radius:24px;transform:rotate(18deg)}
-.hero-deco i:nth-child(1){width:260px;height:260px;right:8%;top:-70px}
-.hero-deco i:nth-child(2){width:170px;height:170px;right:22%;bottom:-70px;border-radius:20px}
-.hero-deco i:nth-child(3){width:80px;height:80px;right:40%;top:38px;border-radius:14px;background:rgba(255,255,255,.08);border:none}
-
-.cats{max-width:var(--maxw);margin:22px auto 0;padding:0 24px;display:flex;flex-wrap:wrap;gap:9px}
-.cats a{font-size:13px;color:var(--ink-2);background:var(--card);border:1px solid var(--line);
-  border-radius:6px;padding:7px 14px;transition:.18s}
-.cats a:hover{color:var(--accent);border-color:var(--accent)}
-.sec{padding:40px 24px 6px;scroll-margin-top:76px}
-.sec-head{margin-bottom:16px;gap:12px}
-.sec-head .num{display:none}
-.sec-head h2{font-size:20px;font-weight:600;letter-spacing:0;display:flex;align-items:center;gap:9px}
-.sec-head h2::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--accent)}
-.sec-head .line{display:none}
-.sec-sub{margin:0 0 16px;font-size:13px;color:var(--ink-3)}
-.grid{grid-template-columns:repeat(3,1fr);gap:16px}
-.card{padding:20px;border-radius:var(--radius);background:var(--card);border:1px solid var(--line);
-  box-shadow:0 1px 2px rgba(31,41,55,.03)}
-.card:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(23,119,255,.10);border-color:#cfe0fb}
-html[data-theme="dark"] .card:hover{border-color:#33506f;box-shadow:0 8px 22px rgba(0,0,0,.4)}
-.tip h3{font-size:15.5px;font-weight:600;margin-bottom:7px}
-.tip p{font-size:13.5px;line-height:1.75;color:var(--ink-2)}
-.card p{font-size:13.5px}
-.tip h3::before{display:none}
-.ico{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);margin-bottom:12px}
-.ico svg{width:18px;height:18px}
-.code{margin-top:10px;border-radius:6px;background:var(--bg-2);border-color:var(--line);font-size:.76rem;line-height:1.7;padding:10px 12px}
-html[data-theme="dark"] .code{background:var(--bg-2);border-color:var(--line)}
-.fine{font-size:.8rem!important;line-height:1.65}
-.fine code{border-radius:4px}
-.two{grid-template-columns:1.5fr 1fr;gap:16px}
-.stat b{font-size:28px;color:var(--accent);-webkit-text-fill-color:var(--accent)}
-.timeline li{padding-bottom:22px}
-.what h3{font-size:15px}
-.what p{font-size:13.5px}
-.when{font-size:12px}
-.foot{margin-top:40px;border-top:1px solid var(--line);padding-top:26px;font-size:12.5px;color:var(--ink-3)}
-@media (max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){
-  .grid{grid-template-columns:1fr}
-  .hero-inner{padding:40px 18px 42px}
-  .sec{padding:32px 18px 4px}
-  .cats{padding:0 18px;gap:7px}
-  .cats a{font-size:12px;padding:6px 11px}
-  .two{grid-template-columns:1fr}
-}
-</style>
-<style>
-/* ---------- Apple 风深色模式：纯黑背景、深灰层级、系统蓝 ---------- */
-html[data-theme="dark"]{
-  color-scheme:dark;
-  --bg:#000000;--bg-2:#1c1c1e;--card:#1c1c1e;
-  --ink:#f5f5f7;--ink-2:#a1a1a6;--ink-3:#86868b;
-  --line:rgba(255,255,255,.12);
-  --accent:#2997ff;--accent-2:#2997ff;--accent-3:#2997ff;
-  --accent-soft:rgba(41,151,255,.13);--ring:rgba(41,151,255,.34);
-  --shadow-sm:none;--shadow-md:none;
-}
-html[data-theme="dark"] body{background:#000000}
-html[data-theme="dark"] .top{background:#000000;border-bottom-color:rgba(255,255,255,.12);backdrop-filter:none;-webkit-backdrop-filter:none}
-html[data-theme="dark"] .theme,
-html[data-theme="dark"] .cats a{background:#1c1c1e;border-color:rgba(255,255,255,.10)}
-html[data-theme="dark"] .theme:hover,
-html[data-theme="dark"] .cats a:hover{color:#f5f5f7;border-color:rgba(255,255,255,.20);background:#2c2c2e}
-html[data-theme="dark"] .hero{background:#000000;border-bottom:1px solid rgba(255,255,255,.08)}
-html[data-theme="dark"] .hero-deco{display:none}
-html[data-theme="dark"] .hero h1{color:#f5f5f7}
-html[data-theme="dark"] .hero .eyebrow{color:#86868b}
-html[data-theme="dark"] .hero .lead{color:#a1a1a6}
-html[data-theme="dark"] .hero .btn.main{background:#0a84ff;color:#ffffff;font-weight:600;box-shadow:none}
-html[data-theme="dark"] .hero .btn.main:hover{background:#0a84ff;opacity:.82}
-html[data-theme="dark"] .hero .btn.ghost{border:1px solid rgba(255,255,255,.22);color:#f5f5f7;background:#1c1c1e}
-html[data-theme="dark"] .hero .btn.ghost:hover{background:#2c2c2e;border-color:rgba(255,255,255,.34)}
-html[data-theme="dark"] .card{background:#1c1c1e;border-color:rgba(255,255,255,.08);box-shadow:none}
-html[data-theme="dark"] .card:hover{transform:none;border-color:rgba(255,255,255,.20);box-shadow:none}
-html[data-theme="dark"] .ico{background:#2c2c2e;color:#2997ff}
-html[data-theme="dark"] .code{background:#111112;border-color:rgba(255,255,255,.10)}
-html[data-theme="dark"] .timeline li::before{background:#000000}
-
-/* 代码块内长行不撑破容器：让 pre 里的 code 变成块级，继承 pre 的横向滚动 */
-pre code{display:block;min-width:0;max-width:100%}
-</style>
-<script>
-/* 渲染前先定好主题：新版默认深色，用户手动选择后仍记住选择 */
-try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#000000":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
-</script>
-<style id="navfin">.m-nav{display:none}@media (max-width:760px){.m-nav{display:flex;flex-wrap:wrap;gap:16px;width:100%;margin-top:12px;font-size:12.5px;color:var(--ink-2)}.m-nav a:hover{color:var(--accent)}.nav-lite a.lo:not(.on),.links a.lo{display:none}}</style>
-<style id="navfin2">
-/* 华为式顶栏：纯文字、无底色块、hover 出线、当前页蓝字带下划线 */
-.top-inner{height:64px}
-.links,.nav-lite{display:flex;align-items:center;gap:26px!important;margin-left:auto;min-width:0;
-  overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px!important;color:var(--ink-2)}
-.links::-webkit-scrollbar,.nav-lite::-webkit-scrollbar{display:none}
-.links a,.nav-lite a{flex:0 0 auto;white-space:nowrap;position:relative;padding:6px 0!important;
-  border-radius:0!important;background:none!important;font-size:14px!important;font-weight:400;
-  color:var(--ink-2)!important;transition:color .18s ease!important}
-.links a::after,.nav-lite a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
-  border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:center;
-  transition:transform .22s cubic-bezier(.2,.7,.3,1)}
-.links a:hover,.nav-lite a:hover{color:var(--ink)!important}
-.links a:hover::after,.nav-lite a:hover::after{transform:scaleX(1)}
-.links a.on,.nav-lite a.on{color:var(--accent)!important;font-weight:600!important}
-.links a.on::after,.nav-lite a.on::after{display:block!important;transform:scaleX(1);background:var(--accent)}
-@media (max-width:760px){
-  .top-inner{height:56px}
-  .links,.nav-lite{gap:20px!important;font-size:13px!important}
-  .links a,.nav-lite a{font-size:13px!important}
-}
-</style>
-<style id="footfin">
-footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-2);border-top:1px solid var(--line);color:var(--ink-3);font-size:12.5px}
-.foot .m-nav{max-width:var(--maxw);margin:0 auto;padding:20px 22px 0}
-.foot-top{max-width:var(--maxw);margin:0 auto;padding:26px 22px 10px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
-.foot-links{display:flex;flex-wrap:wrap;align-items:center;min-width:0}
-.foot-links a{color:var(--ink-3);font-size:12.5px;line-height:1.9;transition:color .18s}
-.foot-links a:hover{color:var(--ink)}
-.foot-links a+a::before{content:"|";margin:0 11px;opacity:.3}
-.foot-lang{display:flex;align-items:center;gap:7px;color:var(--ink-3);font-size:12.5px}
-.foot-lang svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
-.foot-copy{max-width:var(--maxw);margin:0 auto;padding:0 22px 34px;color:var(--ink-3);font-size:12.5px;line-height:1.9}
-.foot-copy .dot{opacity:.4;margin:0 4px}
-@media (max-width:760px){.foot-top{padding:18px 18px 8px}.foot-copy{padding:0 18px 26px}.foot .m-nav{padding:16px 18px 0}.foot-lang{width:100%}.foot-links{gap:0 15px}.foot-links a+a::before{content:none;margin:0}.foot-copy .made,.foot-copy .dot{display:none}}
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="top-inner">
-    <a class="brand" href="#top"><span class="brand-name">画风</span></a>
-    <nav class="links" aria-label="站内导航">
-      <a href="notes">笔记</a>
-      <a href="ai">AI 知识库</a>
-      <a href="api">API 速查</a>
-      <a href="risk" class="lo">踩过的坑</a>
-      <a href="road" class="lo">建站路线</a>
+<header class="bar">
+  <div class="in">
+    <div class="logo">戒色</div>
+    <a class="brand" href="/">戒色宝典</a>
+    <button class="mbtn" id="mbtn" aria-label="菜单">&#9776;</button>
+    <nav id="nav">
+        <a href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">宝典作品</a>
+        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=3219903460" target="_blank" rel="noopener nofollow">戒为良药</a>
+        <a href="https://jiese.kuaizhan.com/98/75/p260533113f888c" target="_blank" rel="noopener nofollow">以戒为师</a>
+        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=6524568346" target="_blank" rel="noopener nofollow">飞翔格言图集</a>
+        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=6002452686" target="_blank" rel="noopener nofollow">宝典早期文章</a>
     </nav>
-    <button class="theme" id="themeBtn" type="button" aria-label="切换深浅色">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.4A8.6 8.6 0 0 1 9.6 3.5a8.7 8.7 0 1 0 10.9 10.9Z"/></svg>
-    </button>
   </div>
 </header>
-<main id="top">
-  <section class="hero" id="top">
-  <div class="hero-deco" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="hero-inner">
-    <p class="eyebrow">编程 · AI · 免费资源</p>
-    <h1>学编程、用 AI，<span class="grad">从这里开始</span></h1>
-    <p class="lead">前端入门、Python 基础、AI 用法，还有我自己试出来的免费额度和踩过的坑。例子能直接抄，学到哪记到哪。</p>
-    <div class="cta">
-      <a class="btn main" href="#code">学前端</a>
-      <a class="btn ghost" href="ai">AI 知识库</a>
-      <a class="btn ghost" href="notes">免费资源笔记</a>
-    </div>
-  </div>
-</section>
-<nav class="cats" aria-label="分类导航">
-  <a href="#work">我在做什么</a>
-  <a href="#now">最近折腾</a>
-  <a href="#tips">实用技巧</a>
-  <a href="#how">建站方法</a>
-  <a href="#code">前端入门</a>
-  <a href="#py">Python 学习</a>
-  <a href="#ai">AI 学习</a>
-  <a href="#about">关于我</a>
-</nav>
-  <section class="sec reveal" id="work">
-    <div class="sec-head"><span class="num">01</span><h2>我在做什么</h2><span class="line"></span></div>
-    <div class="grid">
-      <article class="card tip">
-        <div class="ico">
-          <svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z" fill="none" stroke-width="1.7"/><path d="M8 20h8M12 16v4" stroke-width="1.7"/><path d="M8 9.5l2.5 2L8 13.5M13 13.5h3.5" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </div>
-        <h3>搭自己的站</h3>
-        <p>让 AI 写页面，托管在 Cloudflare Pages。不花钱，改完推上去就自动更新。</p>
-      </article>
-      <article class="card tip">
-        <div class="ico">
-          <svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.2 5.6.5-4.3 3.7 1.3 5.5L12 15l-4.8 2.9 1.3-5.5L4.2 8.7l5.6-.5z" fill="none" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        </div>
-        <h3>研究 AI</h3>
-        <p>试国内能白嫖的模型和工具，比较额度、限速和真实可用性，把结论记下来。</p>
-      </article>
-      <article class="card tip">
-        <div class="ico">
-          <svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h9M5 17h12" stroke-width="1.8" stroke-linecap="round"/><circle cx="19" cy="12" r="2" fill="none" stroke-width="1.6"/></svg>
-        </div>
-        <h3>写点东西</h3>
-        <p>把操作步骤、踩过的坑、想明白的事写下来。写给以后的自己看，也顺手帮到别人。</p>
-      </article>
-      <article class="card tip">
-        <div class="ico">
-          <svg viewBox="0 0 24 24"><path d="M4 16.5c2-1 3.5-3 3.5-6S6 4.5 4 4.5" fill="none" stroke-width="1.7"/><path d="M20 16.5c-2-1-3.5-3-3.5-6S18 4.5 20 4.5" fill="none" stroke-width="1.7"/><path d="M9 19h6" stroke-width="1.7" stroke-linecap="round"/></svg>
-        </div>
-        <h3>客服这活儿</h3>
-        <p>学着怎么在一句话里把事说清楚，怎么被骂了也不往心里去。</p>
-      </article>
-    </div>
-  </section>
-  <section class="sec reveal" id="now">
-    <div class="sec-head"><span class="num">02</span><h2>最近在折腾</h2><span class="line"></span></div>
-    <ol class="timeline">
-      <li>
-        <span class="when">2026.12</span>
-        <div class="what">
-          <h3>把博客搬上 Cloudflare Pages</h3>
-          <p>绑了一个免费域名，学会改 NS、看部署记录、排查“打不开”到底是 DNS 还是构建失败。</p>
-        </div>
-      </li>
-      <li>
-        <span class="when">2026.12</span>
-        <div class="what">
-          <h3>让 AI 做出第一个纯静态页面</h3>
-          <p>没有框架、没有构建工具，一个 index.html 加两个文件就上线了。</p>
-        </div>
-      </li>
-      <li>
-        <span class="when">2026.11</span>
-        <div class="what">
-          <h3>开始做电商客服</h3>
-          <p>刚上手，每天记一条没答好的问题，慢慢攒经验。</p>
-        </div>
-      </li>
-    </ol>
-  </section>
-  <section class="sec reveal" id="tips">
-    <div class="sec-head"><span class="num">03</span><h2>实用技巧</h2><span class="line"></span></div>
-    <p class="sec-sub">都是我实际踩过、能直接抄的几条。</p>
-    <div class="grid">
-      <article class="card tip">
-        <h3>网站「打不开」先分清是哪一环</h3>
-        <p>90% 的“打不开”不是网站坏了，是链路问题。两条命令分清：</p>
-        <pre class="code">curl -I https://你的域名
-nslookup 你的域名 223.5.5.5</pre>
-        <p class="fine">返回 <b>000 / 超时</b>是网络或 DNS 层；返回 <b>404 / 500</b>才是站本身或构建出错。解析出的 IP 和 Cloudflare 面板里对不上，就是被污染了。</p>
-      </article>
-      <article class="card tip">
-        <h3>改了代码线上却没变？查三层缓存</h3>
-        <p>按顺序排查，别一上来就怀疑部署失败：</p>
-        <pre class="code">桌面：Ctrl + Shift + R
-手机：地址后加 ?v=2
-线上：Cloudflare → 部署 → 看最近一次时间</pre>
-        <p class="fine">用的是 Pages 的话，推送一般十几秒就生效；超过两分钟还是旧的，才是真没部署上。</p>
-      </article>
-      <article class="card tip">
-        <h3>Pages 部署失败只看三个地方</h3>
-        <p>构建日志能拉到几百行，其实只看这三处：</p>
-        <pre class="code">1. 日志最后 20 行（真正的报错）
-2. 生产分支是不是 main
-3. 单文件是否超过 25 MiB</pre>
-        <p class="fine">查大文件：<code>git ls-files | xargs ls -l | sort -k5 -n | tail -3</code></p>
-      </article>
-      <article class="card tip">
-        <h3>GitHub 令牌只给最小权限</h3>
-        <p>别用那种一把钥匙开所有门的 classic token：</p>
-        <pre class="code">Fine-grained token
-→ 只选 1 个仓库
-→ Contents: Read and write
-→ Expiration: 7 days</pre>
-        <p class="fine">用完立刻 Revoke。只给一个仓库，泄露了损失也就一个静态站。</p>
-      </article>
-      <article class="card tip">
-        <h3>Windows 上测通不通</h3>
-        <p>不用装软件，PowerShell 两行就够：</p>
-        <pre class="code">Test-NetConnection 1.1.1.1 -Port 443
-mstsc /v:localhost:3390</pre>
-        <p class="fine">第一行看端口通不通；第二行走 SSH 隧道连远端桌面——服务器没公网 IP 时就靠这个。</p>
-      </article>
-      <article class="card tip">
-        <h3>免费额度别被扣钱</h3>
-        <p>“免费送 100 万 token”有个前提：用完要能停下来。</p>
-        <pre class="code">控制台 → 费用中心 → 用完即停
-或者：不开通后付费</pre>
-        <p class="fine">百炼、方舟这类，设了「用完即停」额度耗尽就停；不设就是从余额里按量扣，很多人被扣在这。</p>
-      </article>
-    </div>
-  </section>
-  <section class="sec reveal" id="how">
-    <div class="sec-head"><span class="num">04</span><h2>建站方法</h2><span class="line"></span></div>
-    <p class="sec-sub">不花钱的建站路子。这个站就是这么搭出来的，照着走一遍就能上线。</p>
-    <div class="grid">
-      <article class="card tip">
-        <h3>先凑齐三件套，一分钱不花</h3>
-        <p>一个仓库存文件、一个托管负责上线、一个域名负责好记。三样都有免费的：</p>
-        <pre class="code">仓库：GitHub 公开仓库
-托管：Cloudflare Pages，连上仓库
-域名：dpdns.org 免费二级域名</pre>
-        <p class="fine">域名在 DigitalPlat 领。连上以后推一次代码，十几秒就有网址。想用自己的域名：先把它托管到 Cloudflare（改 NS），再到 Pages 里绑上。</p>
-      </article>
-      <article class="card tip">
-        <h3>先让一个文件上线，再慢慢长</h3>
-        <p>别一上来就挑框架。仓库里先只放一个 index.html，能打开就算起步成功，之后再一页一页加。</p>
-        <pre class="code">index.html  能打开就算起步成功
-notes.html  有第二页了再加
-sw.js       想要离线缓存时再加</pre>
-        <p class="fine">没有构建工具，也就没有构建失败。每多一个文件就多一处会坏的地方，够用就好。</p>
-      </article>
-      <article class="card tip">
-        <h3>站内链接写干净地址，少跳一次</h3>
-        <p>Pages 会把带 .html 的地址跳到不带的那个。站内链接直接写跳转后的地址，点一次就到位：</p>
-        <pre class="code">写 notes，不写 notes.html
-写 ./，不写 index.html</pre>
-        <p class="fine">国内访问每跳一次都要多等一程。链接写对了，手机上点着明显跟手。</p>
-      </article>
-      <article class="card tip">
-        <h3>加一层离线缓存，再打开不走网络</h3>
-        <p>一个小小的 sw.js 就够：第一次打开顺手把页面存进手机，以后再开直接从本机出，断网也能看。</p>
-        <p class="fine">支持它的浏览器（Edge、QQ 这类）再打开接近秒开；不支持的不受影响，只是回到每次联网。<b>文件几十行就够</b>，别一开始就上复杂的。</p>
-      </article>
-      <article class="card tip">
-        <h3>把页面做轻，慢线路上也出得来</h3>
-        <p>免费托管的节点在境外，国内访问慢是常态。线路改不了，就把要传的东西减到最少：</p>
-        <pre class="code">样式和脚本写进页面，不引外部库
-图标用 SVG 手画，不放图片
-整站三个文件，几十 KB</pre>
-        <p class="fine">首屏 1 秒多算正常。别为一个动效多引几百 KB，国内等不起。</p>
-      </article>
-      <article class="card tip">
-        <h3>小步提交，改完拿手机看一眼</h3>
-        <p>一次只改一件事，改完就推，推完就看。电脑上正常不算数，手机窄屏才是大多数人的样子。</p>
-        <pre class="code">导航有没有被挤成两行
-深色浅色各看一遍
-带缓存的，多刷一次看旧的黏不黏</pre>
-        <p class="fine">出问题就回到上一次提交。Pages 面板里每次部署都有记录，线上也能一键回退。</p>
-      </article>
-    </div>
-  </section>
-  <section class="sec reveal" id="code">
-    <div class="sec-head"><span class="num">05</span><h2>前端入门</h2><span class="line"></span></div>
-    <p class="sec-sub">HTML、CSS、JS，加上 Git 和调试。边学边记，例子都能直接抄。</p>
-    <div class="grid">
-      <article class="card tip">
-        <h3>HTML：五个标签先够用</h3>
-        <p>一个页面拆开就是标题、段落、链接、图片、列表。这五个会了，介绍页、导航页都能自己写出来。</p>
-        <pre class="code">&lt;h1&gt;一级标题&lt;/h1&gt;
-&lt;p&gt;一段话&lt;/p&gt;
-&lt;a href="notes"&gt;去笔记页&lt;/a&gt;
-&lt;img src="me.jpg" alt="我的头像"&gt;
-&lt;ul&gt;&lt;li&gt;列表项&lt;/li&gt;&lt;/ul&gt;</pre>
-        <p class="fine">标签要成对闭合；<b>alt 不是可选项</b>，图片挂了就靠它说明这里原来是什么。</p>
-      </article>
-      <article class="card tip">
-        <h3>CSS：一行 flex 解决居中</h3>
-        <p>“怎么让这块居中”是老问题，现在不用 float，也不用绝对定位：</p>
-        <pre class="code">.box{
-  display:flex;
-  justify-content:center;  /* 横着居中 */
-  align-items:center;      /* 竖着居中 */
-  min-height:100vh;
-}</pre>
-        <p class="fine">横竖各一句就成。要间距加 <code>gap:12px</code>，要换行加 <code>flex-wrap:wrap</code>。</p>
-      </article>
-      <article class="card tip">
-        <h3>盒模型：第一行先写 box-sizing</h3>
-        <p>默认宽度只管内容，padding 和边框另外算，两个 300px 的卡片就会莫名其妙换行。</p>
-        <pre class="code">*{box-sizing:border-box}
-/* 之后 width:300px 就真的只占 300px */</pre>
-        <p class="fine">加这一条，布局调试能少一半时间。<b>它不是新写法，是把默认的算法修正过来。</b></p>
-      </article>
-      <article class="card tip">
-        <h3>JS：三件事——选、听、改</h3>
-        <p>交互不用先背语法：把元素选中、监听一个动作、改它的内容，就这三步。</p>
-        <pre class="code">var btn = document.querySelector('#btn');
-btn.addEventListener('click', function () {
-  var out = document.querySelector('#out');
-  out.textContent = '点到了';
-});</pre>
-        <p class="fine">脚本放 <code>&lt;/body&gt;</code> 前面或加 <code>defer</code>；元素还没出现就去选它，拿到的是 null，点了必然没反应。</p>
-      </article>
-      <article class="card tip">
-        <h3>调试：先看控制台第一条红字</h3>
-        <p>页面白屏、点了没反应，九成是某个变量是 undefined，而控制台早就写着了。</p>
-        <pre class="code">F12 → Console：红色第一条 + 右边行号
-F12 → Sources：点行号打断点，悬停看变量
-兜底：console.log(变量)</pre>
-        <p class="fine">从<b>最上面那条</b>报错看起，下面的报错经常只是被它连累的。</p>
-      </article>
-      <article class="card tip">
-        <h3>Git：一天只用这三条</h3>
-        <p>不用先学分分支模型，把“改完能推上去”跑顺就够了：</p>
-        <pre class="code">git add .
-git commit -m "改了什么"
-git push</pre>
-        <p class="fine">一次提交一件事，说明写成人能看懂的话。推坏了就回上一次提交，Pages 面板也能一键回退。</p>
-      </article>
-    </div>
-  </section>
-  <section class="sec reveal" id="py">
-    <div class="sec-head"><span class="num">06</span><h2>Python 学习</h2><span class="line"></span></div>
-    <p class="sec-sub">从装不上、跑不起来，到能写小脚本，一步步来。</p>
-    <div class="grid">
-      <article class="card tip">
-        <h3>先把 Python 装上，别配环境</h3>
-        <p>第一步只做一件事：让它能在命令行里跑起来。</p>
-        <pre class="code">1. python.org 下 Windows 安装包
-2. 安装第一屏勾上 Add python.exe to PATH
-3. 开 PowerShell 输入：python --version</pre>
-        <p class="fine">一开始别碰虚拟环境、conda。<b>能 print 出东西就算成功</b>，剩下的用到再学。</p>
-      </article>
-      <article class="card tip">
-        <h3>缩进不是排版，是语法</h3>
-        <p>别的语言靠大括号分层，Python 靠空格。缩进错了不是难看，是直接报错。</p>
-        <pre class="code">for i in range(3):
-    print(i)      # 缩进 4 个空格
-print('结束')      # 回到顶格</pre>
-        <p class="fine">同一份文件里别混用空格和 Tab，否则报 <code>IndentationError</code>，而且肉眼看不出来。</p>
-      </article>
-      <article class="card tip">
-        <h3>三种类型够写脚本</h3>
-        <p>字符串、整数、列表，先把这三个用熟：</p>
-        <pre class="code">name = '画风'
-age = 18
-tools = ['Git', 'VS Code']
-print(f'{name} 有 {len(tools)} 个工具')</pre>
-        <p class="fine">字符串前加 <code>f</code>，变量塞进 <code>{}</code> 里，比用加号拼接省事，也不会因为类型不对报错。</p>
-      </article>
-      <article class="card tip">
-        <h3>列表和字典是主力</h3>
-        <p>存一堆东西用列表，存一条带字段的记录用字典：</p>
-        <pre class="code">tools.append('Python')
-print(tools[0])
 
-me = {'name': '画风', 'city': '济南'}
-print(me.get('age', '没填'))</pre>
-        <p class="fine">取值用 <code>get</code>，键不在时给个默认值，不会直接 <code>KeyError</code> 把程序崩掉。</p>
-      </article>
-      <article class="card tip">
-        <h3>if 和 for 把流程跑通</h3>
-        <p>先别急着学函数和类，用条件加循环就能写出有用的东西：</p>
-        <pre class="code">for t in tools:
-    if t == 'Python':
-        print('在学这个')
-    else:
-        print(t)</pre>
-        <p class="fine">冒号别漏，循环体靠缩进。<b>能读懂别人的脚本</b>，比会写花活更有用。</p>
-      </article>
-      <article class="card tip">
-        <h3>报错只看最后一行</h3>
-        <p>一屏红字不用全读，就看两处：最下面是“什么错”，上面是“哪一行”。</p>
-        <pre class="code">Traceback (most recent call last):
-  File "a.py", line 3, in &lt;module&gt;
-    print(tools[5])
-IndexError: list index out of range</pre>
-        <p class="fine">这里是列表只有 2 个元素却取了第 6 个。<b>从最后一行往上找</b>，比从头读快得多。</p>
-      </article>
-    </div>
-  </section>
-  <section class="sec reveal" id="ai">
-    <div class="sec-head"><span class="num">07</span><h2>AI 学习</h2><span class="line"></span></div>
-    <p class="sec-sub">怎么问、怎么验、怎么不被扣钱。都是我实际用出来的。</p>
-    <div class="grid">
-      <article class="card tip">
-        <h3>问之前，先把四件事写清</h3>
-        <p>角色、目标、材料、输出格式。少一样，它就自己脑补，出来的东西就不是你要的。</p>
-        <pre class="code">你是我的前端老师
-目标：把这个 div 垂直居中
-材料：我贴 HTML 和 CSS 给你
-输出：只给改法 + 一句解释</pre>
-        <p class="fine">一句“帮我看看这个”，通常换来一堆废话。<b>要求写清，第一轮就能用。</b></p>
-      </article>
-      <article class="card tip">
-        <h3>不确定就让它先提问</h3>
-        <p>需求还没想透的时候，别急着要答案，先让它把问题问出来。</p>
-        <pre class="code">在回答之前，先问我 3 个
-你需要确认的问题。
-确认完再给方案。</pre>
-        <p class="fine">它问的那几个问题，往往就是你自己没想清楚的地方。</p>
-      </article>
-      <article class="card tip">
-        <h3>一次只改一处，多轮迭代</h3>
-        <p>一句话塞十个要求，出来的一定是四不像。拆成几轮，每轮都验收：</p>
-        <pre class="code">第 1 轮：只给思路，不给代码
-第 2 轮：按思路给完整代码
-第 3 轮：只改我指出的那一处</pre>
-        <p class="fine">对话里改，比让它一次写到底省时间，也更容易看出它哪里错了。</p>
-      </article>
-      <article class="card tip">
-        <h3>免费额度只会停，不会偷偷扣</h3>
-        <p>前提是那一个开关你是开着的：</p>
-        <pre class="code">控制台 → 费用中心 → 用完即停
-不开后付费 = 额度耗尽就停</pre>
-        <p class="fine">领额度之前先确认这个。不设，就是从余额里按量扣，很多人被扣在这。</p>
-      </article>
-      <article class="card tip">
-        <h3>上下文和 token 决定它记得多少</h3>
-        <p>上下文就是它这一次能看到的全部内容，聊得越长，最早的东西越容易被挤掉。</p>
-        <pre class="code">上下文 = 这次对话它能看到的所有内容
-token ≈ 半个到一个汉字
-超上限后，最早的内容会先被丢掉</pre>
-        <p class="fine">聊很久它会忘开头。关键信息隔几轮再贴一遍，比一路硬聊到底可靠。</p>
-      </article>
-      <article class="card tip">
-        <h3>AI 写的代码，先跑再信</h3>
-        <p>它会非常自信地编出不存在的函数名，跑得通才算数：</p>
-        <pre class="code">1. 复制到本地跑一遍
-2. 报错就把报错原文贴回去
-3. 跑通了再合进项目</pre>
-        <p class="fine">别直接粘进线上代码。它给的是草稿，验证是你的活。</p>
-      </article>
-    </div>
-    <div class="cta" style="margin-top:26px">
-      <a class="btn ghost" href="ai">AI 知识库 · 14 个板块 146 条 →</a>
-    </div>
-  </section>
-  <section class="sec reveal" id="about">
-    <div class="sec-head"><span class="num">08</span><h2>关于我</h2><span class="line"></span></div>
-    <div class="two">
-      <div class="card">
-        <p>我网上叫<strong>画风</strong>，在济南做电商客服——今年刚上手，还在学怎么把话说清楚、把问题解决掉。</p>
-        <p>下班之后的时间大多花在折腾上：怎么把网页弄上线、怎么让老电脑跑得顺一点、怎么用 AI 少走弯路。不懂就查，查完就试，试明白了就写下来。</p>
-        <p>这个站是我用 AI 一步步搭出来的：域名是免费二级域名，代码存在 GitHub，Cloudflare 负责解析和上线——没有服务器，也没花一分钱。慢一点，但确实能打开。</p>
-      </div>
-      <div class="card stats">
-        <div class="stat"><b>20</b><span>条笔记</span></div>
-        <div class="stat"><b>1</b><span>个能打开的站</span></div>
-        <div class="stat"><b>0</b><span>元成本</span></div>
-        <p class="stat-note">全靠免费额度撑着。</p>
-      </div>
-    </div>
-  </section>
+<main class="wrap">
+  <article class="card">
+    <h1>戒为良药</h1>
+    <p class="date">2026-02-09</p>
+    <ul>
+      <li><a href="https://jiese.kuaizhan.com/68/36/p21594404124029" target="_blank" rel="noopener nofollow">我戒色2年3个月的体悟（附：戒色的十个阶段）</a></li>
+      <li><a href="https://jiese.kuaizhan.com/68/49/p21594466558661" target="_blank" rel="noopener nofollow">第1季：屡戒屡败的根本原因——洗脑不彻底</a></li>
+      <li><a href="https://jiese.kuaizhan.com/52/76/p215944380844df" target="_blank" rel="noopener nofollow">第2季：屡戒屡败的思想误区之为恢复性功能而戒</a></li>
+      <li><a href="https://jiese.kuaizhan.com/84/77/p249117564b03bb" target="_blank" rel="noopener nofollow">第3季：教你彻底摆脱频遗的烦恼</a></li>
+      <li><a href="https://jiese.kuaizhan.com/10/58/p2159454180d2c8" target="_blank" rel="noopener nofollow">第4季：警惕欲望休眠期和戒色厌倦情绪</a></li>
+      <li><a href="https://jiese.kuaizhan.com/9/41/p231776079e5194" target="_blank" rel="noopener nofollow">第5季：怎样补才能补到位</a></li>
+      <li><a href="https://jiese.kuaizhan.com/5/36/p232338414c08c7" target="_blank" rel="noopener nofollow">第6季：前列腺炎、精索静脉曲张、早泄阳痿的恢复</a></li>
+      <li><a href="https://jiese.kuaizhan.com/53/98/p232730484f21af" target="_blank" rel="noopener nofollow">第7季：戒色三阶段以及熬夜久坐的深入分析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/9/81/p2330332710faff" target="_blank" rel="noopener nofollow">第8季：身高问题、脱发问题、痤疮和戒断反应</a></li>
+      <li><a href="https://jiese.kuaizhan.com/53/22/p2332484015d820" target="_blank" rel="noopener nofollow">第9季：耳鸣问题、戒色心态、搜集资料的重要性</a></li>
+      <li><a href="https://jiese.kuaizhan.com/83/21/p233492208a9b5a" target="_blank" rel="noopener nofollow">第10季：SY变丑详细论述和神衰、焦虑症、社恐的康复</a></li>
+      <li><a href="https://jiese.kuaizhan.com/63/12/p2337895059da98" target="_blank" rel="noopener nofollow">第11季：破戒后的心态调整、精不液化、JJ长度问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/78/47/p2340049566a279" target="_blank" rel="noopener nofollow">第12季：脱发问题补充、戒色后如何更好更快地恢复</a></li>
+      <li><a href="https://jiese.kuaizhan.com/59/53/p25038876013ce5" target="_blank" rel="noopener nofollow">第13季：婚前性行为对人生的危害</a></li>
+      <li><a href="https://jiese.kuaizhan.com/35/34/p2342901008a2e7" target="_blank" rel="noopener nofollow">第14季：黑眼圈眼袋、白发、痔疮、鼻炎问题详解</a></li>
+      <li><a href="https://jiese.kuaizhan.com/28/20/p2345183644b06a" target="_blank" rel="noopener nofollow">第15季：腿软问题、出油问题、紧张障碍、阴囊潮湿</a></li>
+      <li><a href="https://jiese.kuaizhan.com/49/63/p234875892a3a5f" target="_blank" rel="noopener nofollow">第16季：遗精问题补充、无害论、禁欲有害论、婚后次数</a></li>
+      <li><a href="https://jiese.kuaizhan.com/27/18/p23490439280733" target="_blank" rel="noopener nofollow">第17季：如何克服意淫、反复现象、嗜睡、压力导致的SY</a></li>
+      <li><a href="https://jiese.kuaizhan.com/87/86/p2354049061e35f" target="_blank" rel="noopener nofollow">第18季：前列腺炎补充、睡眠问题、赖床破戒、周末破戒</a></li>
+      <li><a href="https://jiese.kuaizhan.com/88/71/p235631982d3956" target="_blank" rel="noopener nofollow">第19季：晨勃问题、易漏问题、大便问题、睾丸小</a></li>
+      <li><a href="https://jiese.kuaizhan.com/47/12/p235890021ba6e6" target="_blank" rel="noopener nofollow">第20季：破戒类型，射距奥秘，连续2次的恶果</a></li>
+      <li><a href="https://jiese.kuaizhan.com/50/18/p2363990434b887" target="_blank" rel="noopener nofollow">第21季：SY完腹痛、意淫导致的疾病、睾丸的下垂</a></li>
+      <li><a href="https://jiese.kuaizhan.com/61/61/p250388925b92a1" target="_blank" rel="noopener nofollow">第22季：做一个纯净频率的持有者</a></li>
+      <li><a href="https://jiese.kuaizhan.com/18/84/p2364043357775f" target="_blank" rel="noopener nofollow">第23季：腰痛问题、虚胖和瘦弱问题、保持警惕的重要性</a></li>
+      <li><a href="https://jiese.kuaizhan.com/69/36/p23710423235c6e" target="_blank" rel="noopener nofollow">第24季：戒色后脱发加重，瘦弱问题补充、脑力下降问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/98/5/p23738871050668" target="_blank" rel="noopener nofollow">第25季：直指阳痿、破戒时间的奥秘、SY伤精分类</a></li>
+      <li><a href="https://jiese.kuaizhan.com/95/53/p237393108070b8" target="_blank" rel="noopener nofollow">第26季：戒色厌倦期、多汗问题、视力问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/90/72/p237725166df793" target="_blank" rel="noopener nofollow">第27季：直指久坐、轻敌现象、尿泡沫问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/15/46/p237955656e2e4b" target="_blank" rel="noopener nofollow">第28季：戒断反应、JJ偏向问题、精液颜色改变</a></li>
+      <li><a href="https://jiese.kuaizhan.com/78/88/p249864468549e5" target="_blank" rel="noopener nofollow">第29季：戒色状态的调整、发育障碍、紧张性遗精</a></li>
+      <li><a href="https://jiese.kuaizhan.com/38/33/p2384448006d13c" target="_blank" rel="noopener nofollow">第30季：直指焦虑症，神经症，深挖神经症</a></li>
+      <li><a href="https://jiese.kuaizhan.com/73/74/p238972485913cd" target="_blank" rel="noopener nofollow">第31季：恢复利器、性冷淡现象、梦中SY</a></li>
+      <li><a href="https://jiese.kuaizhan.com/36/96/p2389780027c332" target="_blank" rel="noopener nofollow">第32季：吸收率问题，戒色稳定期，精子质量</a></li>
+      <li><a href="https://jiese.kuaizhan.com/70/83/p266540205465e4" target="_blank" rel="noopener nofollow">第33季：SY出血、SY后头晕头痛、梦遗后破戒</a></li>
+      <li><a href="https://jiese.kuaizhan.com/23/22/p2665414892c471" target="_blank" rel="noopener nofollow">第34季：案例分析5例、直指早泄，终结早泄</a></li>
+      <li><a href="https://jiese.kuaizhan.com/30/67/p24205839977e8d" target="_blank" rel="noopener nofollow">第35季：痊愈规律、医药费篇、慢前康复指南</a></li>
+      <li><a href="https://jiese.kuaizhan.com/13/14/p2420585765106f" target="_blank" rel="noopener nofollow">第36季：SY危害总述</a></li>
+      <li><a href="https://jiese.kuaizhan.com/19/85/p250174485b8449" target="_blank" rel="noopener nofollow">第37季：YY终结者、克服恋X癖、恐惧症</a></li>
+      <li><a href="https://jiese.kuaizhan.com/40/48/p2501749359ba1b" target="_blank" rel="noopener nofollow">第38季：驳斥性学家谬论之适度无害论</a></li>
+      <li><a href="https://jiese.kuaizhan.com/88/38/p250175160cf2bb" target="_blank" rel="noopener nofollow">第39季：再谈破戒和21点揭示的戒色奥义</a></li>
+      <li><a href="https://jiese.kuaizhan.com/26/86/p250175328163b4" target="_blank" rel="noopener nofollow">第40季：如何应对症状反复期</a></li>
+      <li><a href="https://jiese.kuaizhan.com/73/87/p65811662705326" target="_blank" rel="noopener nofollow">第41季：控遗之道详尽篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/44/42/p25038301570727" target="_blank" rel="noopener nofollow">第42季：关于SY症状的恢复问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/22/72/p241544307f4e42" target="_blank" rel="noopener nofollow">第43季：论气色及容貌气色恢复之秘技</a></li>
+      <li><a href="https://jiese.kuaizhan.com/60/63/p250383216f3c54" target="_blank" rel="noopener nofollow">第44季：关于魔考、憋与射之间（附戒色考卷）</a></li>
+      <li><a href="https://jiese.kuaizhan.com/9/85/p2503833998681f" target="_blank" rel="noopener nofollow">第45季：关于戒色新人、情绪管理深谈</a></li>
+      <li><a href="https://jiese.kuaizhan.com/68/30/p250383552fecf9" target="_blank" rel="noopener nofollow">第46季：压箱底的身体恢复秘籍之养生桩</a></li>
+      <li><a href="https://jiese.kuaizhan.com/8/90/p250383729cc122" target="_blank" rel="noopener nofollow">第47季：良好戒色习惯的养成，时间效率管理</a></li>
+      <li><a href="https://jiese.kuaizhan.com/22/32/p2503839060b031" target="_blank" rel="noopener nofollow">第48季：身体恢复方法之艾灸经验和拉筋体会</a></li>
+      <li><a href="https://jiese.kuaizhan.com/68/54/p250384116a2659" target="_blank" rel="noopener nofollow">第49季：A级精子、关于建立正确的性观念</a></li>
+      <li><a href="https://jiese.kuaizhan.com/11/88/p2503843022863c" target="_blank" rel="noopener nofollow">第50季：戒色心髓十颂</a></li>
+      <li><a href="https://jiese.kuaizhan.com/5/34/p233530488356fc" target="_blank" rel="noopener nofollow">第51季：戒色就是一场念头的战争</a></li>
+      <li><a href="https://jiese.kuaizhan.com/55/20/p2340592351fc12" target="_blank" rel="noopener nofollow">第52季：傲慢与破戒、谦卑之心、忏悔的力量</a></li>
+      <li><a href="https://jiese.kuaizhan.com/6/3/p25038445521913" target="_blank" rel="noopener nofollow">第53季：SY与脾虚、气胸案例分析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/60/60/p250384617f6a58" target="_blank" rel="noopener nofollow">第54季：SY导致的心理症状详解</a></li>
+      <li><a href="https://jiese.kuaizhan.com/85/96/p6581059595ff70" target="_blank" rel="noopener nofollow">第55季：关于75党、SY无害论50条逐一破解</a></li>
+      <li><a href="https://jiese.kuaizhan.com/83/83/p250386342c2b83" target="_blank" rel="noopener nofollow">第56季：关于SY万病论、纵欲导致的过敏现象</a></li>
+      <li><a href="https://jiese.kuaizhan.com/4/33/p250386552060fd" target="_blank" rel="noopener nofollow">第57季：眼神细腻篇、SY与抽筋现象</a></li>
+      <li><a href="https://jiese.kuaizhan.com/49/33/p250386705b3ab6" target="_blank" rel="noopener nofollow">第58季：痘痘外一篇、SY导致的结石症状</a></li>
+      <li><a href="https://jiese.kuaizhan.com/78/11/p250386888133b9" target="_blank" rel="noopener nofollow">第59季：SY与濒死感、SY与不真实感</a></li>
+      <li><a href="https://jiese.kuaizhan.com/51/41/p25038704770a09" target="_blank" rel="noopener nofollow">第60季：身体恢复方法大总结之真髓十滴</a></li>
+      <li><a href="https://jiese.kuaizhan.com/58/2/p2503872068b110" target="_blank" rel="noopener nofollow">第61季：脑力恢复之详尽篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/43/80/p2503873716ab46" target="_blank" rel="noopener nofollow">第62季：必知戒色文章之红五类</a></li>
+      <li><a href="https://jiese.kuaizhan.com/19/9/p2503875243ac28" target="_blank" rel="noopener nofollow">第63季：戒色实战之五种反应</a></li>
+      <li><a href="https://jiese.kuaizhan.com/22/20/p2503876861ea7d" target="_blank" rel="noopener nofollow">第64季：戒色气场学之研究与启示</a></li>
+      <li><a href="https://jiese.kuaizhan.com/70/67/p25038785787ed3" target="_blank" rel="noopener nofollow">第65季：戒色必知之翻种子规律</a></li>
+      <li><a href="https://jiese.kuaizhan.com/19/0/p2503880167b8dd" target="_blank" rel="noopener nofollow">第66季：如何成为顶尖的戒色高手</a></li>
+      <li><a href="https://jiese.kuaizhan.com/70/96/p2503891414db9c" target="_blank" rel="noopener nofollow">第67季：念头实战之精粹总结篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/51/21/p25038933923413" target="_blank" rel="noopener nofollow">第68季：如蛇结自解之强迫症自愈</a></li>
+      <li><a href="https://jiese.kuaizhan.com/73/33/p250389519cd0e3" target="_blank" rel="noopener nofollow">第69季：对境实战之五大原则</a></li>
+      <li><a href="https://jiese.kuaizhan.com/54/5/p25038967571c66" target="_blank" rel="noopener nofollow">第70季：慢前患者痊愈宝典</a></li>
+      <li><a href="https://jiese.kuaizhan.com/89/40/p250389825762c1" target="_blank" rel="noopener nofollow">第71季：精索静脉曲张详尽专版</a></li>
+      <li><a href="https://jiese.kuaizhan.com/23/7/p25038997847deb" target="_blank" rel="noopener nofollow">第72季：SY色关通关秘籍</a></li>
+      <li><a href="https://jiese.kuaizhan.com/94/43/p234315489d318a" target="_blank" rel="noopener nofollow">第73季：摆脱社恐之破茧重生</a></li>
+      <li><a href="https://jiese.kuaizhan.com/50/16/p2345184693146d" target="_blank" rel="noopener nofollow">第74季：戒色意识的培养——菜鸟到高手的必经之路</a></li>
+      <li><a href="https://jiese.kuaizhan.com/98/85/p250394898589d7" target="_blank" rel="noopener nofollow">第75季：SY导致的凹陷与浮肿问题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/82/26/p2503950638e930" target="_blank" rel="noopener nofollow">第76季：50种破戒心理的研究</a></li>
+      <li><a href="https://jiese.kuaizhan.com/78/32/p250395684303d6" target="_blank" rel="noopener nofollow">第77季：教你突破觉悟增长的瓶颈期</a></li>
+      <li><a href="https://jiese.kuaizhan.com/97/2/p2503958551c11f" target="_blank" rel="noopener nofollow">第78季：国外戒色28条精析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/45/32/p250396026dcaf3" target="_blank" rel="noopener nofollow">第79季：SY变丑52条臻粹分享</a></li>
+      <li><a href="https://jiese.kuaizhan.com/80/65/p25039618816630" target="_blank" rel="noopener nofollow">第80季：提升戒色觉悟之进阶攻略</a></li>
+      <li><a href="https://jiese.kuaizhan.com/31/1/p25039641027ac4" target="_blank" rel="noopener nofollow">第81季：学习传统文化之蓦然回首</a></li>
+      <li><a href="https://jiese.kuaizhan.com/63/52/p25039697772173" target="_blank" rel="noopener nofollow">第82季：戒色战场的纪律与执行</a></li>
+      <li><a href="https://jiese.kuaizhan.com/37/64/p25039714879c74" target="_blank" rel="noopener nofollow">第83季：冬季戒色养生之五大要点</a></li>
+      <li><a href="https://jiese.kuaizhan.com/60/23/p2503973075e7e6" target="_blank" rel="noopener nofollow">第84季：从入门到精通之断念实战</a></li>
+      <li><a href="https://jiese.kuaizhan.com/60/46/p25039746636049" target="_blank" rel="noopener nofollow">第85季：戒色往事之失败激励篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/82/15/p250397616f569a" target="_blank" rel="noopener nofollow">第86季：SY导致的心理性格的异变</a></li>
+      <li><a href="https://jiese.kuaizhan.com/71/8/p2503977722c7de" target="_blank" rel="noopener nofollow">第87季：满精归来之能量管理</a></li>
+      <li><a href="https://jiese.kuaizhan.com/46/40/p25039793730d33" target="_blank" rel="noopener nofollow">第88季：戒色特种兵是怎样炼成的</a></li>
+      <li><a href="https://jiese.kuaizhan.com/26/91/p2503980934abcd" target="_blank" rel="noopener nofollow">第89季：论SY对人生运势的不良影响</a></li>
+      <li><a href="https://jiese.kuaizhan.com/2/79/p25039824389b55" target="_blank" rel="noopener nofollow">第90季：觉知的点化——你是觉知而非念头</a></li>
+      <li><a href="https://jiese.kuaizhan.com/50/29/p2503983874ca35" target="_blank" rel="noopener nofollow">第91季：戒者巅峰体验的研究</a></li>
+      <li><a href="https://jiese.kuaizhan.com/12/50/p2540611807b491" target="_blank" rel="noopener nofollow">第92季：夏季戒色养生的分析与对策</a></li>
+      <li><a href="https://jiese.kuaizhan.com/98/51/p257407584c9a08" target="_blank" rel="noopener nofollow">第93季：戒色价值观的培养</a></li>
+      <li><a href="https://jiese.kuaizhan.com/3/68/p26642915196f49" target="_blank" rel="noopener nofollow">第94季：过于紧张带来的负面影响</a></li>
+      <li><a href="https://jiese.kuaizhan.com/36/52/p269604621034a7" target="_blank" rel="noopener nofollow">第95季：不孕不育详尽专版</a></li>
+      <li><a href="https://jiese.kuaizhan.com/62/49/p2766145711c2fd" target="_blank" rel="noopener nofollow">第96季：恢复工程之养生集结篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/53/47/p282336252fa299" target="_blank" rel="noopener nofollow">第97季：SY伤肾细腻体会篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/48/5/p289557687d8f86" target="_blank" rel="noopener nofollow">第98季：戒SY重现清净光明坚固之相</a></li>
+      <li><a href="https://jiese.kuaizhan.com/18/86/p29679135322866" target="_blank" rel="noopener nofollow">第99季：断念之刃的精深磨砺</a></li>
+      <li><a href="https://jiese.kuaizhan.com/22/19/p6580923007c258" target="_blank" rel="noopener nofollow">第100季：恍若隔世之戒色五年体悟</a></li>
+      <li><a href="https://jiese.kuaizhan.com/81/57/p30952644303136" target="_blank" rel="noopener nofollow">第101季：破除恋癖之四件利器</a></li>
+      <li><a href="https://jiese.kuaizhan.com/84/54/p317833686fd716" target="_blank" rel="noopener nofollow">第102季：破解心魔怂恿专题</a></li>
+      <li><a href="https://jiese.kuaizhan.com/44/71/p32352240053781" target="_blank" rel="noopener nofollow">第103季：独处破戒的专题分析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/37/37/p353587188d0c3e" target="_blank" rel="noopener nofollow">第104季：戒油子的蜕变与逆袭</a></li>
+      <li><a href="https://jiese.kuaizhan.com/98/66/p354094197bb8c8" target="_blank" rel="noopener nofollow">第105季：睡眠障碍的分析与恢复</a></li>
+      <li><a href="https://jiese.kuaizhan.com/59/51/p3564535202ed65" target="_blank" rel="noopener nofollow">第106季：浅谈曾国藩的戒色绝学</a></li>
+      <li><a href="https://jiese.kuaizhan.com/61/63/p3566101868e0c7" target="_blank" rel="noopener nofollow">第107季：戒色后回归的十种感觉</a></li>
+      <li><a href="https://jiese.kuaizhan.com/10/15/p36750895882a7d" target="_blank" rel="noopener nofollow">第108季：如何提升戒色文章的实战转化率</a></li>
+      <li><a href="https://jiese.kuaizhan.com/24/53/p367537371f4805" target="_blank" rel="noopener nofollow">第109季：神衰患者的康复逆袭之路</a></li>
+      <li><a href="https://jiese.kuaizhan.com/94/12/p302191869d5124" target="_blank" rel="noopener nofollow">第110季：《菜根谭》对戒色的启示与意义</a></li>
+      <li><a href="https://jiese.kuaizhan.com/76/34/p39661332302b5a" target="_blank" rel="noopener nofollow">第111季：学会擦除脑中浮现的图像</a></li>
+      <li><a href="https://jiese.kuaizhan.com/42/93/p396614646af640" target="_blank" rel="noopener nofollow">第112季：戒色的十种力量</a></li>
+      <li><a href="https://jiese.kuaizhan.com/88/58/p396615708b861d" target="_blank" rel="noopener nofollow">第113季：SY对人际关系的不良影响</a></li>
+      <li><a href="https://jiese.kuaizhan.com/92/12/p499213704153d8" target="_blank" rel="noopener nofollow">第114季：戒色美如画之逆袭纯颜</a></li>
+      <li><a href="https://jiese.kuaizhan.com/55/7/p499212600c7bf6" target="_blank" rel="noopener nofollow">第115季：《传习录》对戒色的启示</a></li>
+      <li><a href="https://jiese.kuaizhan.com/49/2/p499209816943a6" target="_blank" rel="noopener nofollow">第116季：春季戒色养生的注意事项</a></li>
+      <li><a href="https://jiese.kuaizhan.com/18/66/p4990418525714e" target="_blank" rel="noopener nofollow">第117季：断念道场的修炼与进阶</a></li>
+      <li><a href="https://jiese.kuaizhan.com/56/21/p499037496d4321" target="_blank" rel="noopener nofollow">第118季：提升振动频率的秘密</a></li>
+      <li><a href="https://jiese.kuaizhan.com/87/16/p49787850323891" target="_blank" rel="noopener nofollow">第119季：学生党戒色专季</a></li>
+      <li><a href="https://jiese.kuaizhan.com/61/34/p49787697997f27" target="_blank" rel="noopener nofollow">第120季：戒色高手之路基础篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/97/45/p4977671133ffa2" target="_blank" rel="noopener nofollow">第121季：秋季戒色养生攻略</a></li>
+      <li><a href="https://jiese.kuaizhan.com/50/1/p49776511267a97" target="_blank" rel="noopener nofollow">第122季：戒色执行力的培养</a></li>
+      <li><a href="https://jiese.kuaizhan.com/14/32/p497759967b4168" target="_blank" rel="noopener nofollow">第123季：戒色快乐之道</a></li>
+      <li><a href="https://jiese.kuaizhan.com/31/81/p5836677300fcc3" target="_blank" rel="noopener nofollow">第124季：澄清对于断念口诀的误解</a></li>
+      <li><a href="https://jiese.kuaizhan.com/24/46/p65762097603a62" target="_blank" rel="noopener nofollow">第125季：正确处理戒色与生活的关系</a></li>
+      <li><a href="https://jiese.kuaizhan.com/66/97/p65762066776caf" target="_blank" rel="noopener nofollow">第126季：戒色钻石体系之戒色十规</a></li>
+      <li><a href="https://jiese.kuaizhan.com/41/51/p6576203169f752" target="_blank" rel="noopener nofollow">第127季：易经智慧与戒色之道</a></li>
+      <li><a href="https://jiese.kuaizhan.com/78/93/p6576200043a969" target="_blank" rel="noopener nofollow">第128季：《当下的力量》笔记分享与解析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/84/15/p6576195187124e" target="_blank" rel="noopener nofollow">第129季：学习《了凡四训》的心得体会</a></li>
+      <li><a href="https://jiese.kuaizhan.com/83/62/p657619179aef81" target="_blank" rel="noopener nofollow">第130季：戒色八年记</a></li>
+      <li><a href="https://jiese.kuaizhan.com/99/22/p65761883786e89" target="_blank" rel="noopener nofollow">第131季：戒色修心勇士之道</a></li>
+      <li><a href="https://jiese.kuaizhan.com/86/69/p65761825530c7c" target="_blank" rel="noopener nofollow">第132季：断念口诀的学、练、悟</a></li>
+      <li><a href="https://jiese.kuaizhan.com/26/58/p657617886b85bd" target="_blank" rel="noopener nofollow">第133季：戒色德训篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/49/49/p657600048e9844" target="_blank" rel="noopener nofollow">第134季：沉迷游戏的不良影响</a></li>
+      <li><a href="https://jiese.kuaizhan.com/46/88/p6575973815a489" target="_blank" rel="noopener nofollow">第135季：托利在斯坦福大学谈话笔记与解析</a></li>
+      <li><a href="https://jiese.kuaizhan.com/39/47/p657595620c1f65" target="_blank" rel="noopener nofollow">第136季：俞净意公给我们的启示</a></li>
+      <li><a href="https://jiese.kuaizhan.com/35/52/p727614798719b7" target="_blank" rel="noopener nofollow">第137季：控遗之道终极篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/84/22/p7276152511268c" target="_blank" rel="noopener nofollow">第138季：再谈压念的思想误区</a></li>
+      <li><a href="https://jiese.kuaizhan.com/57/14/p727615491a5b28" target="_blank" rel="noopener nofollow">第139季：戒色高手之路提高篇</a></li>
+      <li><a href="https://jiese.kuaizhan.com/14/27/p72761580924676" target="_blank" rel="noopener nofollow">第140季：九年零破的核心秘髓</a></li>
+    </ul>
+    <p class="meta"><span>阅读 2170291</span><span>点赞 4530</span></p>
+    <p class="note">本站为《戒为良药》目录索引（141 篇），正文版权归原作者「飞翔」及原站所有，点击标题前往原文阅读。内容仅供自省参考，不构成医疗建议，身体不适请及时就医。</p>
+  </article>
+  <aside class="qr">
+    <img src="/assets/qr.png" alt="二维码" width="109" height="109">
+    <p>扫描二维码<br>用手机访问本站</p>
+  </aside>
 </main>
+
 <footer class="foot">
-  <nav class="m-nav" aria-label="更多页面">
-    <a href="risk">踩过的坑</a>
-    <a href="road">建站路线</a>
-    <a href="./">主页</a>
-  </nav>
-  <div class="foot-top">
-    <nav class="foot-links" aria-label="页脚导航">
-      <a href="legal#terms">使用条款</a>
-      <a href="legal#disclaimer">免责声明</a>
-      <a href="legal#privacy">隐私声明</a>
-      <a href="legal#cookies">关于 Cookies</a>
-      <a href="legal#legal">法律信息</a>
-      <a href="legal#sitemap">网站地图</a>
-    </nav>
-    <p class="foot-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>China · 简体中文</span></p>
-  </div>
-  <p class="foot-copy">版权所有 © 画风 2026。保留一切权利。<span class="dot">·</span><span class="made">用 HTML 和 CSS AI 编写</span></p>
+  <a href="/">首页</a>
+  <a href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">原文站</a>
+  <span>© 2026 戒色宝典 · 目录索引</span>
 </footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-/* 画风 · 两页共用脚本（两页各内联一份在页面底部；改这份时记得另一页同步） */
-(function () {
-  "use strict";
-
-  var root = document.documentElement;
-  var KEY = "huafeng-theme-v2";
-  var meta = document.querySelector('meta[name="theme-color"]');
-
-  /* ---------- 深浅色（首屏主题已在 <head> 里先设好，这里只管同步和切换） ---------- */
-  function applyTheme(t) {
-    root.setAttribute("data-theme", t);
-    if (meta) meta.setAttribute("content", t === "dark" ? "#000000" : "#f6f8fc");
-    try { localStorage.setItem(KEY, t); } catch (e) {}
-  }
-  applyTheme(root.getAttribute("data-theme") === "dark" ? "dark" : "light");
-
-  var btn = document.getElementById("themeBtn");
-  if (btn) {
-    btn.addEventListener("click", function () {
-      applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
-    });
-  }
-
-  /* ---------- 顶栏描边 + 导航高亮（合并成一次滚动，每帧只算一遍） ---------- */
-  var top = document.querySelector(".top");
-  var navLinks = [].slice.call(document.querySelectorAll(".links a"));
-  var targets = navLinks.map(function (a) {
-    var href = a.getAttribute("href") || "";
-    if (href.charAt(0) !== "#") return null;   // 跨页链接不参与高亮
-    try { return document.querySelector(href); } catch (e) { return null; }
-  });
-  var ticking = false;
-
-  function paint() {
-    ticking = false;
-    var y = window.scrollY;
-    if (top) top.classList.toggle("scrolled", y > 8);
-    var idx = -1, i;
-    for (i = 0; i < targets.length; i++) {
-      if (targets[i] && targets[i].offsetTop <= y + 100) idx = i;
-    }
-    for (i = 0; i < navLinks.length; i++) navLinks[i].classList.toggle("on", i === idx);
-  }
-  function onScroll() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(paint);
-  }
-  window.addEventListener("scroll", onScroll, { passive: true });
-  paint();
-
-  /* ---------- 滚动淡入 ---------- */
-  var items = [].slice.call(document.querySelectorAll(".reveal"));
-  var born = Date.now();
-  if (!("IntersectionObserver" in window)) {
-    items.forEach(function (el) { el.classList.add("in"); });
-  } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add("in");
-          if (Date.now() - born < 1000) e.target.classList.add("pre");   // 刚加载就露出来的（如恢复滚动位置）不播淡入
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0, rootMargin: "0px 0px -80px 0px" });   // 不按比例算，再高的区块也能触发
-    items.forEach(function (el) { io.observe(el); });
-    // 一加载就在视口里的（比如刷新后恢复了滚动位置）直接显示，不播淡入，免得先空白一下
-    function sweep() {
-      items = items.filter(function (el) {
-        if (el.getBoundingClientRect().top < window.innerHeight) {
-          el.classList.add("in", "pre");
-          io.unobserve(el);
-          return false;
-        }
-        return true;
-      });
-    }
-    sweep();
-    window.addEventListener("load", sweep);
-  }
-
-  /* ---------- 兜底：动画没触发也要显示，绝不留白 ---------- */
-  setTimeout(function () {
-    [].slice.call(document.querySelectorAll(".reveal:not(.in)")).forEach(function (el) {
-      el.classList.add("in", "pre");
-    });
-  }, 2500);
-
-  /* ---------- 提示条（可点击的才接收鼠标事件） ---------- */
-  var toast = document.getElementById("toast");
-  var toastTimer = null;
-  var toastFn = null;
-
-  function hideToast() {
-    if (toast) toast.classList.remove("show", "act");
-    toastFn = null;
-  }
-  function showToast(msg, fn) {
-    if (!toast) return;
-    toast.textContent = msg;
-    toastFn = fn || null;
-    toast.classList.add("show");
-    toast.classList.toggle("act", !!toastFn);
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, toastFn ? 8000 : 1800);
-  }
-  if (toast) {
-    toast.addEventListener("click", function () {
-      var fn = toastFn;
-      hideToast();
-      if (fn) fn();
-    });
-  }
-
-  /* ---------- 离线缓存：有缓存先直出，后台比对，内容变了就提示刷新 ---------- */
-  if ("serviceWorker" in navigator && window.isSecureContext) {   // https 或本地 localhost
-    window.addEventListener("load", function () {
-      // 向 SW 报到：本次加载期间如果后台发现这页有更新，让它补发一次提示
-      var since = performance.timeOrigin || (Date.now() - performance.now());
-      var hello = function () {
-        if (navigator.serviceWorker.controller) {
-          navigator.serviceWorker.controller.postMessage({ type: "hf-hello", path: location.pathname, since: since });
-        }
-      };
-      navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(hello, function () {}).catch(function () {});
-    });
-    navigator.serviceWorker.addEventListener("message", function (e) {
-      if (e.data && e.data.type === "hf-updated") {
-        showToast("内容有更新，点这里刷新", function () { location.reload(); });
-      }
-    });
-  }
+(function(){
+  var b=document.getElementById('mbtn'), n=document.getElementById('nav');
+  if(b) b.addEventListener('click',function(){n.classList.toggle('open')});
 })();
+if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 </script>
 </body>
 </html>

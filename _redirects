@@ -1,27 +1,24 @@
-# 画风 · Cloudflare Pages 路由规则
+# 戒色宝典 · Cloudflare Pages 路由规则
 #
-# 这个站是纯静态多页站：页面里没有 pushState / history.pushState，
-# 没有前端路由，所以不需要 SPA 兜底。
-#
-# 之前的问题：仓库里没有 404.html，Cloudflare Pages 对任何无法解析的路径
-# 都会返回 index.html 且状态码 200（软 404）。后果是：
-#   1. robots.txt / sitemap.xml / manifest.json 全被首页吃掉，等于没上线；
-#   2. 搜索引擎会把大量重复内容的首页判成软 404，稀释站点信号。
-#
-# 现在的做法：加上 404.html 之后，Pages 会自动用它返回真实 404 状态码，
-# 不需要在这里写任何 catch-all 规则。以下几行只是把关键文件显式放行，
-# 保证它们一定按原样返回（规则自上而下匹配，第一条命中即生效）。
+# 纯静态站，无前端路由，不需要 SPA 兜底。
+# 已删除的旧页面（/notes /ai /api /risk /road）301 回首页，避免旧外链 404。
 
-# 爬虫与站点配置：必须按原样返回，不能被重写
 /robots.txt      /robots.txt      200
 /sitemap.xml     /sitemap.xml     200
 /manifest.json   /manifest.json   200
 
-# 清理 .html 后缀：站内链接统一写不带后缀的干净地址，少跳一次
-/ai.html        /ai              301
-/notes.html      /notes           301
-/api.html        /api             301
-/risk.html       /risk            301
-/road.html       /road            301
+# 清理 .html 后缀
 /index.html      /                301
-/legal.html /legal 301
+/legal.html      /legal           301
+
+# 旧页面收敛
+/notes           /                301
+/ai              /                301
+/api             /                301
+/risk            /                301
+/road            /                301
+/notes.html      /                301
+/ai.html         /                301
+/api.html        /                301
+/risk.html       /                301
+/road.html       /                301
