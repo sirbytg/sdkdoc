@@ -15,12 +15,12 @@
 <link rel="stylesheet" href="/assets/base.css">
 <style>
 /* ---------- 速查表页专用 ---------- */
-.nav-lite{display:flex;gap:20px;font-size:.95rem;color:var(--ink-2)}
+.nav-lite{display:flex;gap:20px;font-size:.95rem;color:var(--ink-2);flex:1 1 auto;min-width:0;overflow-x:auto;white-space:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.nav-lite::-webkit-scrollbar{display:none}.nav-lite a{flex:0 0 auto;white-space:nowrap}.brand{flex:0 0 auto}.brand-name{white-space:nowrap}
 .theme{margin-left:auto}
 .nav-lite a{position:relative;padding:4px 0;transition:color .2s}
 .nav-lite a:hover,.nav-lite a.on{color:var(--ink)}
 .nav-lite a.on::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--accent)}
-@media (max-width:760px){.nav-lite{gap:12px;font-size:.88rem}}
+@media (max-width:760px){.top-inner{padding:0 12px;gap:10px}.nav-lite{gap:12px;font-size:.88rem}.theme{width:32px;height:32px;flex:0 0 auto}.n-jump{gap:6px}.n-jump a{font-size:12px;padding:6px 11px}}
 
 .n-hero{padding:72px 0 8px;max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px}
 .n-hero .eyebrow{font-size:.76rem;letter-spacing:.24em;color:var(--ink-3);font-weight:600;margin-bottom:14px}
@@ -114,6 +114,7 @@ try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t=
     <a class="brand" href="./"><span class="brand-name">画风</span></a>
     <nav class="nav-lite" aria-label="站内导航">
       <a href="./">主页</a>
+      <a href="ai">AI 知识</a>
       <a href="notes">折腾笔记</a>
       <a href="api" class="on">API 速查</a>
       <a href="risk">踩过的坑</a>

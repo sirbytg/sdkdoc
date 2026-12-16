@@ -18,6 +18,7 @@
 /manifest.json   /manifest.json   200
 
 # 清理 .html 后缀：站内链接统一写不带后缀的干净地址，少跳一次
+/ai.html        /ai              301
 /notes.html      /notes           301
 /api.html        /api             301
 /risk.html       /risk            301
