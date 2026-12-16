@@ -20,6 +20,7 @@
 
 const COOKIE = "sid";
 const SESSION_DAYS = 30;
+const PBKDF2_ITER = 100000; // Workers 运行时上限 100000
 
 /* ---------- 工具 ---------- */
 const enc = new TextEncoder();
@@ -61,7 +62,7 @@ function randHex(n = 24) {
 async function hashPassword(password, salt) {
   const key = await crypto.subtle.importKey("raw", enc.encode(password), "PBKDF2", false, ["deriveBits"]);
   const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: enc.encode(salt), iterations: 120000, hash: "SHA-256" },
+    { name: "PBKDF2", salt: enc.encode(salt), iterations: PBKDF2_ITER, hash: "SHA-256" },
     key,
     256
   );
@@ -334,7 +335,9 @@ export async function onRequest(context) {
     const count = await d.prepare(`SELECT COUNT(*) AS c FROM users`).first();
     const first = !count || !count.c;
     const salt = randHex(16);
-    const hash = await hashPassword(p, salt);
+    let hash;
+    try { hash = await hashPassword(p, salt); }
+    catch (e) { return bad("口令加密失败：" + ((e && e.message) || e), 500); }
     try {
       const r = await d.prepare(`INSERT INTO users(username,pass_hash,salt,role,created_at) VALUES(?1,?2,?3,?4,?5)`)
         .bind(u, hash, salt, first ? "admin" : "viewer", Date.now()).run();
