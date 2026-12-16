@@ -14,8 +14,8 @@
    POST   /api/admin/users/:id/reset   重置密码（返回临时密码）
    GET    /api/admin/stats?days=7  访问统计
    GET    /api/admin/visits?limit=100  访客明细（含 IP）
-   POST   /api/admin/content       新增/更新一季
-   DELETE /api/admin/content/:n    删除一季
+   POST   /api/admin/content       新增/更新内容（{slug,title,text}；纯数字=某一季，字母=普通文章）
+   DELETE /api/admin/content/:slug 删除内容
 */
 
 const COOKIE = "sid";
@@ -212,20 +212,25 @@ function renderBody(text) {
   }).join("\n\n");
 }
 
-function buildPage(n, title, text, shell) {
+function buildPage(slug, title, text, shell) {
+  const isSeason = /^\d+$/.test(slug);
+  const eyebrow = isSeason ? `《戒为良药》· ${cn(parseInt(slug, 10))}` : "戒色网站 · 文章";
+  const pageTitle = isSeason ? `第${slug}季：${esc(title)} · 戒色网站` : `${esc(title)} · 戒色网站`;
+  const desc = isSeason
+    ? `《戒为良药》第${slug}季全文：${esc(title)}。作者飞翔。`
+    : `${esc(title)}。戒色网站。`;
   const head = shell.split("<main>")[0]
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>第${n}季：${esc(title)} · 戒色网站</title>`)
-    .replace(/<meta name="description" content="[\s\S]*?">/, `<meta name="description" content="《戒为良药》第${n}季全文：${esc(title)}。作者飞翔。">`);
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${pageTitle}</title>`)
+    .replace(/<meta name="description" content="[\s\S]*?">/, `<meta name="description" content="${desc}">`);
   const tail = shell.split("</main>")[1] || "";
-  const prev = n > 1 ? `      <a class="btn line" href="/s${n - 1}">上一季</a>\n` : "";
-  const next = `      <a class="btn line" href="/s${n + 1}">下一季</a>\n`;
+  const n = parseInt(slug, 10);
+  const prev = (isSeason && n > 1) ? `      <a class="btn line" href="/s${n - 1}">上一季</a>\n` : "";
+  const next = isSeason ? `      <a class="btn line" href="/s${n + 1}">下一季</a>\n` : "";
+  const meta = isSeason ? `    <div class="meta">\n      <span>作者 <b>飞翔</b></span>\n    </div>\n` : "";
   const art = `<article class="card">
-    <p class="eyebrow">《戒为良药》· ${cn(n)}</p>
+    <p class="eyebrow">${eyebrow}</p>
     <h1>${esc(title)}</h1>
-    <div class="meta">
-      <span>作者 <b>飞翔</b></span>
-    </div>
-    <div class="rule"></div>
+${meta}    <div class="rule"></div>
 
 ${renderBody(text)}
 
@@ -237,41 +242,65 @@ ${prev}${next}    </div>
   return head + "<main>\n  " + art + "\n</main>" + tail;
 }
 
-async function saveContent(env, n, title, text) {
-  if (!env.GITHUB_TOKEN) throw new Error("后台还没有配置 GITHUB_TOKEN，无法写入内容");
-  const tpl = (await ghFile(env, "s1.html")) || (await ghFile(env, "s11.html"));
-  if (!tpl) throw new Error("找不到页面模板 s1.html");
-  const existing = await ghFile(env, `s${n}.html`);
-  const page = buildPage(n, title, text, existing ? existing.text : tpl.text);
-  await ghPut(env, `s${n}.html`, page, `站内发布 第${n}季：${title}`, existing ? existing.sha : null);
-
-  /* 首页目录同步 */
-  const idx = await ghFile(env, "index.html");
-  if (idx) {
-    const label = `第${n}季：${title}`;
-    let html = idx.text;
-    const has = new RegExp(`<a class="in" href="/s${n}">[^<]*</a>`);
-    const plain = new RegExp(`<li[^>]*>(?:<span[^>]*>)?第${n}季：[^<]*(?:</span>)?</li>`);
-    if (has.test(html)) {
-      html = html.replace(has, `<a class="in" href="/s${n}">${esc(label)}</a>`);
-    } else if (plain.test(html)) {
-      html = html.replace(plain, `<li><a class="in" href="/s${n}">${esc(label)}</a></li>`);
-    } else {
-      /* 目录里没有这一季，插到最后一组末尾 */
-      const mark = html.lastIndexOf("</ul>");
-      if (mark > -1) html = html.slice(0, mark) + `<li><a class="in" href="/s${n}">${esc(label)}</a></li>\n      ` + html.slice(mark);
-    }
-    if (html !== idx.text) await ghPut(env, "index.html", html, `同步目录：第${n}季`, idx.sha);
-  }
-  return true;
+const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,39}$/;
+function fileOf(slug) {
+  return /^\d+$/.test(slug) ? `s${slug}.html` : `${slug}.html`;
+}
+function hrefOf(slug) {
+  return /^\d+$/.test(slug) ? `/s${slug}` : `/${slug}`;
 }
 
-async function deleteContent(env, n) {
+async function syncIndex(env, slug, title) {
+  const isSeason = /^\d+$/.test(slug);
+  const idx = await ghFile(env, "index.html");
+  if (!idx) return;
+  let html = idx.text;
+  const href = hrefOf(slug);
+  const label = isSeason ? `第${slug}季：${title}` : title;
+  const linkRe = new RegExp(`<a class="in" href="${href.replace(/\//g, "\\/")}">[^<]*</a>`);
+  const item = `<li><a class="in" href="${href}">${esc(label)}</a></li>`;
+
+  if (linkRe.test(html)) {
+    html = html.replace(linkRe, `<a class="in" href="${href}">${esc(label)}</a>`);
+  } else if (isSeason) {
+    const mark = html.lastIndexOf("</ul>");
+    if (mark > -1) html = html.slice(0, mark) + "  " + item + "\n      " + html.slice(mark);
+  } else {
+    /* 普通文章统一收进「更多文章」分组 */
+    const gx = html.indexOf('id="gx"');
+    if (gx > -1) {
+      const ulEnd = html.indexOf("</ul>", gx);
+      if (ulEnd > -1) html = html.slice(0, ulEnd) + "  " + item + "\n      " + html.slice(ulEnd);
+    } else {
+      const gridEnd = html.lastIndexOf("</section>");
+      const block = `\n    <section class="block" id="gx">\n      <h2>更多文章</h2>\n      <ul class="list">\n        ${item}\n      </ul>\n    </section>`;
+      if (gridEnd > -1) html = html.slice(0, gridEnd + 10) + block + html.slice(gridEnd + 10);
+    }
+  }
+  if (html !== idx.text) await ghPut(env, "index.html", html, `同步目录：${label}`, idx.sha);
+}
+
+async function saveContent(env, slug, title, text) {
+  if (!env.GITHUB_TOKEN) throw new Error("后台还没有配置 GITHUB_TOKEN，无法写入内容");
+  /* 标题里自带「第N季：」时去掉，避免目录里出现两遍 */
+  if (/^\d+$/.test(slug)) title = title.replace(new RegExp("^第\\s*" + slug + "\\s*季\\s*[：:]\\s*"), "").trim();
+  const tpl = await ghFile(env, "s1.html");
+  if (!tpl) throw new Error("找不到页面模板 s1.html");
+  const file = fileOf(slug);
+  const existing = await ghFile(env, file);
+  const page = buildPage(slug, title, text, existing ? existing.text : tpl.text);
+  await ghPut(env, file, page, `发布 ${title}`, existing ? existing.sha : null);
+  await syncIndex(env, slug, title);
+  return hrefOf(slug);
+}
+
+async function deleteContent(env, slug) {
   if (!env.GITHUB_TOKEN) throw new Error("后台还没有配置 GITHUB_TOKEN，无法删除内容");
-  const f = await ghFile(env, `s${n}.html`);
-  if (!f) throw new Error(`第${n}季页面不存在`);
+  const file = fileOf(slug);
+  const f = await ghFile(env, file);
+  if (!f) throw new Error("这个页面不存在");
   const repo = env.GITHUB_REPO || "sirbytg/sdkdoc";
-  const r = await fetch(`https://api.github.com/repos/${repo}/contents/s${n}.html`, {
+  const r = await fetch(`https://api.github.com/repos/${repo}/contents/${file}`, {
     method: "DELETE",
     headers: {
       Authorization: `Bearer ${env.GITHUB_TOKEN}`,
@@ -279,18 +308,32 @@ async function deleteContent(env, n) {
       "Content-Type": "application/json",
       "User-Agent": "jiese-admin",
     },
-    body: JSON.stringify({ message: `删除 第${n}季`, sha: f.sha, branch: "main" }),
+    body: JSON.stringify({ message: `删除 ${slug}`, sha: f.sha, branch: "main" }),
   });
   if (!r.ok) throw new Error("删除失败：" + r.status);
 
   const idx = await ghFile(env, "index.html");
   if (idx) {
-    const re = new RegExp(`\\s*<li[^>]*>\\s*<a class="in" href="/s${n}">[^<]*</a>\\s*</li>`, "g");
+    const href = hrefOf(slug).replace(/\//g, "\\/");
+    const re = new RegExp(`\\s*<li[^>]*>\\s*<a class="in" href="${href}">[^<]*</a>\\s*</li>`, "g");
     let html = idx.text.replace(re, "");
-    if (html !== idx.text) await ghPut(env, "index.html", html, `目录移除：第${n}季`, idx.sha);
+    /* 「更多文章」分组删空后整块去掉，免得首页留个空标题 */
+    const gx = html.indexOf('id="gx"');
+    if (gx > -1) {
+      const secStart = html.lastIndexOf("<section", gx);
+      const secEnd = html.indexOf("</section>", gx);
+      if (secStart > -1 && secEnd > -1) {
+        const block = html.slice(secStart, secEnd + 10);
+        if (block.indexOf("<li") === -1) {
+          html = html.replace(new RegExp("\\n[ \\t]*" + block.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*"), "\n    ");
+        }
+      }
+    }
+    if (html !== idx.text) await ghPut(env, "index.html", html, `目录移除：${slug}`, idx.sha);
   }
   return true;
 }
+
 
 /* ---------- 主路由 ---------- */
 export async function onRequest(context) {
@@ -484,29 +527,35 @@ export async function onRequest(context) {
     }
 
     if (path === "/admin/content" && method === "POST") {
-      const { n, title, text } = await body();
-      const num = parseInt(n, 10);
-      if (!(num >= 1 && num <= 999)) return bad("季号要在 1-999 之间");
-      if (!String(title || "").trim()) return bad("标题不能为空");
-      if (!String(text || "").trim()) return bad("正文不能为空");
+      const b = await body();
+      let slug = String(b.slug || b.n || "").trim().toLowerCase();
+      const title = String(b.title || "").trim();
+      const text = String(b.text || "");
+      if (!title) return bad("标题不能为空");
+      if (!text.trim()) return bad("正文不能为空");
+      if (!slug) slug = "p" + Date.now().toString(36);
+      if (!/^\d{1,4}$/.test(slug) && !SLUG_RE.test(slug)) {
+        return bad("地址只能用字母、数字、短横线，比如 141 或 my-note");
+      }
       try {
-        await saveContent(env, num, String(title).trim(), String(text));
+        const url = await saveContent(env, slug, title, text);
+        await audit(d, u, "content-save", `${slug} ${title}`, ip);
+        return json({ ok: true, url });
       } catch (e) {
         return bad(e.message, 500);
       }
-      await audit(d, u, "content-save", `第${num}季 ${title}`, ip);
-      return json({ ok: true, url: `/s${num}` });
     }
 
     if (seg[1] === "content" && seg[2] && method === "DELETE") {
-      const num = parseInt(seg[2], 10);
+      const slug = decodeURIComponent(seg[2]).toLowerCase();
+      if (!/^\d{1,4}$/.test(slug) && !SLUG_RE.test(slug)) return bad("地址不合法");
       try {
-        await deleteContent(env, num);
+        await deleteContent(env, slug);
+        await audit(d, u, "content-delete", slug, ip);
+        return json({ ok: true });
       } catch (e) {
         return bad(e.message, 500);
       }
-      await audit(d, u, "content-delete", `第${num}季`, ip);
-      return json({ ok: true });
     }
   }
 

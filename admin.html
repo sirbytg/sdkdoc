@@ -98,14 +98,14 @@ th{color:#7c8798;font-weight:600;font-size:12.5px;background:#fafbfe}
   <!-- 内容 -->
   <div class="main" id="tab-content">
     <aside class="panel side">
-      <input class="search" id="search" placeholder="搜索季号或标题…">
+      <input class="search" id="search" placeholder="搜索地址或标题…">
       <div class="list" id="list"></div>
-      <button class="btn ghost sm" id="newBtn" style="margin-top:10px">＋ 新增一季</button>
+      <button class="btn ghost sm" id="newBtn" style="margin-top:10px">＋ 新增内容</button>
     </aside>
     <section class="panel edit">
       <div class="hd"><h2 id="cur">选一季开始编辑</h2><span class="tips" id="meta" style="margin:0"></span></div>
       <div class="field"><label>标题（会同步到首页目录）</label><input id="title" disabled placeholder="标题"></div>
-      <div class="field"><label>季号</label><input id="num" disabled placeholder="13" style="width:120px"></div>
+      <div class="field"><label>地址（数字=某一季，如 141；字母=普通文章，如 jingyan；留空自动生成）</label><input id="num" disabled placeholder="141 或 jingyan" style="max-width:320px"></div>
       <div class="field"><label>正文（空行分段；「## 」小标题；「- 」列表项）</label>
         <textarea id="body" spellcheck="false" disabled></textarea></div>
       <div class="tools">
@@ -200,17 +200,24 @@ async function api(url, opt){
 async function loadToc(){
   const r = await fetch("/index.html?t=" + Date.now());
   const html = await r.text();
-  const re = /<a class="in" href="\/s(\d+)">([^<]+)<\/a>/g;
+  const re = /<a class="in" href="\/([^"]+)">([^<]+)<\/a>/g;
   let m; toc = [];
-  while((m = re.exec(html))) toc.push({ n: parseInt(m[1],10), title: m[2].replace(/^第\d+季：/,"") });
-  toc.sort((a,b)=>a.n-b.n);
+  while((m = re.exec(html))) {
+    const raw = m[1];
+    const isSeason = /^s\d+$/.test(raw);
+    toc.push({ slug: isSeason ? raw.slice(1) : raw, isSeason: isSeason, title: m[2].replace(/^第\d+季：/,"") });
+  }
+  toc.sort(function(a,b){ return (b.isSeason - a.isSeason) || (a.isSeason ? a.slug - b.slug : a.slug.localeCompare(b.slug)); });
   renderList();
 }
 
 function renderList(){
   const q = $("search").value.trim();
-  $("list").innerHTML = toc.filter(it => !q || String(it.n).indexOf(q)===0 || it.title.indexOf(q)>=0)
-    .map(it => '<a href="#" data-n="' + it.n + '"' + (cur===it.n?' class="on"':'') + '><span class="num">' + it.n + '</span>' + esc(it.title) + '</a>').join("");
+  $("list").innerHTML = toc.filter(function(it){ return !q || String(it.slug).indexOf(q)===0 || it.title.indexOf(q)>=0; })
+    .map(function(it){
+      return '<a href="#" data-slug="' + esc(it.slug) + '"' + (cur===it.slug?' class="on"':'') +
+        '><span class="num">' + (it.isSeason ? it.slug : "文") + '</span>' + esc(it.title) + '</a>';
+    }).join("");
 }
 
 /* ---------- 读页面 ---------- */
@@ -231,18 +238,19 @@ function pageToText(html){
   return { title: h1 ? h1.textContent.trim() : "", text: lines.join("\n").replace(/\n{3,}/g,"\n\n").trim() };
 }
 
-async function openSeason(n){
-  cur = n;
+async function openSeason(slug){
+  cur = slug;
   renderList();
-  $("cur").textContent = "第 " + n + " 季";
+  const isSeason = /^\d+$/.test(slug);
+  $("cur").textContent = isSeason ? ("第 " + slug + " 季") : "文章页";
   $("meta").textContent = "读取中…";
   $("status").textContent = "";
   $("msg").className = "msg";
   try{
-    const r = await fetch("/s" + n + ".html?t=" + Date.now());
-    if(!r.ok) throw new Error("这一季还没有页面，可以自己填内容后保存新建");
+    const r = await fetch("/" + (isSeason ? "s" + slug : slug) + ".html?t=" + Date.now());
+    if(!r.ok) throw new Error("这个页面还不存在，可以自己填内容后保存新建");
     const p = pageToText(await r.text());
-    $("num").value = n;
+    $("num").value = slug;
     $("title").value = p.title;
     $("body").value = p.text;
     $("title").disabled = $("body").disabled = $("num").disabled = false;
@@ -256,15 +264,15 @@ async function openSeason(n){
 
 /* ---------- 保存 / 删除 ---------- */
 $("save").addEventListener("click", async () => {
-  const n = parseInt($("num").value,10), title = $("title").value.trim(), text = $("body").value;
-  if(!n || !title || !text.trim()) return msg("msg","季号、标题、正文都要填","err");
+  const slug = $("num").value.trim().toLowerCase(), title = $("title").value.trim(), text = $("body").value;
+  if(!title || !text.trim()) return msg("msg","标题和正文都要填","err");
   $("save").disabled = true; $("status").textContent = "提交中…";
   try{
-    await api("/api/admin/content", { method:"POST", body: JSON.stringify({ n, title, text }) });
+    const j = await api("/api/admin/content", { method:"POST", body: JSON.stringify({ slug, title, text }) });
     $("status").textContent = "";
-    msg("msg","已保存第 " + n + " 季，约 30 秒后前台可见。","ok");
+    msg("msg","已保存，约 30 秒后前台可见：" + (j.url || ""),"ok");
     await loadToc();
-    cur = n; renderList();
+    cur = slug; renderList();
   } catch(e){
     $("status").textContent = "";
     msg("msg","保存失败：" + e.message, "err");
@@ -272,13 +280,13 @@ $("save").addEventListener("click", async () => {
 });
 
 $("del").addEventListener("click", async () => {
-  const n = parseInt($("num").value,10);
-  if(!n) return;
-  if(!confirm("确定删除第 " + n + " 季？页面文件会被删掉，首页目录里的这条也会移除。")) return;
+  const slug = $("num").value.trim().toLowerCase();
+  if(!slug) return;
+  if(!confirm("确定删除「" + ($("title").value || slug) + "」？页面文件会被删掉，首页目录里的这条也会移除。")) return;
   $("del").disabled = true;
   try{
-    await api("/api/admin/content/" + n, { method:"DELETE" });
-    msg("msg","第 " + n + " 季已删除，约 30 秒生效。","ok");
+    await api("/api/admin/content/" + encodeURIComponent(slug), { method:"DELETE" });
+    msg("msg","已删除，约 30 秒生效。","ok");
     $("title").value = ""; $("body").value = ""; cur = null;
     await loadToc();
   } catch(e){
@@ -289,13 +297,14 @@ $("del").addEventListener("click", async () => {
 $("reload").addEventListener("click", () => { if(cur) openSeason(cur); });
 
 $("newBtn").addEventListener("click", () => {
-  const next = toc.length ? Math.max.apply(null, toc.map(t=>t.n)) + 1 : 141;
+  const nums = toc.filter(function(t){ return t.isSeason; }).map(function(t){ return parseInt(t.slug, 10); });
+  const next = nums.length ? Math.max.apply(null, nums) + 1 : 141;
   cur = null; renderList();
-  $("cur").textContent = "新增一季";
+  $("cur").textContent = "新增内容";
   $("num").value = next; $("title").value = ""; $("body").value = "";
   $("num").disabled = $("title").disabled = $("body").disabled = false;
   $("save").disabled = false; $("reload").disabled = true; $("del").disabled = true;
-  $("meta").textContent = "默认季号 " + next + "，可改";
+  $("meta").textContent = "地址默认 " + next + "（接着往下排季）；想发普通文章就改成字母，比如 jingyan";
   $("msg").className = "msg";
   $("title").focus();
 });
@@ -391,10 +400,10 @@ async function loadVisits(){
 /* ---------- 交互 ---------- */
 $("search").addEventListener("input", renderList);
 $("list").addEventListener("click", (e) => {
-  const a = e.target.closest("a[data-n]");
+  const a = e.target.closest("a[data-slug]");
   if(!a) return;
   e.preventDefault();
-  openSeason(parseInt(a.getAttribute("data-n"),10));
+  openSeason(a.getAttribute("data-slug"));
 });
 document.querySelectorAll(".tabs a[data-tab]").forEach(a => {
   a.addEventListener("click", (e) => {
