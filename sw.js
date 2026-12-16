@@ -3,9 +3,10 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "huafeng-speed-v9";
+var VERSION = "huafeng-speed-v10";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
+var NAV_TIMEOUT = 1200;
 var PAGES = ["./", "./ai", "./notes", "./api", "./risk", "./road", "./legal", "/404.html"];
 var ASSETS = ["/assets/base.css", "/assets/site.js", "/favicon.svg"];
 
@@ -64,21 +65,25 @@ self.addEventListener("fetch", function (e) {
 
   var url = key(req.url);
 
-  /* 页面本身（HTML）：永远先要网络的新版，改版立刻生效；
-     只有彻底断网、连不上时才退回缓存，绝不拿旧页面冒充新版。 */
+  /* 页面本身（HTML）：有缓存时最多等 NAV_TIMEOUT；
+     等不到就先出缓存页（后台继续拿新版），避免点链接像卡死。
+     没有缓存只能等网络，等不到就重试一次。 */
   if (req.mode === "navigate") {
-    e.respondWith(
-      fetch(req).then(function (res) {
-        if (res && res.ok && res.type === "basic") save(url, res.clone());
-        return res;
-      }).catch(function () {
-        return caches.open(CACHE).then(function (c) {
-          return c.match(url, { ignoreVary: true });
-        }).then(function (hit) {
-          return hit || fetch(req);
+    e.respondWith(caches.open(CACHE).then(function (c) {
+      return c.match(url, { ignoreVary: true }).then(function (hit) {
+        var net = fetch(req).then(function (res) {
+          if (res && res.ok && res.type === "basic") save(url, res.clone());
+          return res;
         });
-      })
-    );
+        /* 没有缓存：只能等网络 */
+        if (!hit) return net.catch(function () { return fetch(req); });
+        /* 有缓存：给网络 NAV_TIMEOUT 毫秒，超时先出缓存页，后台继续拿新版 */
+        var wait = new Promise(function (resolve) {
+          setTimeout(function () { resolve(hit); }, NAV_TIMEOUT);
+        });
+        return Promise.race([net, wait]).catch(function () { return hit; });
+      });
+    }));
     return;
   }
 
