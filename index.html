@@ -3,247 +3,330 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>戒为良药</title>
-<meta name="description" content="戒为良药 目录：戒色宝典全季索引，共 140 季。">
-<meta name="theme-color" content="#7294d7">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=6">
+<title>戒色宝典 · 戒为良药全 140 季</title>
+<meta name="description" content="《戒为良药》全 140 季目录索引，按季分组的完整篇目，点击直达原文。">
+<meta name="theme-color" content="#3b7bf0">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=7">
 <meta name="referrer" content="no-referrer">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f0f0f0;color:#333;font-family:"Microsoft YaHei","微软雅黑",Helvetica,Tahoma,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
-a{text-decoration:none}
-.bar{background:#7294d7;position:relative;z-index:30}
-.bar .in{width:840px;max-width:100%;margin:0 auto;height:60px;display:flex;align-items:center;position:relative}
-.logo{width:40px;height:40px;border-radius:50%;background:#1a1a1a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1.1;letter-spacing:1px;flex:0 0 auto;text-align:center}
-.brand{color:#fff;font-size:23px;margin-left:12px;letter-spacing:1px;white-space:nowrap}
-nav{margin-left:auto;display:flex;gap:10px;min-width:0}
-nav a{color:#fff;font-size:16px;line-height:60px;padding:0 5px;white-space:nowrap;opacity:.95}
-nav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
-.mbtn{display:none}
-.wrap{width:840px;max-width:100%;margin:22px auto 0;display:flex;gap:20px;align-items:flex-start}
-.card{flex:1 1 auto;min-width:0;background:#fff;padding:34px 40px 34px;min-height:620px}
-h1{font-size:20px;font-weight:400;color:#333;margin:0 0 8px;line-height:1.4}
-.date{font-size:12px;color:#999;margin:0 0 26px}
-ul{list-style:none;margin:0;padding:0}
-li{position:relative;padding:8px 0 8px 26px;line-height:1.6}
-li::before{content:"";position:absolute;left:4px;top:19px;width:6px;height:6px;border-radius:50%;background:#4a7cd0}
-li a{color:#4a7cd0;font-size:16px}
-li a:hover{text-decoration:underline}
-.tag{display:inline-block;margin-left:6px;padding:0 5px;border:1px solid #d9dfe8;color:#8a94a6;font-size:11px;line-height:16px;border-radius:2px;vertical-align:1px;background:#f7f8fa}
-.meta{margin:30px 0 0;padding-top:18px;border-top:1px solid #eee;font-size:13px;color:#999}
-.meta span+span{margin-left:16px}
-.note{margin:14px 0 0;font-size:12px;color:#aaa;line-height:1.8}
-.qr{flex:0 0 133px;background:#fff;padding:14px 12px 16px;text-align:center}
-.qr img{width:100%;height:auto;display:block;image-rendering:pixelated}
-.qr p{margin:10px 0 0;font-size:13px;color:#999;line-height:1.5}
-.foot{width:840px;max-width:100%;margin:18px auto 40px;font-size:12px;color:#999;display:flex;flex-wrap:wrap;gap:6px 14px;padding:0 2px}
-.foot a{color:#999}
-.foot a:hover{color:#4a7cd0}
-@media (max-width:860px){
-  .bar .in{width:100%;height:60px;padding:0 14px;justify-content:center}
-  .logo{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:34px;height:34px;font-size:11px}
-  .brand{display:block;margin:0;font-size:20px;letter-spacing:2px}
-  .mbtn{display:flex;position:absolute;right:6px;top:0;height:60px;width:44px;align-items:center;justify-content:center;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:0}
-  nav{display:none;position:absolute;left:0;right:0;top:60px;margin:0;flex-direction:column;background:#fff;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:4px 0}
-  nav.open{display:flex}
-  nav a{color:#333;font-size:16px;line-height:48px;padding:0 22px;border-bottom:1px solid #f3f3f3;opacity:1}
-  nav a:last-child{border-bottom:0}
-  .wrap{width:100%;margin:0 auto;display:block;padding:0}
-  .card{padding:26px 20px 30px;min-height:0}
-  h1{font-size:24px;font-weight:400;margin-bottom:6px}
-  .date{font-size:14px;margin-bottom:22px}
-  li{padding:9px 0 9px 20px;line-height:1.5}
-  li::before{top:17px;width:6px;height:6px;left:2px}
-  li a{font-size:16px}
-  .tag{font-size:10px;line-height:14px;padding:0 3px;margin-left:3px;border-color:#e3e7ee;color:#a2aab8}
-  .qr{display:none}
-  .foot{width:100%;padding:0 16px 26px;margin:6px auto 0}
+:root{
+  --blue:#3b7bf0;--blue-d:#2a63d6;--ink:#101828;--ink2:#475467;--ink3:#98a2b3;
+  --line:#e6eaf0;--bg:#f6f8fb;--card:#fff;--radius:14px;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* 顶栏 */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line)}
+.hin{height:64px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;letter-spacing:.5px}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-style:normal;font-weight:400}
+nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+nav a{font-size:14.5px;color:var(--ink2);transition:color .15s}
+nav a:hover{color:var(--blue)}
+.ghost{border:1px solid var(--line);border-radius:9px;padding:7px 14px;font-size:14px;color:var(--ink2);transition:.15s}
+.ghost:hover{border-color:#c7d6f5;color:var(--blue)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#4d8bff 0%,#3b7bf0 45%,#2a63d6 100%)}
+.hero::after{content:"";position:absolute;right:-120px;top:-140px;width:560px;height:560px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.05)}
+.hero .wrap{position:relative;z-index:2;padding:62px 28px 66px}
+.eyebrow{font-size:13px;letter-spacing:.34em;color:rgba(255,255,255,.72);margin:0 0 18px}
+.hero h1{margin:0 0 16px;font-size:clamp(32px,4.6vw,54px);line-height:1.15;letter-spacing:-.02em;color:#fff;font-weight:800}
+.hero p{margin:0;max-width:620px;font-size:16px;line-height:1.85;color:rgba(255,255,255,.86)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:10px;font-size:15px;font-weight:600;transition:transform .16s,box-shadow .2s,background .2s}
+.btn.solid{background:#fff;color:#2a63d6;box-shadow:0 8px 20px -8px rgba(10,40,100,.5)}
+.btn.solid:hover{transform:translateY(-2px)}
+.btn.line{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn.line:hover{background:rgba(255,255,255,.12)}
+
+/* 分类条 */
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:26px 0 6px}
+.chips a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 15px;font-size:14px;color:var(--ink2);transition:.15s}
+.chips a:hover{border-color:#bcd0f7;color:var(--blue);box-shadow:0 4px 12px -6px rgba(59,123,240,.5)}
+
+/* 目录 */
+main{padding:8px 0 60px}
+.grid{max-width:880px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:8px 30px 26px}
+.block{padding:20px 0 6px;scroll-margin-top:80px;border-bottom:1px solid #f0f3f8}
+.block:last-child{border-bottom:0}
+.block h2{margin:0 0 12px;font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:9px}
+.block h2::before{content:"";width:3px;height:15px;border-radius:2px;background:var(--blue)}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:6px 0;border-bottom:1px dashed #f0f3f8;display:flex;align-items:baseline;gap:8px}
+.list li:last-child{border-bottom:0}
+.list a{font-size:14.5px;color:var(--ink2);line-height:1.75;transition:color .15s}
+.list a:hover{color:var(--blue)}
+.list i{flex:0 0 auto;font-style:normal;font-size:11px;line-height:16px;padding:0 5px;border:1px solid #e6eaf0;border-radius:3px;color:#aab4c4;background:#fafbfd}
+
+/* 说明 + 页脚 */
+.note{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;font-size:13.5px;color:var(--ink3);line-height:1.9}
+.note b{color:var(--ink2);font-weight:600}
+footer{border-top:1px solid var(--line);background:#fff}
+.fin{padding:26px 28px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--ink3)}
+.fin a:hover{color:var(--blue)}
+
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .hin{height:56px;gap:10px}
+  nav{gap:14px}
+  nav a{font-size:13px}
+  nav a.hide-s{display:none}
+  .hero .wrap{padding:34px 16px 36px}
+  .hero p{font-size:14.5px;line-height:1.8}
+  .acts{margin-top:24px}
+  .btn{height:42px;padding:0 18px;font-size:14px}
+  .chips{padding:16px 0 2px;gap:8px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips::-webkit-scrollbar{display:none}
+  .chips a{padding:7px 12px;font-size:13px;flex:0 0 auto}
+  .grid{padding:4px 18px 18px;margin-top:16px}
+  .block{padding:16px 0 4px}
+  .list a{font-size:14px}
+  .fin{padding:22px 16px}
 }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="in">
-    <div class="logo">戒色</div>
-    <a class="brand" href="/">戒色宝典</a>
-    <button class="mbtn" id="mbtn" aria-label="菜单">&#9776;</button>
-    <nav id="nav">
-        <a href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">宝典作品</a>
-        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=3219903460" target="_blank" rel="noopener nofollow">戒为良药</a>
-        <a href="https://jiese.kuaizhan.com/98/75/p260533113f888c" target="_blank" rel="noopener nofollow">以戒为师</a>
-        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=6524568346" target="_blank" rel="noopener nofollow">飞翔格言图集</a>
-        <a href="https://jiese.kuaizhan.com/v2/categories/post-list?post_category_id=6002452686" target="_blank" rel="noopener nofollow">宝典早期文章</a>
+<header>
+  <div class="wrap hin">
+    <a class="logo" href="/"><i>戒</i>戒色宝典</a>
+    <nav>
+      <a href="#g0">目录</a>
+      <a href="/legal">条款与声明</a>
+      <a class="hide-s" href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">原文站</a>
+      <a class="ghost" href="#g0">开始阅读</a>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <article class="card">
-    <h1>戒为良药</h1>
-    <p class="date">2026-02-09</p>
-    <ul>
-      <li><a href="https://jiese.kuaizhan.com/68/36/p21594404124029" target="_blank" rel="noopener nofollow">我戒色2年3个月的体悟（附：戒色的十个阶段）<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/68/49/p21594466558661" target="_blank" rel="noopener nofollow">第1季：屡戒屡败的根本原因——洗脑不彻底<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/52/76/p215944380844df" target="_blank" rel="noopener nofollow">第2季：屡戒屡败的思想误区之为恢复性功能而戒<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/84/77/p249117564b03bb" target="_blank" rel="noopener nofollow">第3季：教你彻底摆脱频遗的烦恼<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/10/58/p2159454180d2c8" target="_blank" rel="noopener nofollow">第4季：警惕欲望休眠期和戒色厌倦情绪<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/9/41/p231776079e5194" target="_blank" rel="noopener nofollow">第5季：怎样补才能补到位<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/5/36/p232338414c08c7" target="_blank" rel="noopener nofollow">第6季：前列腺炎、精索静脉曲张、早泄阳痿的恢复<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/53/98/p232730484f21af" target="_blank" rel="noopener nofollow">第7季：戒色三阶段以及熬夜久坐的深入分析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/9/81/p2330332710faff" target="_blank" rel="noopener nofollow">第8季：身高问题、脱发问题、痤疮和戒断反应<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/53/22/p2332484015d820" target="_blank" rel="noopener nofollow">第9季：耳鸣问题、戒色心态、搜集资料的重要性<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/83/21/p233492208a9b5a" target="_blank" rel="noopener nofollow">第10季：SY变丑详细论述和神衰、焦虑症、社恐的康复<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/63/12/p2337895059da98" target="_blank" rel="noopener nofollow">第11季：破戒后的心态调整、精不液化、JJ长度问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/78/47/p2340049566a279" target="_blank" rel="noopener nofollow">第12季：脱发问题补充、戒色后如何更好更快地恢复<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/59/53/p25038876013ce5" target="_blank" rel="noopener nofollow">第13季：婚前性行为对人生的危害<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/35/34/p2342901008a2e7" target="_blank" rel="noopener nofollow">第14季：黑眼圈眼袋、白发、痔疮、鼻炎问题详解<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/28/20/p2345183644b06a" target="_blank" rel="noopener nofollow">第15季：腿软问题、出油问题、紧张障碍、阴囊潮湿<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/49/63/p234875892a3a5f" target="_blank" rel="noopener nofollow">第16季：遗精问题补充、无害论、禁欲有害论、婚后次数<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/27/18/p23490439280733" target="_blank" rel="noopener nofollow">第17季：如何克服意淫、反复现象、嗜睡、压力导致的SY<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/87/86/p2354049061e35f" target="_blank" rel="noopener nofollow">第18季：前列腺炎补充、睡眠问题、赖床破戒、周末破戒<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/88/71/p235631982d3956" target="_blank" rel="noopener nofollow">第19季：晨勃问题、易漏问题、大便问题、睾丸小<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/47/12/p235890021ba6e6" target="_blank" rel="noopener nofollow">第20季：破戒类型，射距奥秘，连续2次的恶果<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/50/18/p2363990434b887" target="_blank" rel="noopener nofollow">第21季：SY完腹痛、意淫导致的疾病、睾丸的下垂<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/61/61/p250388925b92a1" target="_blank" rel="noopener nofollow">第22季：做一个纯净频率的持有者<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/18/84/p2364043357775f" target="_blank" rel="noopener nofollow">第23季：腰痛问题、虚胖和瘦弱问题、保持警惕的重要性<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/69/36/p23710423235c6e" target="_blank" rel="noopener nofollow">第24季：戒色后脱发加重，瘦弱问题补充、脑力下降问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/98/5/p23738871050668" target="_blank" rel="noopener nofollow">第25季：直指阳痿、破戒时间的奥秘、SY伤精分类<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/95/53/p237393108070b8" target="_blank" rel="noopener nofollow">第26季：戒色厌倦期、多汗问题、视力问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/90/72/p237725166df793" target="_blank" rel="noopener nofollow">第27季：直指久坐、轻敌现象、尿泡沫问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/15/46/p237955656e2e4b" target="_blank" rel="noopener nofollow">第28季：戒断反应、JJ偏向问题、精液颜色改变<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/78/88/p249864468549e5" target="_blank" rel="noopener nofollow">第29季：戒色状态的调整、发育障碍、紧张性遗精<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/38/33/p2384448006d13c" target="_blank" rel="noopener nofollow">第30季：直指焦虑症，神经症，深挖神经症<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/73/74/p238972485913cd" target="_blank" rel="noopener nofollow">第31季：恢复利器、性冷淡现象、梦中SY<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/36/96/p2389780027c332" target="_blank" rel="noopener nofollow">第32季：吸收率问题，戒色稳定期，精子质量<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/70/83/p266540205465e4" target="_blank" rel="noopener nofollow">第33季：SY出血、SY后头晕头痛、梦遗后破戒<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/23/22/p2665414892c471" target="_blank" rel="noopener nofollow">第34季：案例分析5例、直指早泄，终结早泄<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/30/67/p24205839977e8d" target="_blank" rel="noopener nofollow">第35季：痊愈规律、医药费篇、慢前康复指南<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/13/14/p2420585765106f" target="_blank" rel="noopener nofollow">第36季：SY危害总述<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/19/85/p250174485b8449" target="_blank" rel="noopener nofollow">第37季：YY终结者、克服恋X癖、恐惧症<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/40/48/p2501749359ba1b" target="_blank" rel="noopener nofollow">第38季：驳斥性学家谬论之适度无害论<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/88/38/p250175160cf2bb" target="_blank" rel="noopener nofollow">第39季：再谈破戒和21点揭示的戒色奥义<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/26/86/p250175328163b4" target="_blank" rel="noopener nofollow">第40季：如何应对症状反复期<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/73/87/p65811662705326" target="_blank" rel="noopener nofollow">第41季：控遗之道详尽篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/44/42/p25038301570727" target="_blank" rel="noopener nofollow">第42季：关于SY症状的恢复问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/22/72/p241544307f4e42" target="_blank" rel="noopener nofollow">第43季：论气色及容貌气色恢复之秘技<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/60/63/p250383216f3c54" target="_blank" rel="noopener nofollow">第44季：关于魔考、憋与射之间（附戒色考卷）<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/9/85/p2503833998681f" target="_blank" rel="noopener nofollow">第45季：关于戒色新人、情绪管理深谈<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/68/30/p250383552fecf9" target="_blank" rel="noopener nofollow">第46季：压箱底的身体恢复秘籍之养生桩<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/8/90/p250383729cc122" target="_blank" rel="noopener nofollow">第47季：良好戒色习惯的养成，时间效率管理<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/22/32/p2503839060b031" target="_blank" rel="noopener nofollow">第48季：身体恢复方法之艾灸经验和拉筋体会<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/68/54/p250384116a2659" target="_blank" rel="noopener nofollow">第49季：A级精子、关于建立正确的性观念<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/11/88/p2503843022863c" target="_blank" rel="noopener nofollow">第50季：戒色心髓十颂<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/5/34/p233530488356fc" target="_blank" rel="noopener nofollow">第51季：戒色就是一场念头的战争<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/55/20/p2340592351fc12" target="_blank" rel="noopener nofollow">第52季：傲慢与破戒、谦卑之心、忏悔的力量<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/6/3/p25038445521913" target="_blank" rel="noopener nofollow">第53季：SY与脾虚、气胸案例分析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/60/60/p250384617f6a58" target="_blank" rel="noopener nofollow">第54季：SY导致的心理症状详解<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/85/96/p6581059595ff70" target="_blank" rel="noopener nofollow">第55季：关于75党、SY无害论50条逐一破解<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/83/83/p250386342c2b83" target="_blank" rel="noopener nofollow">第56季：关于SY万病论、纵欲导致的过敏现象<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/4/33/p250386552060fd" target="_blank" rel="noopener nofollow">第57季：眼神细腻篇、SY与抽筋现象<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/49/33/p250386705b3ab6" target="_blank" rel="noopener nofollow">第58季：痘痘外一篇、SY导致的结石症状<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/78/11/p250386888133b9" target="_blank" rel="noopener nofollow">第59季：SY与濒死感、SY与不真实感<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/51/41/p25038704770a09" target="_blank" rel="noopener nofollow">第60季：身体恢复方法大总结之真髓十滴<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/58/2/p2503872068b110" target="_blank" rel="noopener nofollow">第61季：脑力恢复之详尽篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/43/80/p2503873716ab46" target="_blank" rel="noopener nofollow">第62季：必知戒色文章之红五类<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/19/9/p2503875243ac28" target="_blank" rel="noopener nofollow">第63季：戒色实战之五种反应<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/22/20/p2503876861ea7d" target="_blank" rel="noopener nofollow">第64季：戒色气场学之研究与启示<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/70/67/p25038785787ed3" target="_blank" rel="noopener nofollow">第65季：戒色必知之翻种子规律<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/19/0/p2503880167b8dd" target="_blank" rel="noopener nofollow">第66季：如何成为顶尖的戒色高手<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/70/96/p2503891414db9c" target="_blank" rel="noopener nofollow">第67季：念头实战之精粹总结篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/51/21/p25038933923413" target="_blank" rel="noopener nofollow">第68季：如蛇结自解之强迫症自愈<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/73/33/p250389519cd0e3" target="_blank" rel="noopener nofollow">第69季：对境实战之五大原则<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/54/5/p25038967571c66" target="_blank" rel="noopener nofollow">第70季：慢前患者痊愈宝典<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/89/40/p250389825762c1" target="_blank" rel="noopener nofollow">第71季：精索静脉曲张详尽专版<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/23/7/p25038997847deb" target="_blank" rel="noopener nofollow">第72季：SY色关通关秘籍<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/94/43/p234315489d318a" target="_blank" rel="noopener nofollow">第73季：摆脱社恐之破茧重生<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/50/16/p2345184693146d" target="_blank" rel="noopener nofollow">第74季：戒色意识的培养——菜鸟到高手的必经之路<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/98/85/p250394898589d7" target="_blank" rel="noopener nofollow">第75季：SY导致的凹陷与浮肿问题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/82/26/p2503950638e930" target="_blank" rel="noopener nofollow">第76季：50种破戒心理的研究<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/78/32/p250395684303d6" target="_blank" rel="noopener nofollow">第77季：教你突破觉悟增长的瓶颈期<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/97/2/p2503958551c11f" target="_blank" rel="noopener nofollow">第78季：国外戒色28条精析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/45/32/p250396026dcaf3" target="_blank" rel="noopener nofollow">第79季：SY变丑52条臻粹分享<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/80/65/p25039618816630" target="_blank" rel="noopener nofollow">第80季：提升戒色觉悟之进阶攻略<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/31/1/p25039641027ac4" target="_blank" rel="noopener nofollow">第81季：学习传统文化之蓦然回首<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/63/52/p25039697772173" target="_blank" rel="noopener nofollow">第82季：戒色战场的纪律与执行<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/37/64/p25039714879c74" target="_blank" rel="noopener nofollow">第83季：冬季戒色养生之五大要点<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/60/23/p2503973075e7e6" target="_blank" rel="noopener nofollow">第84季：从入门到精通之断念实战<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/60/46/p25039746636049" target="_blank" rel="noopener nofollow">第85季：戒色往事之失败激励篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/82/15/p250397616f569a" target="_blank" rel="noopener nofollow">第86季：SY导致的心理性格的异变<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/71/8/p2503977722c7de" target="_blank" rel="noopener nofollow">第87季：满精归来之能量管理<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/46/40/p25039793730d33" target="_blank" rel="noopener nofollow">第88季：戒色特种兵是怎样炼成的<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/26/91/p2503980934abcd" target="_blank" rel="noopener nofollow">第89季：论SY对人生运势的不良影响<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/2/79/p25039824389b55" target="_blank" rel="noopener nofollow">第90季：觉知的点化——你是觉知而非念头<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/50/29/p2503983874ca35" target="_blank" rel="noopener nofollow">第91季：戒者巅峰体验的研究<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/12/50/p2540611807b491" target="_blank" rel="noopener nofollow">第92季：夏季戒色养生的分析与对策<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/98/51/p257407584c9a08" target="_blank" rel="noopener nofollow">第93季：戒色价值观的培养<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/3/68/p26642915196f49" target="_blank" rel="noopener nofollow">第94季：过于紧张带来的负面影响<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/36/52/p269604621034a7" target="_blank" rel="noopener nofollow">第95季：不孕不育详尽专版<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/62/49/p2766145711c2fd" target="_blank" rel="noopener nofollow">第96季：恢复工程之养生集结篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/53/47/p282336252fa299" target="_blank" rel="noopener nofollow">第97季：SY伤肾细腻体会篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/48/5/p289557687d8f86" target="_blank" rel="noopener nofollow">第98季：戒SY重现清净光明坚固之相<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/18/86/p29679135322866" target="_blank" rel="noopener nofollow">第99季：断念之刃的精深磨砺<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/22/19/p6580923007c258" target="_blank" rel="noopener nofollow">第100季：恍若隔世之戒色五年体悟<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/81/57/p30952644303136" target="_blank" rel="noopener nofollow">第101季：破除恋癖之四件利器<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/84/54/p317833686fd716" target="_blank" rel="noopener nofollow">第102季：破解心魔怂恿专题<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/44/71/p32352240053781" target="_blank" rel="noopener nofollow">第103季：独处破戒的专题分析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/37/37/p353587188d0c3e" target="_blank" rel="noopener nofollow">第104季：戒油子的蜕变与逆袭<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/98/66/p354094197bb8c8" target="_blank" rel="noopener nofollow">第105季：睡眠障碍的分析与恢复<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/59/51/p3564535202ed65" target="_blank" rel="noopener nofollow">第106季：浅谈曾国藩的戒色绝学<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/61/63/p3566101868e0c7" target="_blank" rel="noopener nofollow">第107季：戒色后回归的十种感觉<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/10/15/p36750895882a7d" target="_blank" rel="noopener nofollow">第108季：如何提升戒色文章的实战转化率<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/24/53/p367537371f4805" target="_blank" rel="noopener nofollow">第109季：神衰患者的康复逆袭之路<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/94/12/p302191869d5124" target="_blank" rel="noopener nofollow">第110季：《菜根谭》对戒色的启示与意义<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/76/34/p39661332302b5a" target="_blank" rel="noopener nofollow">第111季：学会擦除脑中浮现的图像<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/42/93/p396614646af640" target="_blank" rel="noopener nofollow">第112季：戒色的十种力量<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/88/58/p396615708b861d" target="_blank" rel="noopener nofollow">第113季：SY对人际关系的不良影响<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/92/12/p499213704153d8" target="_blank" rel="noopener nofollow">第114季：戒色美如画之逆袭纯颜<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/55/7/p499212600c7bf6" target="_blank" rel="noopener nofollow">第115季：《传习录》对戒色的启示<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/49/2/p499209816943a6" target="_blank" rel="noopener nofollow">第116季：春季戒色养生的注意事项<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/18/66/p4990418525714e" target="_blank" rel="noopener nofollow">第117季：断念道场的修炼与进阶<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/56/21/p499037496d4321" target="_blank" rel="noopener nofollow">第118季：提升振动频率的秘密<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/87/16/p49787850323891" target="_blank" rel="noopener nofollow">第119季：学生党戒色专季<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/61/34/p49787697997f27" target="_blank" rel="noopener nofollow">第120季：戒色高手之路基础篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/97/45/p4977671133ffa2" target="_blank" rel="noopener nofollow">第121季：秋季戒色养生攻略<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/50/1/p49776511267a97" target="_blank" rel="noopener nofollow">第122季：戒色执行力的培养<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/14/32/p497759967b4168" target="_blank" rel="noopener nofollow">第123季：戒色快乐之道<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/31/81/p5836677300fcc3" target="_blank" rel="noopener nofollow">第124季：澄清对于断念口诀的误解<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/24/46/p65762097603a62" target="_blank" rel="noopener nofollow">第125季：正确处理戒色与生活的关系<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/66/97/p65762066776caf" target="_blank" rel="noopener nofollow">第126季：戒色钻石体系之戒色十规<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/41/51/p6576203169f752" target="_blank" rel="noopener nofollow">第127季：易经智慧与戒色之道<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/78/93/p6576200043a969" target="_blank" rel="noopener nofollow">第128季：《当下的力量》笔记分享与解析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/84/15/p6576195187124e" target="_blank" rel="noopener nofollow">第129季：学习《了凡四训》的心得体会<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/83/62/p657619179aef81" target="_blank" rel="noopener nofollow">第130季：戒色八年记<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/99/22/p65761883786e89" target="_blank" rel="noopener nofollow">第131季：戒色修心勇士之道<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/86/69/p65761825530c7c" target="_blank" rel="noopener nofollow">第132季：断念口诀的学、练、悟<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/26/58/p657617886b85bd" target="_blank" rel="noopener nofollow">第133季：戒色德训篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/49/49/p657600048e9844" target="_blank" rel="noopener nofollow">第134季：沉迷游戏的不良影响<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/46/88/p6575973815a489" target="_blank" rel="noopener nofollow">第135季：托利在斯坦福大学谈话笔记与解析<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/39/47/p657595620c1f65" target="_blank" rel="noopener nofollow">第136季：俞净意公给我们的启示<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/35/52/p727614798719b7" target="_blank" rel="noopener nofollow">第137季：控遗之道终极篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/84/22/p7276152511268c" target="_blank" rel="noopener nofollow">第138季：再谈压念的思想误区<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/57/14/p727615491a5b28" target="_blank" rel="noopener nofollow">第139季：戒色高手之路提高篇<span class="tag">转载</span></a></li>
-      <li><a href="https://jiese.kuaizhan.com/14/27/p72761580924676" target="_blank" rel="noopener nofollow">第140季：九年零破的核心秘髓<span class="tag">转载</span></a></li>
-    </ul>
-    <p class="meta"><span>阅读 2170291</span><span>点赞 4530</span></p>
-    <p class="note">本站为《戒为良药》目录索引（141 篇），正文版权归原作者「飞翔」及原站所有，点击标题前往原文阅读。内容仅供自省参考，不构成医疗建议，身体不适请及时就医。</p>
-  </article>
-  <aside class="qr">
-    <img src="/assets/qr.png" alt="二维码" width="109" height="109">
-    <p>扫描二维码<br>用手机访问本站</p>
-  </aside>
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">自律 · 清醒 · 长期</p>
+    <h1>戒为良药 · 全 140 季</h1>
+    <p>一个过来人写下的完整记录：从屡戒屡败的原因，到断念、警惕期、破戒复盘。这里只做篇目索引，按季分组，点开直达原文。</p>
+    <div class="acts">
+      <a class="btn solid" href="#g0">开始阅读</a>
+      <a class="btn line" href="#g7">第 121–140 季</a>
+      <a class="btn line" href="/legal">免责声明</a>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <div class="chips">
+      <a href="#g0">总纲</a>
+      <a href="#g1">第 1–20 季</a>
+      <a href="#g2">第 21–40 季</a>
+      <a href="#g3">第 41–60 季</a>
+      <a href="#g4">第 61–80 季</a>
+      <a href="#g5">第 81–100 季</a>
+      <a href="#g6">第 101–120 季</a>
+      <a href="#g7">第 121–140 季</a>
+    </div>
+    <div class="grid">
+    <section class="block" id="g0">
+      <h2>总纲</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/68/36/p21594404124029" target="_blank" rel="noopener nofollow">我戒色2年3个月的体悟（附：戒色的十个阶段）</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g1">
+      <h2>第 1–20 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/68/49/p21594466558661" target="_blank" rel="noopener nofollow">第1季：屡戒屡败的根本原因——洗脑不彻底</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/52/76/p215944380844df" target="_blank" rel="noopener nofollow">第2季：屡戒屡败的思想误区之为恢复性功能而戒</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/84/77/p249117564b03bb" target="_blank" rel="noopener nofollow">第3季：教你彻底摆脱频遗的烦恼</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/10/58/p2159454180d2c8" target="_blank" rel="noopener nofollow">第4季：警惕欲望休眠期和戒色厌倦情绪</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/9/41/p231776079e5194" target="_blank" rel="noopener nofollow">第5季：怎样补才能补到位</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/5/36/p232338414c08c7" target="_blank" rel="noopener nofollow">第6季：前列腺炎、精索静脉曲张、早泄阳痿的恢复</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/53/98/p232730484f21af" target="_blank" rel="noopener nofollow">第7季：戒色三阶段以及熬夜久坐的深入分析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/9/81/p2330332710faff" target="_blank" rel="noopener nofollow">第8季：身高问题、脱发问题、痤疮和戒断反应</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/53/22/p2332484015d820" target="_blank" rel="noopener nofollow">第9季：耳鸣问题、戒色心态、搜集资料的重要性</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/83/21/p233492208a9b5a" target="_blank" rel="noopener nofollow">第10季：SY变丑详细论述和神衰、焦虑症、社恐的康复</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/63/12/p2337895059da98" target="_blank" rel="noopener nofollow">第11季：破戒后的心态调整、精不液化、JJ长度问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/78/47/p2340049566a279" target="_blank" rel="noopener nofollow">第12季：脱发问题补充、戒色后如何更好更快地恢复</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/59/53/p25038876013ce5" target="_blank" rel="noopener nofollow">第13季：婚前性行为对人生的危害</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/35/34/p2342901008a2e7" target="_blank" rel="noopener nofollow">第14季：黑眼圈眼袋、白发、痔疮、鼻炎问题详解</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/28/20/p2345183644b06a" target="_blank" rel="noopener nofollow">第15季：腿软问题、出油问题、紧张障碍、阴囊潮湿</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/49/63/p234875892a3a5f" target="_blank" rel="noopener nofollow">第16季：遗精问题补充、无害论、禁欲有害论、婚后次数</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/27/18/p23490439280733" target="_blank" rel="noopener nofollow">第17季：如何克服意淫、反复现象、嗜睡、压力导致的SY</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/87/86/p2354049061e35f" target="_blank" rel="noopener nofollow">第18季：前列腺炎补充、睡眠问题、赖床破戒、周末破戒</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/88/71/p235631982d3956" target="_blank" rel="noopener nofollow">第19季：晨勃问题、易漏问题、大便问题、睾丸小</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/47/12/p235890021ba6e6" target="_blank" rel="noopener nofollow">第20季：破戒类型，射距奥秘，连续2次的恶果</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g2">
+      <h2>第 21–40 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/50/18/p2363990434b887" target="_blank" rel="noopener nofollow">第21季：SY完腹痛、意淫导致的疾病、睾丸的下垂</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/61/61/p250388925b92a1" target="_blank" rel="noopener nofollow">第22季：做一个纯净频率的持有者</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/18/84/p2364043357775f" target="_blank" rel="noopener nofollow">第23季：腰痛问题、虚胖和瘦弱问题、保持警惕的重要性</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/69/36/p23710423235c6e" target="_blank" rel="noopener nofollow">第24季：戒色后脱发加重，瘦弱问题补充、脑力下降问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/98/5/p23738871050668" target="_blank" rel="noopener nofollow">第25季：直指阳痿、破戒时间的奥秘、SY伤精分类</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/95/53/p237393108070b8" target="_blank" rel="noopener nofollow">第26季：戒色厌倦期、多汗问题、视力问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/90/72/p237725166df793" target="_blank" rel="noopener nofollow">第27季：直指久坐、轻敌现象、尿泡沫问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/15/46/p237955656e2e4b" target="_blank" rel="noopener nofollow">第28季：戒断反应、JJ偏向问题、精液颜色改变</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/78/88/p249864468549e5" target="_blank" rel="noopener nofollow">第29季：戒色状态的调整、发育障碍、紧张性遗精</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/38/33/p2384448006d13c" target="_blank" rel="noopener nofollow">第30季：直指焦虑症，神经症，深挖神经症</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/73/74/p238972485913cd" target="_blank" rel="noopener nofollow">第31季：恢复利器、性冷淡现象、梦中SY</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/36/96/p2389780027c332" target="_blank" rel="noopener nofollow">第32季：吸收率问题，戒色稳定期，精子质量</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/70/83/p266540205465e4" target="_blank" rel="noopener nofollow">第33季：SY出血、SY后头晕头痛、梦遗后破戒</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/23/22/p2665414892c471" target="_blank" rel="noopener nofollow">第34季：案例分析5例、直指早泄，终结早泄</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/30/67/p24205839977e8d" target="_blank" rel="noopener nofollow">第35季：痊愈规律、医药费篇、慢前康复指南</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/13/14/p2420585765106f" target="_blank" rel="noopener nofollow">第36季：SY危害总述</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/19/85/p250174485b8449" target="_blank" rel="noopener nofollow">第37季：YY终结者、克服恋X癖、恐惧症</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/40/48/p2501749359ba1b" target="_blank" rel="noopener nofollow">第38季：驳斥性学家谬论之适度无害论</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/88/38/p250175160cf2bb" target="_blank" rel="noopener nofollow">第39季：再谈破戒和21点揭示的戒色奥义</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/26/86/p250175328163b4" target="_blank" rel="noopener nofollow">第40季：如何应对症状反复期</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g3">
+      <h2>第 41–60 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/73/87/p65811662705326" target="_blank" rel="noopener nofollow">第41季：控遗之道详尽篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/44/42/p25038301570727" target="_blank" rel="noopener nofollow">第42季：关于SY症状的恢复问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/22/72/p241544307f4e42" target="_blank" rel="noopener nofollow">第43季：论气色及容貌气色恢复之秘技</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/60/63/p250383216f3c54" target="_blank" rel="noopener nofollow">第44季：关于魔考、憋与射之间（附戒色考卷）</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/9/85/p2503833998681f" target="_blank" rel="noopener nofollow">第45季：关于戒色新人、情绪管理深谈</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/68/30/p250383552fecf9" target="_blank" rel="noopener nofollow">第46季：压箱底的身体恢复秘籍之养生桩</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/8/90/p250383729cc122" target="_blank" rel="noopener nofollow">第47季：良好戒色习惯的养成，时间效率管理</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/22/32/p2503839060b031" target="_blank" rel="noopener nofollow">第48季：身体恢复方法之艾灸经验和拉筋体会</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/68/54/p250384116a2659" target="_blank" rel="noopener nofollow">第49季：A级精子、关于建立正确的性观念</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/11/88/p2503843022863c" target="_blank" rel="noopener nofollow">第50季：戒色心髓十颂</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/5/34/p233530488356fc" target="_blank" rel="noopener nofollow">第51季：戒色就是一场念头的战争</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/55/20/p2340592351fc12" target="_blank" rel="noopener nofollow">第52季：傲慢与破戒、谦卑之心、忏悔的力量</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/6/3/p25038445521913" target="_blank" rel="noopener nofollow">第53季：SY与脾虚、气胸案例分析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/60/60/p250384617f6a58" target="_blank" rel="noopener nofollow">第54季：SY导致的心理症状详解</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/85/96/p6581059595ff70" target="_blank" rel="noopener nofollow">第55季：关于75党、SY无害论50条逐一破解</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/83/83/p250386342c2b83" target="_blank" rel="noopener nofollow">第56季：关于SY万病论、纵欲导致的过敏现象</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/4/33/p250386552060fd" target="_blank" rel="noopener nofollow">第57季：眼神细腻篇、SY与抽筋现象</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/49/33/p250386705b3ab6" target="_blank" rel="noopener nofollow">第58季：痘痘外一篇、SY导致的结石症状</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/78/11/p250386888133b9" target="_blank" rel="noopener nofollow">第59季：SY与濒死感、SY与不真实感</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/51/41/p25038704770a09" target="_blank" rel="noopener nofollow">第60季：身体恢复方法大总结之真髓十滴</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g4">
+      <h2>第 61–80 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/58/2/p2503872068b110" target="_blank" rel="noopener nofollow">第61季：脑力恢复之详尽篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/43/80/p2503873716ab46" target="_blank" rel="noopener nofollow">第62季：必知戒色文章之红五类</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/19/9/p2503875243ac28" target="_blank" rel="noopener nofollow">第63季：戒色实战之五种反应</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/22/20/p2503876861ea7d" target="_blank" rel="noopener nofollow">第64季：戒色气场学之研究与启示</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/70/67/p25038785787ed3" target="_blank" rel="noopener nofollow">第65季：戒色必知之翻种子规律</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/19/0/p2503880167b8dd" target="_blank" rel="noopener nofollow">第66季：如何成为顶尖的戒色高手</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/70/96/p2503891414db9c" target="_blank" rel="noopener nofollow">第67季：念头实战之精粹总结篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/51/21/p25038933923413" target="_blank" rel="noopener nofollow">第68季：如蛇结自解之强迫症自愈</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/73/33/p250389519cd0e3" target="_blank" rel="noopener nofollow">第69季：对境实战之五大原则</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/54/5/p25038967571c66" target="_blank" rel="noopener nofollow">第70季：慢前患者痊愈宝典</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/89/40/p250389825762c1" target="_blank" rel="noopener nofollow">第71季：精索静脉曲张详尽专版</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/23/7/p25038997847deb" target="_blank" rel="noopener nofollow">第72季：SY色关通关秘籍</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/94/43/p234315489d318a" target="_blank" rel="noopener nofollow">第73季：摆脱社恐之破茧重生</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/50/16/p2345184693146d" target="_blank" rel="noopener nofollow">第74季：戒色意识的培养——菜鸟到高手的必经之路</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/98/85/p250394898589d7" target="_blank" rel="noopener nofollow">第75季：SY导致的凹陷与浮肿问题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/82/26/p2503950638e930" target="_blank" rel="noopener nofollow">第76季：50种破戒心理的研究</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/78/32/p250395684303d6" target="_blank" rel="noopener nofollow">第77季：教你突破觉悟增长的瓶颈期</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/97/2/p2503958551c11f" target="_blank" rel="noopener nofollow">第78季：国外戒色28条精析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/45/32/p250396026dcaf3" target="_blank" rel="noopener nofollow">第79季：SY变丑52条臻粹分享</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/80/65/p25039618816630" target="_blank" rel="noopener nofollow">第80季：提升戒色觉悟之进阶攻略</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g5">
+      <h2>第 81–100 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/31/1/p25039641027ac4" target="_blank" rel="noopener nofollow">第81季：学习传统文化之蓦然回首</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/63/52/p25039697772173" target="_blank" rel="noopener nofollow">第82季：戒色战场的纪律与执行</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/37/64/p25039714879c74" target="_blank" rel="noopener nofollow">第83季：冬季戒色养生之五大要点</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/60/23/p2503973075e7e6" target="_blank" rel="noopener nofollow">第84季：从入门到精通之断念实战</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/60/46/p25039746636049" target="_blank" rel="noopener nofollow">第85季：戒色往事之失败激励篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/82/15/p250397616f569a" target="_blank" rel="noopener nofollow">第86季：SY导致的心理性格的异变</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/71/8/p2503977722c7de" target="_blank" rel="noopener nofollow">第87季：满精归来之能量管理</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/46/40/p25039793730d33" target="_blank" rel="noopener nofollow">第88季：戒色特种兵是怎样炼成的</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/26/91/p2503980934abcd" target="_blank" rel="noopener nofollow">第89季：论SY对人生运势的不良影响</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/2/79/p25039824389b55" target="_blank" rel="noopener nofollow">第90季：觉知的点化——你是觉知而非念头</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/50/29/p2503983874ca35" target="_blank" rel="noopener nofollow">第91季：戒者巅峰体验的研究</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/12/50/p2540611807b491" target="_blank" rel="noopener nofollow">第92季：夏季戒色养生的分析与对策</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/98/51/p257407584c9a08" target="_blank" rel="noopener nofollow">第93季：戒色价值观的培养</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/3/68/p26642915196f49" target="_blank" rel="noopener nofollow">第94季：过于紧张带来的负面影响</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/36/52/p269604621034a7" target="_blank" rel="noopener nofollow">第95季：不孕不育详尽专版</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/62/49/p2766145711c2fd" target="_blank" rel="noopener nofollow">第96季：恢复工程之养生集结篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/53/47/p282336252fa299" target="_blank" rel="noopener nofollow">第97季：SY伤肾细腻体会篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/48/5/p289557687d8f86" target="_blank" rel="noopener nofollow">第98季：戒SY重现清净光明坚固之相</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/18/86/p29679135322866" target="_blank" rel="noopener nofollow">第99季：断念之刃的精深磨砺</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/22/19/p6580923007c258" target="_blank" rel="noopener nofollow">第100季：恍若隔世之戒色五年体悟</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g6">
+      <h2>第 101–120 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/81/57/p30952644303136" target="_blank" rel="noopener nofollow">第101季：破除恋癖之四件利器</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/84/54/p317833686fd716" target="_blank" rel="noopener nofollow">第102季：破解心魔怂恿专题</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/44/71/p32352240053781" target="_blank" rel="noopener nofollow">第103季：独处破戒的专题分析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/37/37/p353587188d0c3e" target="_blank" rel="noopener nofollow">第104季：戒油子的蜕变与逆袭</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/98/66/p354094197bb8c8" target="_blank" rel="noopener nofollow">第105季：睡眠障碍的分析与恢复</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/59/51/p3564535202ed65" target="_blank" rel="noopener nofollow">第106季：浅谈曾国藩的戒色绝学</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/61/63/p3566101868e0c7" target="_blank" rel="noopener nofollow">第107季：戒色后回归的十种感觉</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/10/15/p36750895882a7d" target="_blank" rel="noopener nofollow">第108季：如何提升戒色文章的实战转化率</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/24/53/p367537371f4805" target="_blank" rel="noopener nofollow">第109季：神衰患者的康复逆袭之路</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/94/12/p302191869d5124" target="_blank" rel="noopener nofollow">第110季：《菜根谭》对戒色的启示与意义</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/76/34/p39661332302b5a" target="_blank" rel="noopener nofollow">第111季：学会擦除脑中浮现的图像</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/42/93/p396614646af640" target="_blank" rel="noopener nofollow">第112季：戒色的十种力量</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/88/58/p396615708b861d" target="_blank" rel="noopener nofollow">第113季：SY对人际关系的不良影响</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/92/12/p499213704153d8" target="_blank" rel="noopener nofollow">第114季：戒色美如画之逆袭纯颜</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/55/7/p499212600c7bf6" target="_blank" rel="noopener nofollow">第115季：《传习录》对戒色的启示</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/49/2/p499209816943a6" target="_blank" rel="noopener nofollow">第116季：春季戒色养生的注意事项</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/18/66/p4990418525714e" target="_blank" rel="noopener nofollow">第117季：断念道场的修炼与进阶</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/56/21/p499037496d4321" target="_blank" rel="noopener nofollow">第118季：提升振动频率的秘密</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/87/16/p49787850323891" target="_blank" rel="noopener nofollow">第119季：学生党戒色专季</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/61/34/p49787697997f27" target="_blank" rel="noopener nofollow">第120季：戒色高手之路基础篇</a><i>转载</i></li>
+      </ul>
+    </section>
+    <section class="block" id="g7">
+      <h2>第 121–140 季</h2>
+      <ul class="list">
+        <li><a href="https://jiese.kuaizhan.com/97/45/p4977671133ffa2" target="_blank" rel="noopener nofollow">第121季：秋季戒色养生攻略</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/50/1/p49776511267a97" target="_blank" rel="noopener nofollow">第122季：戒色执行力的培养</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/14/32/p497759967b4168" target="_blank" rel="noopener nofollow">第123季：戒色快乐之道</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/31/81/p5836677300fcc3" target="_blank" rel="noopener nofollow">第124季：澄清对于断念口诀的误解</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/24/46/p65762097603a62" target="_blank" rel="noopener nofollow">第125季：正确处理戒色与生活的关系</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/66/97/p65762066776caf" target="_blank" rel="noopener nofollow">第126季：戒色钻石体系之戒色十规</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/41/51/p6576203169f752" target="_blank" rel="noopener nofollow">第127季：易经智慧与戒色之道</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/78/93/p6576200043a969" target="_blank" rel="noopener nofollow">第128季：《当下的力量》笔记分享与解析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/84/15/p6576195187124e" target="_blank" rel="noopener nofollow">第129季：学习《了凡四训》的心得体会</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/83/62/p657619179aef81" target="_blank" rel="noopener nofollow">第130季：戒色八年记</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/99/22/p65761883786e89" target="_blank" rel="noopener nofollow">第131季：戒色修心勇士之道</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/86/69/p65761825530c7c" target="_blank" rel="noopener nofollow">第132季：断念口诀的学、练、悟</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/26/58/p657617886b85bd" target="_blank" rel="noopener nofollow">第133季：戒色德训篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/49/49/p657600048e9844" target="_blank" rel="noopener nofollow">第134季：沉迷游戏的不良影响</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/46/88/p6575973815a489" target="_blank" rel="noopener nofollow">第135季：托利在斯坦福大学谈话笔记与解析</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/39/47/p657595620c1f65" target="_blank" rel="noopener nofollow">第136季：俞净意公给我们的启示</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/35/52/p727614798719b7" target="_blank" rel="noopener nofollow">第137季：控遗之道终极篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/84/22/p7276152511268c" target="_blank" rel="noopener nofollow">第138季：再谈压念的思想误区</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/57/14/p727615491a5b28" target="_blank" rel="noopener nofollow">第139季：戒色高手之路提高篇</a><i>转载</i></li>
+        <li><a href="https://jiese.kuaizhan.com/14/27/p72761580924676" target="_blank" rel="noopener nofollow">第140季：九年零破的核心秘髓</a><i>转载</i></li>
+      </ul>
+    </section>
+    </div>
+    <p class="note"><b>关于本站：</b>本站为《戒为良药》目录索引，共 141 篇，篇目名称与原文地址均指向原发布站点，正文版权归原作者「飞翔」及原站所有。站内内容仅供自省参考，不构成医疗建议，身体或心理不适请及时就医。</p>
+  </div>
 </main>
 
-<footer class="foot">
-  <a href="/">首页</a>
-  <a href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">原文站</a>
-  <span>© 2026 戒色宝典 · 目录索引</span>
+<footer>
+  <div class="wrap fin">
+    <a href="/">首页</a>
+    <a href="/legal">条款与声明</a>
+    <a href="https://jiese.kuaizhan.com/" target="_blank" rel="noopener nofollow">原文站</a>
+    <span>© 2026 戒色宝典 · 目录索引</span>
+  </div>
 </footer>
 
 <script>
-(function(){
-  var b=document.getElementById('mbtn'), n=document.getElementById('nav');
-  if(b) b.addEventListener('click',function(){n.classList.toggle('open')});
-})();
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
 </script>
 </body>
