@@ -191,6 +191,28 @@ pre code{display:block;min-width:0;max-width:100%}
 try{var t=localStorage.getItem("huafeng-theme-v2");if(t!=="dark"&&t!=="light")t="dark";document.documentElement.setAttribute("data-theme",t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==="dark"?"#000000":"#f6f8fc"}catch(e){}document.documentElement.className+=" js";
 </script>
 <style id="navfin">.m-nav{display:none}@media (max-width:760px){.m-nav{display:flex;flex-wrap:wrap;gap:16px;width:100%;margin-top:12px;font-size:12.5px;color:var(--ink-2)}.m-nav a:hover{color:var(--accent)}.nav-lite a.lo:not(.on),.links a.lo{display:none}}</style>
+<style id="navfin2">
+/* 华为式顶栏：纯文字、无底色块、hover 出线、当前页蓝字带下划线 */
+.top-inner{height:64px}
+.links,.nav-lite{display:flex;align-items:center;gap:26px!important;margin-left:auto;min-width:0;
+  overflow-x:auto;scrollbar-width:none;white-space:nowrap;font-size:14px!important;color:var(--ink-2)}
+.links::-webkit-scrollbar,.nav-lite::-webkit-scrollbar{display:none}
+.links a,.nav-lite a{flex:0 0 auto;white-space:nowrap;position:relative;padding:6px 0!important;
+  border-radius:0!important;background:none!important;font-size:14px!important;font-weight:400;
+  color:var(--ink-2)!important;transition:color .18s ease!important}
+.links a::after,.nav-lite a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;
+  border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:center;
+  transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+.links a:hover,.nav-lite a:hover{color:var(--ink)!important}
+.links a:hover::after,.nav-lite a:hover::after{transform:scaleX(1)}
+.links a.on,.nav-lite a.on{color:var(--accent)!important;font-weight:600!important}
+.links a.on::after,.nav-lite a.on::after{display:block!important;transform:scaleX(1);background:var(--accent)}
+@media (max-width:760px){
+  .top-inner{height:56px}
+  .links,.nav-lite{gap:20px!important;font-size:13px!important}
+  .links a,.nav-lite a{font-size:13px!important}
+}
+</style>
 </head>
 <body>
 <header class="top">
