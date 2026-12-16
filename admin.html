@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>内容管理 · 戒色网站</title>
+<title>后台 · 戒色网站</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#3b7bf0">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=8">
@@ -15,498 +15,405 @@ button{font-family:inherit;cursor:pointer}
 .bar{background:#fff;border-bottom:1px solid #e6eaf0;position:sticky;top:0;z-index:30}
 .bar .in{max-width:1440px;margin:0 auto;height:60px;display:flex;align-items:center;gap:11px;padding:0 22px}
 .logo{width:34px;height:34px;border-radius:9px;background:#101828;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
-.brand{font-size:16px;font-weight:700}
-.tag{font-size:12px;color:#7c8798;background:#eef2f9;border-radius:6px;padding:2px 8px;margin-left:2px}
-.bar .right{margin-left:auto;display:flex;align-items:center;gap:14px;font-size:13.5px;color:#475467}
-.dot{width:7px;height:7px;border-radius:50%;background:#d0d5dd;display:inline-block;margin-right:6px}
-.dot.on{background:#12b76a}
-.wrap{max-width:1440px;margin:0 auto;padding:20px 22px 60px}
-
-/* 登录卡 */
-.gate{max-width:560px;margin:56px auto;background:#fff;border:1px solid #e6eaf0;border-radius:16px;padding:34px 34px 28px}
-.gate h1{font-size:21px;margin:0 0 8px;font-weight:800}
-.gate p{color:#475467;font-size:14px;margin:0 0 16px}
-.gate ol{color:#475467;font-size:13.5px;margin:0 0 20px;padding-left:20px}
-.gate li{margin:6px 0}
-.gate input{width:100%;height:46px;border:1px solid #d7deea;border-radius:10px;padding:0 14px;font-size:14px;font-family:ui-monospace,Menlo,monospace;outline:none}
-.gate input:focus{border-color:#3b7bf0;box-shadow:0 0 0 3px rgba(59,123,240,.12)}
-.gate .row{display:flex;gap:10px;margin-top:14px}
-.btn{height:44px;padding:0 20px;border-radius:10px;border:0;background:#3b7bf0;color:#fff;font-size:14.5px;font-weight:600}
-.btn.ghost{background:#fff;color:#475467;border:1px solid #d7deea}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-.hint{font-size:12.5px;color:#98a2b3;margin:14px 0 0;line-height:1.7}
-
-/* 主体两栏 */
-.main{display:grid;grid-template-columns:288px 1fr;gap:18px;align-items:start}
+.brand{font-size:16px;font-weight:700;color:#101828}
+.tag{font-size:12px;color:#7c8798;background:#eef2f9;border-radius:6px;padding:2px 8px}
+.bar .right{margin-left:auto;display:flex;align-items:center;gap:16px;font-size:13.5px;color:#475467}
+.wrap{max-width:1440px;margin:0 auto;padding:18px 22px 60px}
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tabs a{height:38px;display:inline-flex;align-items:center;padding:0 18px;border-radius:10px;background:#fff;border:1px solid #e6eaf0;font-size:14px;color:#475467}
+.tabs a.on{background:#3b7bf0;border-color:#3b7bf0;color:#fff;font-weight:600}
 .panel{background:#fff;border:1px solid #e6eaf0;border-radius:14px}
+.main{display:grid;grid-template-columns:288px 1fr;gap:18px;align-items:start}
 .side{padding:14px 12px;position:sticky;top:76px;max-height:calc(100vh - 96px);display:flex;flex-direction:column}
 .search{width:100%;height:38px;border:1px solid #e2e8f2;border-radius:9px;padding:0 12px;font-size:13.5px;outline:none;margin-bottom:10px}
-.search:focus{border-color:#3b7bf0}
 .list{overflow:auto;flex:1;margin:0 -4px}
 .list a{display:block;padding:8px 10px;border-radius:8px;font-size:13.5px;color:#475467;line-height:1.5}
 .list a:hover{background:#f4f7fd}
 .list a.on{background:#eaf1ff;color:#2a63d6;font-weight:600}
 .list .num{color:#98a2b3;font-size:12px;margin-right:6px}
-
-.edit{padding:24px 26px 26px}
-.edit .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.edit{padding:22px 24px 24px}
+.edit .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:4px}
 .edit h2{font-size:18px;margin:0;font-weight:800;flex:1}
 .field{margin:14px 0 0}
-.field label{display:block;font-size:12.5px;color:#7c8798;margin-bottom:6px;letter-spacing:.02em}
+.field label{display:block;font-size:12.5px;color:#7c8798;margin-bottom:6px}
 .field input,.field textarea{width:100%;border:1px solid #e2e8f2;border-radius:10px;padding:11px 13px;font-size:14.5px;outline:none;font-family:inherit;line-height:1.85;background:#fff}
 .field input:focus,.field textarea:focus{border-color:#3b7bf0;box-shadow:0 0 0 3px rgba(59,123,240,.1)}
-#body{min-height:420px;resize:vertical;font-size:14.5px}
+#body{min-height:400px;resize:vertical}
+.btn{height:42px;padding:0 18px;border-radius:10px;border:0;background:#3b7bf0;color:#fff;font-size:14px;font-weight:600}
+.btn.ghost{background:#fff;color:#475467;border:1px solid #d7deea}
+.btn.danger{background:#fff;color:#d92d20;border:1px solid #fecdca}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.sm{height:34px;padding:0 12px;font-size:13px;border-radius:8px}
 .tools{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.status{font-size:13px;color:#475467;margin-left:2px}
-.status.err{color:#d92d20}
-.status.ok{color:#0d9f6e}
 .msg{margin-top:14px;font-size:13.5px;border-radius:10px;padding:12px 14px;display:none;white-space:pre-wrap}
 .msg.show{display:block}
 .msg.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}
 .msg.err{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
 .msg.info{background:#eff6ff;color:#1d4ed8;border:1px solid #c7dcff}
 .tips{font-size:12.5px;color:#98a2b3;line-height:1.8;margin:10px 0 0}
-.preview{width:100%;height:640px;border:1px solid #e6eaf0;border-radius:12px;background:#fff;margin-top:8px}
-.tabs{display:flex;gap:6px;margin:18px 0 0}
-.tabs button{height:36px;padding:0 16px;border-radius:9px 9px 0 0;border:1px solid #e6eaf0;border-bottom:0;background:#f7f9fd;color:#475467;font-size:13.5px}
-.tabs button.on{background:#fff;color:#2a63d6;font-weight:600}
-.pane{display:none}
-.pane.on{display:block}
-
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid #eef1f6;vertical-align:middle}
+th{color:#7c8798;font-weight:600;font-size:12.5px;background:#fafbfe}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#475467}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:18px 18px 14px}
+.card .k{font-size:12.5px;color:#7c8798}
+.card .v{font-size:28px;font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;padding:10px 4px 0;border-bottom:1px solid #eef1f6}
+.bars .b{flex:1;background:#cfe0ff;border-radius:4px 4px 0 0;min-height:3px;position:relative}
+.bars .b span{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;color:#98a2b3}
+.bars .b i{position:absolute;bottom:-20px;left:0;right:0;text-align:center;font-size:11px;color:#98a2b3;font-style:normal}
+.sec{background:#fff;border:1px solid #e6eaf0;border-radius:14px;padding:18px 20px;margin-top:18px}
+.sec h3{font-size:15.5px;margin:0 0 10px;font-weight:700}
 @media (max-width:980px){
   .main{grid-template-columns:1fr}
-  .side{position:static;max-height:260px}
-  .edit{padding:18px 16px 22px}
+  .side{position:static;max-height:240px}
+  .cards{grid-template-columns:repeat(2,1fr)}
   .wrap{padding:14px 14px 50px}
-  #body{min-height:340px}
+  #body{min-height:300px}
+  .uform{grid-template-columns:1fr 1fr !important}
 }
 </style>
 </head>
 <body>
-<header class="bar">
-  <div class="in">
-    <div class="logo">戒色</div>
-    <a class="brand" href="/">戒色网站</a>
-    <span class="tag">内容管理</span>
-    <div class="right">
-      <span><span class="dot" id="dot"></span><span id="conn">未连接</span></span>
-      <a href="/" target="_blank">看前台</a>
-      <a href="#" id="logout" style="display:none">退出</a>
-    </div>
+<header class="bar"><div class="in">
+  <div class="logo">戒色</div><a class="brand" href="/">戒色网站</a>
+  <span class="tag">后台</span>
+  <div class="right">
+    <span id="who">…</span>
+    <a href="/" target="_blank">看前台</a>
+    <a href="/account">账号</a>
+    <a href="#" id="out">退出</a>
   </div>
-</header>
+</div></header>
 
 <div class="wrap">
-  <!-- 未登录 -->
-  <div class="gate" id="gate">
-    <h1>连接 GitHub 仓库</h1>
-    <p>这个站是纯静态的，没有服务器。后台直接把改动提交到仓库，Cloudflare Pages 会在 30 秒内自动上线。</p>
-    <ol>
-      <li>打开 <a href="https://github.com/settings/tokens/new?scopes=repo&description=jiese-admin" target="_blank" rel="noopener">GitHub Token 生成页</a>（已预选 repo 权限）</li>
-      <li>随便填个名字，过期时间选「No expiration」或 90 天，点底部 <b>Generate token</b></li>
-      <li>复制以 <code>ghp_</code> 开头的那串，粘到下面</li>
-    </ol>
-    <input id="token" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off">
-    <p class="msg" id="gateMsg" style="margin:0 0 12px"></p>
-    <div class="row" style="margin-top:0">
-      <button class="btn" id="connect">连接</button>
-      <button class="btn ghost" id="forget" style="display:none">清除</button>
-    </div>
-    <p class="hint">Token 只存在你本机浏览器（localStorage），不会发到除 api.github.com 以外的地方。换设备要重新填一次。</p>
+  <div class="tabs">
+    <a href="#content" class="on" data-tab="content">内容</a>
+    <a href="#users" data-tab="users">用户</a>
+    <a href="#stats" data-tab="stats">访问统计</a>
+    <a href="#visits" data-tab="visits">访客明细</a>
   </div>
 
-  <!-- 已登录 -->
-  <div class="main" id="app" style="display:none">
+  <!-- 内容 -->
+  <div class="main" id="tab-content">
     <aside class="panel side">
       <input class="search" id="search" placeholder="搜索季号或标题…">
       <div class="list" id="list"></div>
+      <button class="btn ghost sm" id="newBtn" style="margin-top:10px">＋ 新增一季</button>
     </aside>
-
     <section class="panel edit">
-      <div class="hd">
-        <h2 id="cur">选一季开始编辑</h2>
-        <span class="status" id="meta"></span>
+      <div class="hd"><h2 id="cur">选一季开始编辑</h2><span class="tips" id="meta" style="margin:0"></span></div>
+      <div class="field"><label>标题（会同步到首页目录）</label><input id="title" disabled placeholder="标题"></div>
+      <div class="field"><label>季号</label><input id="num" disabled placeholder="13" style="width:120px"></div>
+      <div class="field"><label>正文（空行分段；「## 」小标题；「- 」列表项）</label>
+        <textarea id="body" spellcheck="false" disabled></textarea></div>
+      <div class="tools">
+        <button class="btn" id="save" disabled>保存并上线</button>
+        <button class="btn ghost" id="reload" disabled>放弃改动</button>
+        <button class="btn danger" id="del" disabled>删除这一季</button>
+        <span class="tips" id="status" style="margin:0"></span>
       </div>
-
-      <div class="tabs">
-        <button class="on" data-pane="edit">编辑</button>
-        <button data-pane="preview">预览</button>
-        <button data-pane="help">格式说明</button>
-      </div>
-
-      <div class="pane on" id="pane-edit">
-        <div class="field">
-          <label>标题（会同步到首页目录）</label>
-          <input id="title" placeholder="破戒后的心态调整、精不液化、JJ长度问题" disabled>
-        </div>
-        <div class="field">
-          <label>正文（空行分段；<code>## </code>小标题；<code>- </code>列表项）</label>
-          <textarea id="body" spellcheck="false" disabled></textarea>
-        </div>
-        <div class="tools">
-          <button class="btn" id="save" disabled>保存并上线</button>
-          <button class="btn ghost" id="reload" disabled>放弃改动</button>
-          <span class="status" id="status"></span>
-        </div>
-        <p class="tips">保存后约 30 秒生效。手机端第一次可能看到缓存旧页，刷新一次即可。</p>
-      </div>
-
-      <div class="pane" id="pane-preview">
-        <iframe class="preview" id="pv" title="预览"></iframe>
-      </div>
-
-      <div class="pane" id="pane-help">
-        <p class="tips" style="font-size:13.5px;color:#475467">
-          正文就是纯文本，规则只有三条：<br><br>
-          <b>空行分段</b>：一个空行分开两段，会变成两个段落。<br>
-          <b>## 开头</b>：整行会被做成带蓝色竖线的小标题，例如 <code>## 精不液化的问题</code>。<br>
-          <b>- 开头</b>：连续几行以 <code>- </code> 开头，会合并成浅色圆角清单块。序号可以直接写在文字里，如 <code>- 1. 只戒不学</code>。<br><br>
-          别的都不用管，页头、页脚、上一季下一季按钮、版权声明都是自动生成的。
-        </p>
-      </div>
-
+      <p class="tips">保存后约 30 秒生效，前台刷新即可看到。删除会同时把首页目录里的这一条移除。</p>
       <div class="msg" id="msg"></div>
     </section>
+  </div>
+
+  <!-- 用户 -->
+  <div class="panel edit" id="tab-users" style="display:none">
+    <div class="hd"><h2>用户管理</h2></div>
+    <div class="uform" style="display:grid;grid-template-columns:1fr 1fr 130px 120px;gap:10px;margin:14px 0 18px">
+      <input id="nu" placeholder="用户名" style="height:42px;border:1px solid #e2e8f2;border-radius:10px;padding:0 12px">
+      <input id="np" placeholder="初始密码（至少6位）" style="height:42px;border:1px solid #e2e8f2;border-radius:10px;padding:0 12px">
+      <select id="nr" style="height:42px;border:1px solid #e2e8f2;border-radius:10px;padding:0 10px">
+        <option value="viewer">普通用户</option><option value="admin">管理员</option>
+      </select>
+      <button class="btn" id="addUser">添加用户</button>
+    </div>
+    <table><thead><tr><th>ID</th><th>用户名</th><th>身份</th><th>注册时间</th><th>最近登录</th><th>最近 IP</th><th style="width:200px">操作</th></tr></thead>
+      <tbody id="urows"></tbody></table>
+    <div class="msg" id="umsg"></div>
+  </div>
+
+  <!-- 统计 -->
+  <div id="tab-stats" style="display:none">
+    <div class="cards" id="cards"></div>
+    <div class="sec"><h3>最近访问趋势</h3><div class="bars" id="bars"></div><div style="height:26px"></div></div>
+    <div class="sec"><h3>热门页面</h3><table><tbody id="top"></tbody></table></div>
+    <div class="sec"><h3>来源国家/地区</h3><table><tbody id="country"></tbody></table></div>
+  </div>
+
+  <!-- 访客明细 -->
+  <div class="panel edit" id="tab-visits" style="display:none">
+    <div class="hd"><h2>访客明细</h2><span class="tips" style="margin:0">最近 100 条，含 IP 与城市</span></div>
+    <table style="margin-top:10px"><thead><tr><th>时间</th><th>页面</th><th>IP</th><th>地区</th><th>设备</th></tr></thead><tbody id="vrows"></tbody></table>
   </div>
 </div>
 
 <script>
-var OWNER = "sirbytg", REPO = "sdkdoc", BRANCH = "main", SITE = "https://sdjckjsd.dpdns.org";
-var TOKEN_KEY = "jiese_admin_token";
-var token = localStorage.getItem(TOKEN_KEY) || "";
-var toc = [];          // [{n,title}]
-var indexText = null;   // 首页 HTML 缓存
-var indexSha = null;
-var cur = null;         // 当前季
-var curSha = null;
+const $ = (id) => document.getElementById(id);
+let me = null, toc = [], cur = null;
 
-function $(id){ return document.getElementById(id); }
-function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-
-function b64enc(str){
-  var bytes = new TextEncoder().encode(str), bin = "";
-  for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-function b64dec(b64){
-  var bin = atob((b64 || "").replace(/\s/g, ""));
-  var bytes = new Uint8Array(bin.length);
-  for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder().decode(bytes);
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function msg(el, t, k){ const e = $(el); e.className = "msg show " + (k||"err"); e.textContent = t; }
+function fmt(ts){ if(!ts) return "—"; return new Date(ts).toLocaleString("zh-CN",{hour12:false}); }
+function shortUA(ua){
+  if(!ua) return "—";
+  const os = /iPhone|iPad/.test(ua) ? "iOS" : /Android/.test(ua) ? "Android" : /Windows/.test(ua) ? "Windows" : /Mac OS X/.test(ua) ? "macOS" : "其他";
+  const br = /MicroMessenger/.test(ua) ? "微信" : /Edg\//.test(ua) ? "Edge" : /Chrome\//.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : /Firefox/.test(ua) ? "Firefox" : "浏览器";
+  return os + " · " + br;
 }
 
-function gateMsg(text, kind){
-  var el = $("gateMsg");
-  el.className = "msg show " + (kind || "info");
-  el.textContent = text;
+async function api(url, opt){
+  const r = await fetch(url, Object.assign({ headers: { "content-type": "application/json" } }, opt||{}));
+  let j = null; try { j = await r.json(); } catch(e){}
+  if(!r.ok) throw new Error((j && j.error) || ("HTTP " + r.status));
+  return j || {};
 }
 
-function msg(text, kind){
-  var el = $("msg");
-  el.className = "msg show " + (kind || "info");
-  el.textContent = text;
-}
-
-async function api(url, opts){
-  opts = opts || {};
-  var headers = Object.assign({
-    "Accept": "application/vnd.github+json",
-    "Authorization": "Bearer " + token
-  }, opts.headers || {});
-  var r = await fetch(url, Object.assign({}, opts, { headers: headers }));
-  var data = null;
-  try { data = await r.json(); } catch (e) {}
-  if (!r.ok) {
-    var m = (data && data.message) || ("HTTP " + r.status);
-    throw new Error(m + (r.status === 401 ? "（Token 无效或已过期）" : r.status === 404 ? "（没有这个文件或无权限）" : ""));
-  }
-  return data;
-}
-
-async function getFile(path){
-  var j = await api("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + path + "?ref=" + BRANCH + "&t=" + Date.now());
-  return { text: b64dec(j.content), sha: j.sha };
-}
-
-async function putFile(path, text, sha, message){
-  return api("https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + path, {
-    method: "PUT",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ message: message, content: b64enc(text), sha: sha, branch: BRANCH })
-  });
-}
-
-function setConn(on){
-  $("dot").className = "dot" + (on ? " on" : "");
-  $("conn").textContent = on ? "已连接" : "未连接";
-  $("logout").style.display = on ? "" : "none";
-}
-
-async function connect(){
-  var t = $("token").value.trim();
-  if (!t) { msg("先粘贴 Token", "err"); return; }
-  token = t;
-  $("connect").disabled = true;
+/* ---------- 启动 ---------- */
+(async () => {
   try {
-    var repo = await api("https://api.github.com/repos/" + OWNER + "/" + REPO);
-    if (!(repo.permissions && repo.permissions.push)) throw new Error("这个 Token 没有写入权限，重新生成时请勾选 repo");
-    localStorage.setItem(TOKEN_KEY, token);
-    await boot();
-  } catch (e) {
-    gateMsg("连接失败：" + e.message, "err");
-    token = "";
-    localStorage.removeItem(TOKEN_KEY);
-  } finally {
-    $("connect").disabled = false;
+    const j = await api("/api/me");
+    if(!j.user){ location.href = "/login"; return; }
+    me = j.user;
+    $("who").textContent = me.username + (me.role === "admin" ? "（管理员）" : "");
+    if(me.role !== "admin"){
+      ["content","users","stats","visits"].forEach(t => $("tab-" + t).style.display = "none");
+      document.querySelector(".tabs").innerHTML = '<a class="on">无管理权限</a>';
+      const d = document.createElement("div");
+      d.className = "panel edit";
+      d.innerHTML = "<h2>你是普通用户</h2><p class='tips'>普通账号可以登录、改自己的密码，但改不了内容和统计。需要权限找管理员开。</p>";
+      document.querySelector(".wrap").appendChild(d);
+      return;
+    }
+    await loadToc();
+    loadUsers();
+    loadStats();
+    loadVisits();
+  } catch(e){
+    document.querySelector(".wrap").innerHTML = '<div class="panel edit"><h2>打不开后台</h2><p class="tips">' + esc(e.message) + '</p><p class="tips">若提示数据库未绑定，说明 Cloudflare 的 D1 还没配置好。</p></div>';
   }
-}
+})();
 
-async function loadIndex(force){
-  if (indexText && !force) return;
-  var f = await getFile("index.html");
-  indexText = f.text; indexSha = f.sha;
-}
-
-function parseToc(){
-  var re = /<a class="in" href="\/s(\d+)">([^<]+)<\/a>/g, m, out = [];
-  while ((m = re.exec(indexText))) {
-    out.push({ n: parseInt(m[1], 10), title: m[2].replace(/^第\d+季：/, "") });
-  }
-  out.sort(function(a, b){ return a.n - b.n; });
-  toc = out;
+/* ---------- 目录 ---------- */
+async function loadToc(){
+  const r = await fetch("/index.html?t=" + Date.now());
+  const html = await r.text();
+  const re = /<a class="in" href="\/s(\d+)">([^<]+)<\/a>/g;
+  let m; toc = [];
+  while((m = re.exec(html))) toc.push({ n: parseInt(m[1],10), title: m[2].replace(/^第\d+季：/,"") });
+  toc.sort((a,b)=>a.n-b.n);
+  renderList();
 }
 
 function renderList(){
-  var q = $("search").value.trim();
-  var html = toc.filter(function(it){
-    if (!q) return true;
-    return String(it.n).indexOf(q) === 0 || it.title.indexOf(q) >= 0;
-  }).map(function(it){
-    return '<a href="#" data-n="' + it.n + '"' + (cur && cur.n === it.n ? ' class="on"' : '') + '>' +
-      '<span class="num">' + it.n + '</span>' + esc(it.title) + '</a>';
-  }).join("");
-  $("list").innerHTML = html;
+  const q = $("search").value.trim();
+  $("list").innerHTML = toc.filter(it => !q || String(it.n).indexOf(q)===0 || it.title.indexOf(q)>=0)
+    .map(it => '<a href="#" data-n="' + it.n + '"' + (cur===it.n?' class="on"':'') + '><span class="num">' + it.n + '</span>' + esc(it.title) + '</a>').join("");
 }
 
-/* 页面 HTML -> 可编辑文本 */
-function pageToText(pageHtml){
-  var doc = new DOMParser().parseFromString(pageHtml, "text/html");
-  var h1 = doc.querySelector("article h1");
-  var title = h1 ? h1.textContent.trim() : "";
-  var art = doc.querySelector("article");
-  var lines = [];
-  if (art) {
-    Array.prototype.forEach.call(art.children, function(el){
-      var tag = el.tagName.toLowerCase();
-      if (el.classList.contains("eyebrow") || el.classList.contains("meta") || el.classList.contains("rule") ||
-          el.classList.contains("ends") || el.classList.contains("tip")) return;
-      if (tag === "h1") return;
-      if (tag === "h3") { lines.push("## " + el.textContent.trim()); lines.push(""); return; }
-      if (tag === "p") { lines.push(el.textContent.trim()); lines.push(""); return; }
-      if (tag === "ul") {
-        Array.prototype.forEach.call(el.children, function(li){
-          lines.push("- " + li.textContent.trim());
-        });
-        lines.push("");
-      }
-    });
-  }
-  return { title: title, text: lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() };
-}
-
-/* 可编辑文本 -> article 内部 HTML */
-function textToBlocks(text){
-  var out = [], buf = [], listBuf = [];
-  function flushP(){ if (buf.length) { out.push(["p", buf.join("")]); buf = []; } }
-  function flushL(){
-    if (listBuf.length >= 2) out.push(["ul", listBuf.slice()]);
-    else listBuf.forEach(function(x){ out.push(["p", x]); });
-    listBuf = [];
-  }
-  text.split(/\n/).forEach(function(raw){
-    var line = raw.replace(/\s+$/, "");
-    if (!line.trim()) { flushL(); flushP(); return; }
-    if (/^##\s+/.test(line)) { flushL(); flushP(); out.push(["h3", line.replace(/^##\s+/, "").trim()]); return; }
-    if (/^-\s+/.test(line)) { flushP(); listBuf.push(line.replace(/^-\s+/, "").trim()); return; }
-    flushL(); buf.push(line.trim());
+/* ---------- 读页面 ---------- */
+function pageToText(html){
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const art = doc.querySelector("article");
+  const h1 = art ? art.querySelector("h1") : null;
+  const lines = [];
+  if(art) Array.prototype.forEach.call(art.children, el => {
+    const cls = el.className || "";
+    if(/eyebrow|meta|rule|ends|tip/.test(cls)) return;
+    const t = el.tagName.toLowerCase();
+    if(t==="h1") return;
+    if(t==="h3"){ lines.push("## " + el.textContent.trim()); lines.push(""); return; }
+    if(t==="p"){ lines.push(el.textContent.trim()); lines.push(""); return; }
+    if(t==="ul"){ Array.prototype.forEach.call(el.children, li => lines.push("- " + li.textContent.trim())); lines.push(""); }
   });
-  flushL(); flushP();
-  return out;
-}
-
-function buildArticle(n, title, text){
-  var b = textToBlocks(text), html = [];
-  b.forEach(function(item){
-    if (item[0] === "h3") html.push("    <h3>" + esc(item[1]) + "</h3>");
-    else if (item[0] === "p") html.push("    <p>" + esc(item[1]) + "</p>");
-    else {
-      html.push('    <ul class="facts">');
-      item[1].forEach(function(li){ html.push("      <li>" + esc(li) + "</li>"); });
-      html.push("    </ul>");
-    }
-  });
-  var prev = n > 1 ? '      <a class="btn line" href="/s' + (n - 1) + '">上一季</a>\n' : "";
-  var next = n < 140 ? '      <a class="btn line" href="/s' + (n + 1) + '">下一季</a>\n' : "";
-  return '<article class="card">\n' +
-    '    <p class="eyebrow">《戒为良药》· ' + cn(n) + '</p>\n' +
-    '    <h1>' + esc(title) + '</h1>\n' +
-    '    <div class="meta">\n      <span>作者 <b>飞翔</b></span>\n    </div>\n' +
-    '    <div class="rule"></div>\n\n' +
-    html.join("\n\n") + '\n\n' +
-    '    <div class="ends">\n      <a class="btn" href="/">回到目录</a>\n' + prev + next + '    </div>\n' +
-    '    <p class="tip">本文著作权归原作者「飞翔」及原发布方所有，本站仅作非商业性分享，并已注明出处。如权利人认为不合适，可要求下架，本站将在核实后 48 小时内删除。</p>\n' +
-    '  </article>';
-}
-
-var DIG = ["零","一","二","三","四","五","六","七","八","九"];
-function cn(n){
-  if (n <= 10) return "第" + (n === 10 ? "十" : DIG[n]) + "季";
-  if (n < 20) return "第十" + DIG[n % 10] + "季";
-  if (n < 100) { var a = Math.floor(n / 10), b = n % 10; return "第" + DIG[a] + "十" + (b ? DIG[b] : "") + "季"; }
-  var h = Math.floor(n / 100), r = n % 100;
-  if (r === 0) return "第" + DIG[h] + "百季";
-  if (r < 10) return "第" + DIG[h] + "百零" + DIG[r] + "季";
-  if (r < 20) return "第" + DIG[h] + "百一十" + (r % 10 ? DIG[r % 10] : "") + "季";
-  var x = Math.floor(r / 10), y = r % 10;
-  return "第" + DIG[h] + "百" + DIG[x] + "十" + (y ? DIG[y] : "") + "季";
-}
-
-/* 用原页面的 head/tail 拼回完整页面，样式不会跑 */
-function assemble(origHtml, n, title, text){
-  var head = origHtml.split("<main>")[0];
-  var tail = origHtml.split("</main>")[1] || "";
-  head = head.replace(/<title>[\s\S]*?<\/title>/, "<title>第" + n + "季：" + esc(title) + " · 戒色网站</title>");
-  head = head.replace(/<meta name="description" content="[\s\S]*?">/,
-    '<meta name="description" content="《戒为良药》第' + n + '季全文：' + esc(title) + '。作者飞翔。">');
-  return head + "<main>\n  " + buildArticle(n, title, text) + "\n</main>" + tail;
+  return { title: h1 ? h1.textContent.trim() : "", text: lines.join("\n").replace(/\n{3,}/g,"\n\n").trim() };
 }
 
 async function openSeason(n){
-  cur = { n: n };
+  cur = n;
   renderList();
   $("cur").textContent = "第 " + n + " 季";
   $("meta").textContent = "读取中…";
   $("status").textContent = "";
-  try {
-    var f = await getFile("s" + n + ".html");
-    curSha = f.sha;
-    cur.orig = f.text;
-    var parsed = pageToText(f.text);
-    $("title").value = parsed.title;
-    $("body").value = parsed.text;
-    $("title").disabled = $("body").disabled = $("save").disabled = $("reload").disabled = false;
-    var item = toc.filter(function(t){ return t.n === n; })[0];
-    $("meta").textContent = "目录标题：" + (item ? item.title : "—") + " · 正文约 " + parsed.text.replace(/\s/g, "").length + " 字";
-    var idx = document.querySelector('.list a[data-n="' + n + '"]');
-    if (idx) { var l = $("list").querySelector(".on"); if (l) l.classList.remove("on"); idx.classList.add("on"); idx.scrollIntoView({ block: "nearest" }); }
-    $("msg").className = "msg";
-    renderPreview(n);
-  } catch (e) {
-    $("meta").textContent = "";
-    msg("读取失败：" + e.message, "err");
-  }
-}
-
-function renderPreview(n){
-  var title = $("title").value.trim() || "（无标题）";
-  var text = $("body").value;
-  var html = assemble(cur.orig, n, title, text);
-  $("pv").srcdoc = html;
-}
-
-async function save(){
-  if (!cur) return;
-  var n = cur.n, title = $("title").value.trim(), text = $("body").value;
-  if (!title) { msg("标题不能为空", "err"); return; }
-  if (!text.trim()) { msg("正文不能为空", "err"); return; }
-  $("save").disabled = true;
-  $("status").textContent = "提交中…";
-  try {
-    var page = assemble(cur.orig, n, title, text);
-    await putFile("s" + n + ".html", page, curSha, "后台更新 第" + n + "季：" + title);
-    $("status").textContent = "正文已提交";
-    /* 首页目录条目同步 */
-    await loadIndex(true);
-    var re = new RegExp('(<a class="in" href="/s' + n + '">第' + n + '季：)([^<]*)(</a>)');
-    if (re.test(indexText)) {
-      var newLabel = "第" + n + "季：" + title;
-      var next = indexText.replace(re, function(_, a, _old, c){ return a + esc(newLabel) + c; });
-      if (next !== indexText) {
-        await putFile("index.html", next, indexSha, "同步首页目录：第" + n + "季标题");
-        indexText = next;
-        for (var i = 0; i < toc.length; i++) if (toc[i].n === n) toc[i].title = title;
-        renderList();
-      }
-    }
-    /* 重新取一次 sha，方便连续编辑 */
-    var again = await getFile("s" + n + ".html");
-    curSha = again.sha; cur.orig = again.text;
-    $("status").textContent = "";
-    msg("已提交第 " + n + " 季。Cloudflare Pages 约 30 秒后生效。\n线上地址：" + SITE + "/s" + n, "ok");
-  } catch (e) {
-    $("status").textContent = "";
-    msg("提交失败：" + e.message + "\n如果提示 sha 不匹配，点「放弃改动」重新读取再改。", "err");
-  } finally {
-    $("save").disabled = false;
-  }
-}
-
-async function boot(){
-  setConn(true);
-  $("gate").style.display = "none";
-  $("app").style.display = "";
-  try {
-    await loadIndex(true);
-    parseToc();
-    if (!toc.length) throw new Error("没解析到目录，检查仓库里的 index.html");
-    renderList();
-    msg("已连接 sirbytg/sdkdoc，共 " + toc.length + " 季。左侧选一季开始编辑。", "info");
-  } catch (e) {
-    msg("读取目录失败：" + e.message, "err");
-  }
-}
-
-/* 事件 */
-$("connect").addEventListener("click", connect);
-$("token").addEventListener("keydown", function(e){ if (e.key === "Enter") connect(); });
-$("token").addEventListener("input", function(){ $("forget").style.display = this.value ? "" : "none"; });
-$("forget").addEventListener("click", function(){ $("token").value = ""; $("forget").style.display = "none"; });
-$("logout").addEventListener("click", function(e){
-  e.preventDefault();
-  localStorage.removeItem(TOKEN_KEY);
-  token = ""; indexText = null; indexSha = null; cur = null;
-  setConn(false);
-  $("app").style.display = "none";
-  $("gate").style.display = "";
   $("msg").className = "msg";
+  try{
+    const r = await fetch("/s" + n + ".html?t=" + Date.now());
+    if(!r.ok) throw new Error("这一季还没有页面，可以自己填内容后保存新建");
+    const p = pageToText(await r.text());
+    $("num").value = n;
+    $("title").value = p.title;
+    $("body").value = p.text;
+    $("title").disabled = $("body").disabled = $("num").disabled = false;
+    $("save").disabled = $("reload").disabled = $("del").disabled = false;
+    $("meta").textContent = "正文约 " + p.text.replace(/\s/g,"").length + " 字";
+  } catch(e){
+    $("meta").textContent = "";
+    msg("msg", e.message, "err");
+  }
+}
+
+/* ---------- 保存 / 删除 ---------- */
+$("save").addEventListener("click", async () => {
+  const n = parseInt($("num").value,10), title = $("title").value.trim(), text = $("body").value;
+  if(!n || !title || !text.trim()) return msg("msg","季号、标题、正文都要填","err");
+  $("save").disabled = true; $("status").textContent = "提交中…";
+  try{
+    await api("/api/admin/content", { method:"POST", body: JSON.stringify({ n, title, text }) });
+    $("status").textContent = "";
+    msg("msg","已保存第 " + n + " 季，约 30 秒后前台可见。","ok");
+    await loadToc();
+    cur = n; renderList();
+  } catch(e){
+    $("status").textContent = "";
+    msg("msg","保存失败：" + e.message, "err");
+  } finally { $("save").disabled = false; }
 });
+
+$("del").addEventListener("click", async () => {
+  const n = parseInt($("num").value,10);
+  if(!n) return;
+  if(!confirm("确定删除第 " + n + " 季？页面文件会被删掉，首页目录里的这条也会移除。")) return;
+  $("del").disabled = true;
+  try{
+    await api("/api/admin/content/" + n, { method:"DELETE" });
+    msg("msg","第 " + n + " 季已删除，约 30 秒生效。","ok");
+    $("title").value = ""; $("body").value = ""; cur = null;
+    await loadToc();
+  } catch(e){
+    msg("msg","删除失败：" + e.message, "err");
+  } finally { $("del").disabled = false; }
+});
+
+$("reload").addEventListener("click", () => { if(cur) openSeason(cur); });
+
+$("newBtn").addEventListener("click", () => {
+  const next = toc.length ? Math.max.apply(null, toc.map(t=>t.n)) + 1 : 141;
+  cur = null; renderList();
+  $("cur").textContent = "新增一季";
+  $("num").value = next; $("title").value = ""; $("body").value = "";
+  $("num").disabled = $("title").disabled = $("body").disabled = false;
+  $("save").disabled = false; $("reload").disabled = true; $("del").disabled = true;
+  $("meta").textContent = "默认季号 " + next + "，可改";
+  $("msg").className = "msg";
+  $("title").focus();
+});
+
+/* ---------- 用户 ---------- */
+async function loadUsers(){
+  try{
+    const j = await api("/api/admin/users");
+    $("urows").innerHTML = (j.users||[]).map(u =>
+      '<tr><td class="mono">' + u.id + '</td><td>' + esc(u.username) + '</td>' +
+      '<td>' + (u.role==="admin"?"管理员":"普通") + '</td>' +
+      '<td class="mono">' + fmt(u.created_at) + '</td>' +
+      '<td class="mono">' + fmt(u.last_login) + '</td>' +
+      '<td class="mono">' + esc(u.last_ip||"—") + '</td>' +
+      '<td>' + (u.id===me.id ? '<span class="tips" style="margin:0">当前账号</span>' :
+        '<button class="btn ghost sm" data-reset="' + u.id + '">重置密码</button> ' +
+        '<button class="btn danger sm" data-del="' + u.id + '">删除</button>') + '</td></tr>'
+    ).join("") || '<tr><td colspan="7" class="tips">还没有用户</td></tr>';
+  } catch(e){ msg("umsg","读取用户失败：" + e.message, "err"); }
+}
+
+$("addUser").addEventListener("click", async () => {
+  const username = $("nu").value.trim(), password = $("np").value, role = $("nr").value;
+  if(!username || !password) return msg("umsg","用户名和密码都要填","err");
+  try{
+    await api("/api/admin/users", { method:"POST", body: JSON.stringify({ username, password, role }) });
+    msg("umsg","已添加用户 " + username + "，把用户名和密码告诉他。","ok");
+    $("nu").value = ""; $("np").value = "";
+    loadUsers();
+  } catch(e){ msg("umsg", e.message, "err"); }
+});
+
+$("urows").addEventListener("click", async (e) => {
+  const rid = e.target.getAttribute("data-reset"), did = e.target.getAttribute("data-del");
+  if(rid){
+    if(!confirm("把该用户的密码重置成随机密码？他会被强制下线。")) return;
+    try{
+      const j = await api("/api/admin/users/" + rid + "/reset", { method:"POST" });
+      msg("umsg","临时密码：" + j.password + "  （复制给对方，让他登录后自己改）","ok");
+      loadUsers();
+    } catch(err){ msg("umsg", err.message, "err"); }
+  }
+  if(did){
+    if(!confirm("确定删除这个用户？")) return;
+    try{
+      await api("/api/admin/users/" + did, { method:"DELETE" });
+      msg("umsg","已删除","ok");
+      loadUsers();
+    } catch(err){ msg("umsg", err.message, "err"); }
+  }
+});
+
+/* ---------- 统计 ---------- */
+async function loadStats(){
+  try{
+    const j = await api("/api/admin/stats?days=7");
+    $("cards").innerHTML = [
+      ["今日访问量", j.todayPv||0], ["今日访客", j.todayUv||0],
+      ["近 7 天访问量", j.pv||0], ["近 7 天访客", j.uv||0]
+    ].map(function(x){ return '<div class="card"><div class="k">' + x[0] + '</div><div class="v">' + x[1] + '</div></div>'; }).join("");
+
+    var byDay = j.byDay || [];
+    var max = Math.max.apply(null, [1].concat(byDay.map(function(d){ return d.c; })));
+    $("bars").innerHTML = byDay.length ? byDay.map(function(d){
+      return '<div class="b" style="height:' + Math.max(4, d.c/max*100) + '%"><span>' + d.c + '</span><i>' + d.d + '</i></div>';
+    }).join("") : '<div class="tips">还没有数据，有人访问就会出现。</div>';
+
+    var top = j.top || [];
+    $("top").innerHTML = top.length ? top.map(function(t){
+      return '<tr><td class="mono" style="width:240px">' + esc(t.path) + '</td><td style="width:140px">' + t.c + ' 次</td></tr>';
+    }).join("") : '<tr><td class="tips">暂无</td></tr>';
+
+    var co = j.byCountry || [];
+    $("country").innerHTML = co.length ? co.map(function(c){
+      return '<tr><td style="width:240px">' + esc(c.country || "未知") + '</td><td style="width:140px">' + c.c + ' 次</td></tr>';
+    }).join("") : '<tr><td class="tips">暂无</td></tr>';
+  } catch(e){}
+}
+
+async function loadVisits(){
+  try{
+    const j = await api("/api/admin/visits?limit=100");
+    var vs = j.visits || [];
+    $("vrows").innerHTML = vs.length ? vs.map(function(v){
+      return '<tr><td class="mono">' + fmt(v.ts) + '</td><td class="mono">' + esc(v.path) + '</td>' +
+      '<td class="mono">' + esc(v.ip || "—") + '</td>' +
+      '<td>' + esc([v.country, v.city].filter(Boolean).join(" ") || "—") + '</td>' +
+      '<td>' + esc(shortUA(v.ua)) + '</td></tr>';
+    }).join("") : '<tr><td colspan="5" class="tips">还没有访客记录</td></tr>';
+  } catch(e){}
+}
+
+/* ---------- 交互 ---------- */
 $("search").addEventListener("input", renderList);
-$("list").addEventListener("click", function(e){
-  var a = e.target.closest("a[data-n]");
-  if (!a) return;
+$("list").addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-n]");
+  if(!a) return;
   e.preventDefault();
-  openSeason(parseInt(a.getAttribute("data-n"), 10));
+  openSeason(parseInt(a.getAttribute("data-n"),10));
 });
-$("save").addEventListener("click", save);
-$("reload").addEventListener("click", function(){ if (cur) openSeason(cur.n); });
-["title", "body"].forEach(function(id){
-  $(id).addEventListener("input", function(){ if (cur) renderPreview(cur.n); });
-});
-document.querySelectorAll(".tabs button").forEach(function(b){
-  b.addEventListener("click", function(){
-    document.querySelectorAll(".tabs button").forEach(function(x){ x.classList.remove("on"); });
-    document.querySelectorAll(".pane").forEach(function(x){ x.classList.remove("on"); });
-    b.classList.add("on");
-    $("pane-" + b.getAttribute("data-pane")).classList.add("on");
-    if (b.getAttribute("data-pane") === "preview" && cur) renderPreview(cur.n);
+document.querySelectorAll(".tabs a[data-tab]").forEach(a => {
+  a.addEventListener("click", (e) => {
+    e.preventDefault();
+    document.querySelectorAll(".tabs a").forEach(x => x.classList.remove("on"));
+    a.classList.add("on");
+    ["content","users","stats","visits"].forEach(t => {
+      $("tab-" + t).style.display = (t === a.getAttribute("data-tab")) ? "" : "none";
+    });
+    if(a.getAttribute("data-tab") === "stats") loadStats();
+    if(a.getAttribute("data-tab") === "visits") loadVisits();
+    if(a.getAttribute("data-tab") === "users") loadUsers();
   });
 });
-
-/* 启动 */
-if (token) { connect(); } else {
-  setConn(false);
-  $("token").focus();
-}
+$("out").addEventListener("click", async (e) => {
+  e.preventDefault();
+  await fetch("/api/logout", { method:"POST" });
+  location.href = "/";
+});
 </script>
 </body>
 </html>

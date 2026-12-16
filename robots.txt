@@ -4,5 +4,9 @@ Allow: /
 Disallow: /404.html
 Disallow: /admin
 Disallow: /admin.html
+Disallow: /login
+Disallow: /register
+Disallow: /account
+Disallow: /api/
 
 Sitemap: https://sdjckjsd.dpdns.org/sitemap.xml
