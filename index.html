@@ -36,6 +36,11 @@ nav a:hover{color:var(--blue)}
 .hero::after{content:"";position:absolute;right:-120px;top:-140px;width:560px;height:560px;border-radius:50%;background:rgba(255,255,255,.07)}
 .hero::before{content:"";position:absolute;right:120px;bottom:-180px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.05)}
 .hero .wrap{position:relative;z-index:2;padding:62px 28px 66px}
+.hero-in{display:flex;align-items:center;gap:52px}
+.hero-copy{flex:1 1 auto;min-width:0}
+.qrcode{flex:0 0 auto;width:168px;background:#fff;border-radius:14px;padding:14px 12px 16px;text-align:center;box-shadow:0 20px 44px -20px rgba(6,30,80,.5)}
+.qrcode img{display:block;width:128px;height:128px;margin:0 auto;image-rendering:pixelated}
+.hero .qrcode p{margin:10px 0 0;max-width:none;font-size:12.5px;line-height:1.55;color:#98a2b3}
 .eyebrow{font-size:13px;letter-spacing:.34em;color:rgba(255,255,255,.72);margin:0 0 18px}
 .hero h1{margin:0 0 16px;font-size:clamp(32px,4.6vw,54px);line-height:1.15;letter-spacing:-.02em;color:#fff;font-weight:800}
 .hero p{margin:0;max-width:620px;font-size:16px;line-height:1.85;color:rgba(255,255,255,.86)}
@@ -79,6 +84,7 @@ footer{border-top:1px solid var(--line);background:#fff}
   nav a{font-size:13px}
   nav a.hide-s{display:none}
   .hero .wrap{padding:34px 16px 36px}
+  .qrcode{display:none}
   .hero p{font-size:14.5px;line-height:1.8}
   .acts{margin-top:24px}
   .btn{height:42px;padding:0 18px;font-size:14px}
@@ -106,15 +112,21 @@ footer{border-top:1px solid var(--line);background:#fff}
 </header>
 
 <section class="hero">
-  <div class="wrap">
-    <p class="eyebrow">自律 · 清醒 · 长期</p>
-    <h1>戒为良药 · 全 140 季</h1>
-    <p>一个过来人写下的完整记录：从屡戒屡败的原因，到断念、警惕期、破戒复盘。这里只做篇目索引，按季分组，点开直达原文。</p>
-    <div class="acts">
-      <a class="btn solid" href="#g0">开始阅读</a>
-      <a class="btn line" href="#g7">第 121–140 季</a>
-      <a class="btn line" href="/legal">免责声明</a>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <p class="eyebrow">自律 · 清醒 · 长期</p>
+      <h1>戒为良药 · 全 140 季</h1>
+      <p>一个过来人写下的完整记录：从屡戒屡败的原因，到断念、警惕期、破戒复盘。这里只做篇目索引，按季分组，点开直达原文。</p>
+      <div class="acts">
+        <a class="btn solid" href="#g0">开始阅读</a>
+        <a class="btn line" href="#g7">第 121–140 季</a>
+        <a class="btn line" href="/legal">免责声明</a>
+      </div>
     </div>
+    <aside class="qrcode">
+      <img src="/assets/qr.png" alt="扫码用手机访问本站" width="128" height="128">
+      <p>扫描二维码<br>用手机访问本站</p>
+    </aside>
   </div>
 </section>
 
