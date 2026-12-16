@@ -257,6 +257,7 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
     </div>
     <nav class="n-jump" aria-label="条款快捷跳转">
       <a href="#terms">使用条款</a>
+      <a href="#disclaimer">免责声明</a>
       <a href="#privacy">隐私声明</a>
       <a href="#cookies">关于 Cookies</a>
       <a href="#legal">法律信息</a>
@@ -286,8 +287,38 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
     </div>
   </section>
 
+  <section class="sec reveal" id="disclaimer">
+    <div class="sec-head"><span class="num">02</span><h2>免责声明</h2><span class="line"></span></div>
+    <div class="lst">
+      <article class="it">
+        <div class="it-h"><h3>不构成任何专业建议</h3></div>
+        <p class="it-n">站里关于免费 API、云主机、域名、建站方式的内容，都是我作为个人折腾的记录，<b>不构成投资、法律、安全或经营建议</b>。要不要用、怎么用，判断权在你。</p>
+      </article>
+      <article class="it">
+        <div class="it-h"><h3>免费资源随时会变</h3><span class="tag warn">会失效</span></div>
+        <p class="it-n">免费额度会被砍、活动会提前结束、条款会改、服务商也可能直接跑路或删库。<b>本站不保证任何一条信息的时效性、准确性和可用性</b>，用之前一定自己去控制台和官方文档核对。</p>
+      </article>
+      <article class="it">
+        <div class="it-h"><h3>照着做，风险自负</h3></div>
+        <p class="it-n">按页面里的步骤、命令、代码操作，可能产生费用、删掉数据、泄露密钥。<b>务必先备份、先用测试账号验证</b>，别拿生产环境和主力账号试。因操作造成的任何损失，本站不承担责任。</p>
+      </article>
+      <article class="it">
+        <div class="it-h"><h3>账号与密钥自己保管</h3></div>
+        <p class="it-n">本站不代注册、不代持账号、不收取或转发任何 API Key。凡是拿「画风」名义要你密钥、验证码、付款的，都不是我。</p>
+      </article>
+      <article class="it">
+        <div class="it-h"><h3>内容按「原样」提供</h3></div>
+        <p class="it-n">不提供任何明示或暗示的担保，包括但不限于内容无误、服务不中断、适用于特定用途。发现错误欢迎发 Issue 指正，但更正不作为义务。</p>
+      </article>
+      <article class="it">
+        <div class="it-h"><h3>不接受索赔</h3></div>
+        <p class="it-n">因使用或无法使用本站内容造成的直接、间接、偶然或后果性损失（含数据丢失、收益损失、账号被封），本站及作者不承担赔偿责任。法律强制规定不得排除的除外。</p>
+      </article>
+    </div>
+  </section>
+
   <section class="sec reveal" id="privacy">
-    <div class="sec-head"><span class="num">02</span><h2>隐私声明</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="num">03</span><h2>隐私声明</h2><span class="line"></span></div>
     <div class="lst">
       <article class="it">
         <div class="it-h"><h3>不收集任何个人信息</h3><span class="tag ok">无账号</span></div>
@@ -309,7 +340,7 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
   </section>
 
   <section class="sec reveal" id="cookies">
-    <div class="sec-head"><span class="num">03</span><h2>关于 Cookies</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="num">04</span><h2>关于 Cookies</h2><span class="line"></span></div>
     <div class="lst">
       <article class="it">
         <div class="it-h"><h3>本站不设置任何 Cookie</h3><span class="tag ok">0 个</span></div>
@@ -327,7 +358,7 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
   </section>
 
   <section class="sec reveal" id="legal">
-    <div class="sec-head"><span class="num">04</span><h2>法律信息</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="num">05</span><h2>法律信息</h2><span class="line"></span></div>
     <div class="lst">
       <article class="it">
         <div class="it-h"><h3>站点性质</h3></div>
@@ -349,14 +380,13 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
   </section>
 
   <section class="sec reveal" id="sitemap">
-    <div class="sec-head"><span class="num">05</span><h2>网站地图</h2><span class="line"></span></div>
+    <div class="sec-head"><span class="num">06</span><h2>网站地图</h2><span class="line"></span></div>
     <div class="lst">
       <article class="it">
         <div class="it-h"><h3>全部页面</h3></div>
         <p class="it-n">
           <a href="./">首页</a> · <a href="notes">笔记</a> · <a href="ai">AI 知识库</a> · <a href="api">API 速查</a> · <a href="risk">踩过的坑</a> · <a href="road">建站路线</a> · <a href="legal">条款与说明</a>
         </p>
-        <p class="it-n">给爬虫看的版本在 <a href="/sitemap.xml">sitemap.xml</a>。</p>
       </article>
     </div>
   </section>
@@ -373,11 +403,12 @@ footer.foot{max-width:none;margin:0;padding:0;display:block;background:var(--bg-
   </nav>
   <div class="foot-top">
     <nav class="foot-links" aria-label="页脚导航">
-      <a href="legal#sitemap">网站地图</a>
       <a href="legal#terms">使用条款</a>
+      <a href="legal#disclaimer">免责声明</a>
       <a href="legal#privacy">隐私声明</a>
       <a href="legal#cookies">关于 Cookies</a>
       <a href="legal#legal">法律信息</a>
+      <a href="legal#sitemap">网站地图</a>
     </nav>
     <p class="foot-lang"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg><span>China · 简体中文</span></p>
   </div>
