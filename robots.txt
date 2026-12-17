@@ -1,3 +1,4 @@
+# 戒色网站 · https://sdjckjsd.dpdns.org/
 User-agent: *
 Allow: /
 Disallow: /404.html
