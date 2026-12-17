@@ -1,17 +1,26 @@
-/* 后台与 API 保护层：HTTP Basic Auth（账号密码存 Pages 密钥，不写前端）。
-   未配置 BASIC_AUTH_USER / BASIC_AUTH_PASS 时返回 503，避免裸奔。
-   退出登录后轮换 realm，强制浏览器重新弹出 Basic Auth 验证。 */
+/* 后台与 API 保护层：自建安全门（账号密码存 Pages 密钥，不写前端）。
+   不再使用浏览器原生 Basic Auth 弹窗 —— 浏览器会缓存凭据，退出后仍会自动带上，
+   导致“取消弹窗也能继续访问”。现在改为：
+   - 受保护页面/API 只认 HttpOnly 的 g_admin 门禁 Cookie（值 = D1 里的 gate_gen）
+   - 没有门禁：页面 302 跳 /login，API 返回 401 JSON
+   - /login 与 /api/gate 公开，用于输入门禁账号密码换取 g_admin
+   - 退出登录时递增 gate_gen 并清 Cookie，旧门禁立刻失效，必须重新验证 */
 let ready = false;
 let gateReady = false;
 
+const PROTECTED_EXACT = [
+  "/admin", "/admin.html",
+  "/account", "/account.html"
+];
+const BLOCKED_EXACT = ["/register", "/register.html"];
+const PUBLIC_PAGES = ["/login", "/login.html"];
+const PUBLIC_API = ["/api/gate"];
+
 function isProtectedPath(pathname) {
-  const exact = [
-    "/admin", "/admin.html",
-    "/login", "/login.html",
-    "/account", "/account.html",
-    "/register", "/register.html"
-  ];
-  return exact.includes(pathname) || pathname === "/api" || pathname.startsWith("/api/");
+  if (BLOCKED_EXACT.includes(pathname)) return false;
+  if (PUBLIC_PAGES.includes(pathname)) return false;
+  if (PUBLIC_API.includes(pathname)) return false;
+  return PROTECTED_EXACT.includes(pathname) || pathname === "/api" || pathname.startsWith("/api/");
 }
 
 function cookieGet(request, name) {
@@ -25,12 +34,6 @@ function cookieGet(request, name) {
 
 function gateCookie(gen, maxAge) {
   return `g_admin=${encodeURIComponent(gen)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
-}
-function challengeCookie(gen, maxAge) {
-  return `g_chal=${encodeURIComponent(gen)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
-}
-function clearCookie(name) {
-  return `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 }
 
 async function gateGeneration(env) {
@@ -52,22 +55,19 @@ async function gateGeneration(env) {
   }
 }
 
-function challenge(gen, clearGate) {
-  const headers = new Headers({
-    "WWW-Authenticate": `Basic realm="admin-g${gen}", charset="UTF-8"`,
-    "content-type": "text/plain; charset=utf-8",
-    "cache-control": "no-store"
+function needGateResponse(p, url) {
+  if (p === "/api" || p.startsWith("/api/")) {
+    return new Response(JSON.stringify({ error: "需要重新验证身份", gate: true }), {
+      status: 401,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
+  const next = url.pathname + (url.search || "");
+  const target = "/login" + (next && next !== "/login" ? "?next=" + encodeURIComponent(next) : "");
+  return new Response(null, {
+    status: 302,
+    headers: { location: target, "cache-control": "no-store" }
   });
-  headers.append("Set-Cookie", challengeCookie(gen, 120));
-  if (clearGate) headers.append("Set-Cookie", clearCookie("g_admin"));
-  return new Response("Unauthorized", { status: 401, headers });
-}
-
-async function nextWithCookies(next, cookies) {
-  const res = await next();
-  const headers = new Headers(res.headers);
-  for (const c of cookies) headers.append("Set-Cookie", c);
-  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
 export async function onRequest(context) {
@@ -75,43 +75,24 @@ export async function onRequest(context) {
   const url = new URL(request.url);
   const p = url.pathname;
 
+  if (BLOCKED_EXACT.includes(p)) {
+    return new Response("注册已关闭", {
+      status: 403,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
+
   if (isProtectedPath(p)) {
     const expectedUser = env.BASIC_AUTH_USER || "";
     const expectedPass = env.BASIC_AUTH_PASS || "";
     if (!expectedUser || !expectedPass) {
-      return new Response("Basic Auth is not configured", {
+      return new Response("后台保护未配置", {
         status: 503,
-        headers: { "content-type": "text/plain; charset=utf-8" }
+        headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
       });
     }
-
     const gen = await gateGeneration(env);
-    let authed = false;
-    const header = request.headers.get("authorization") || "";
-    const m = header.match(/^Basic\s+(.+)$/i);
-    if (m) {
-      try {
-        const decoded = atob(m[1]);
-        const idx = decoded.indexOf(":");
-        const u = decoded.slice(0, idx);
-        const pw = decoded.slice(idx + 1);
-        authed = u === expectedUser && pw === expectedPass;
-      } catch (e) {}
-    }
-
-    if (!authed) return challenge(gen, true);
-
-    /* 退出后服务器会递增 gate_gen 并清掉 g_admin；即使浏览器还缓存着旧的
-       Basic 凭据，也要用新的 realm 重新质询一次，用户重新输入并通过后才发新门禁。 */
-    const gate = cookieGet(request, "g_admin");
-    const chal = cookieGet(request, "g_chal");
-    if (gate === gen) {
-      /* 已通过本轮验证 */
-    } else if (chal === gen) {
-      return nextWithCookies(next, [gateCookie(gen, 30 * 86400), clearCookie("g_chal")]);
-    } else {
-      return challenge(gen, true);
-    }
+    if (cookieGet(request, "g_admin") !== gen) return needGateResponse(p, url);
   }
 
   if (env.DB && request.method === "GET") {

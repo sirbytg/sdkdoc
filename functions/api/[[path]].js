@@ -46,13 +46,34 @@ function setCookie(token, maxAge) {
   return `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
-/* 退出登录：递增 Basic Auth 门禁代数，使旧 realm 的浏览器缓存失效，下次访问重新弹框验证 */
+/* 退出登录：递增门禁代数，使已发出的 g_admin 门禁 Cookie 立刻失效，必须重新验证 */
 async function bumpGateGeneration(d) {
   await d.prepare(`CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)`).run();
   await d.prepare(`INSERT OR IGNORE INTO settings(key,value) VALUES('gate_gen','1')`).run();
   await d.prepare(`UPDATE settings SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key='gate_gen'`).run();
   const row = await d.prepare(`SELECT value FROM settings WHERE key='gate_gen'`).first();
   return String((row && row.value) || "1");
+}
+
+/* 读取当前门禁代数（与 _middleware.js 保持一致） */
+async function readGateGeneration(d) {
+  await d.prepare(`CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)`).run();
+  await d.prepare(`INSERT OR IGNORE INTO settings(key,value) VALUES('gate_gen','1')`).run();
+  const row = await d.prepare(`SELECT value FROM settings WHERE key='gate_gen'`).first();
+  return String((row && row.value) || "1");
+}
+
+function gateCookie(gen, maxAge) {
+  return `g_admin=${encodeURIComponent(gen)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+
+/* 定长时间比较，避免按字符提前返回 */
+function safeEqual(a, b) {
+  const x = String(a), y = String(b);
+  if (x.length !== y.length) return false;
+  let diff = 0;
+  for (let i = 0; i < x.length; i++) diff |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return diff === 0;
 }
 
 function clientIP(req) {
@@ -364,6 +385,32 @@ export async function onRequest(context) {
     try { return await request.json(); } catch (e) { return {}; }
   };
 
+  /* ---- 安全门（第一道验证）：输入门禁账号密码，换取 g_admin Cookie ---- */
+  if (path === "/gate" && method === "GET") {
+    const gen = await readGateGeneration(d);
+    const passed = cookieGet(request, "g_admin") === gen;
+    return json({ passed });
+  }
+
+  if (path === "/gate" && method === "POST") {
+    const expectedUser = env.BASIC_AUTH_USER || "";
+    const expectedPass = env.BASIC_AUTH_PASS || "";
+    if (!expectedUser || !expectedPass) return bad("后台保护未配置", 503);
+
+    const fails = await d.prepare(`SELECT COUNT(*) AS c FROM visits WHERE path='gate-fail' AND ip=?1 AND ts>?2`)
+      .bind(ip, Date.now() - 600000).first();
+    if (fails && fails.c >= 10) return bad("尝试次数太多，请 10 分钟后再试", 429);
+
+    const { username, password } = await body();
+    const ok = safeEqual(String(username || "").trim(), expectedUser) && safeEqual(String(password || ""), expectedPass);
+    if (!ok) {
+      await d.prepare(`INSERT INTO visits(ts,path,ip) VALUES(?1,'gate-fail',?2)`).bind(Date.now(), ip).run();
+      return bad("门禁账号或密码不对", 401);
+    }
+    const gen = await readGateGeneration(d);
+    return json({ ok: true }, 200, { "set-cookie": gateCookie(gen, 30 * 86400) });
+  }
+
   /* ---- 注册已关闭：管理员由 D1 初始化或后台用户管理创建 ---- */
   if (path === "/register" && method === "POST") {
     return bad("注册已关闭；管理员由 D1 初始化或后台添加", 403);
@@ -407,7 +454,8 @@ export async function onRequest(context) {
     await bumpGateGeneration(d);
     const headers = new Headers({
       "content-type": "application/json; charset=utf-8",
-      "cache-control": "no-store"
+      "cache-control": "no-store",
+      "clear-site-data": '"cache", "storage"'
     });
     headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
     headers.append("Set-Cookie", "g_admin=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");

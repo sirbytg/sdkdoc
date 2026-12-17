@@ -29,6 +29,9 @@ button:disabled{opacity:.6}
 .msg.err{background:#fef3f2;color:#b42318;border:1px solid #fecdca}
 .msg.ok{background:#ecfdf3;color:#067647;border:1px solid #abefc6}
 .foot{margin-top:18px;display:flex;justify-content:space-between;font-size:13px;color:#98a2b3}
+.step{display:none}
+.step.on{display:block}
+.badge{display:inline-block;font-size:12px;color:#3b7bf0;background:#eaf1fe;border-radius:999px;padding:2px 10px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -38,25 +41,91 @@ button:disabled{opacity:.6}
 </div></header>
 
 <div class="box">
-  <h1>登录</h1>
-  <p class="sub">登录后可以管理内容、查看访问统计。</p>
-  <form id="f">
-    <label>用户名</label>
-    <input id="u" autocomplete="username" required>
-    <label>密码</label>
-    <input id="p" type="password" autocomplete="current-password" required>
-    <button id="go" type="submit">登录</button>
-  </form>
-  <div class="msg" id="msg"></div>
-  <div class="foot">
-    <a href="/account?forgot=1">忘记密码？</a>
+  <!-- 第一道：安全门禁 -->
+  <div class="step on" id="stepGate">
+    <span class="badge">第 1 步 / 共 2 步</span>
+    <h1>安全验证</h1>
+    <p class="sub">请输入后台门禁账号和密码，验证通过后才能进入登录。</p>
+    <form id="gf" autocomplete="off">
+      <label>门禁账号</label>
+      <input id="gu" autocomplete="off" required>
+      <label>门禁密码</label>
+      <input id="gp" type="password" autocomplete="off" required>
+      <button id="ggo" type="submit">验证并继续</button>
+    </form>
   </div>
+
+  <!-- 第二道：后台账号登录 -->
+  <div class="step" id="stepLogin">
+    <span class="badge">第 2 步 / 共 2 步</span>
+    <h1>登录</h1>
+    <p class="sub">登录后可以管理内容、查看访问统计。</p>
+    <form id="f">
+      <label>用户名</label>
+      <input id="u" autocomplete="username" required>
+      <label>密码</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+      <button id="go" type="submit">登录</button>
+    </form>
+    <div class="foot">
+      <a href="/account?forgot=1">忘记密码？</a>
+    </div>
+  </div>
+
+  <div class="msg" id="msg"></div>
 </div>
 
 <script>
 const $ = (id) => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+const next = (() => {
+  const n = qs.get("next") || "";
+  return /^\/(?!\/)/.test(n) && !n.startsWith("/login") ? n : "/admin";
+})();
+
 async function jr(r){ const t = await r.text(); try { return JSON.parse(t); } catch(e){ throw new Error("服务正在部署/切换中，刷新页面重试一次（HTTP " + r.status + "）"); } }
 function msg(t, k) { const e = $("msg"); e.className = "msg show " + (k || "err"); e.textContent = t; }
+function clearMsg() { const e = $("msg"); e.className = "msg"; e.textContent = ""; }
+function show(step) {
+  $("stepGate").className = "step" + (step === "gate" ? " on" : "");
+  $("stepLogin").className = "step" + (step === "login" ? " on" : "");
+  clearMsg();
+}
+
+async function checkGate() {
+  try {
+    const r = await fetch("/api/gate", { cache: "no-store" });
+    const j = await jr(r);
+    show(j && j.passed ? "login" : "gate");
+    if (qs.get("logout")) msg("已退出登录，请重新验证身份。", "ok");
+  } catch (e) {
+    show("gate");
+    msg(e.message);
+  }
+}
+
+/* 第一步：门禁验证 */
+$("gf").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("ggo").disabled = true;
+  try {
+    const r = await fetch("/api/gate", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ username: $("gu").value.trim(), password: $("gp").value })
+    });
+    const j = await jr(r);
+    if (!r.ok) throw new Error(j.error || "验证失败");
+    $("gp").value = "";
+    show("login");
+    msg("验证通过，请登录后台账号。", "ok");
+  } catch (err) {
+    msg(err.message);
+  } finally {
+    $("ggo").disabled = false;
+  }
+});
+
+/* 第二步：后台账号登录 */
 $("f").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("go").disabled = true;
@@ -66,15 +135,18 @@ $("f").addEventListener("submit", async (e) => {
       body: JSON.stringify({ username: $("u").value.trim(), password: $("p").value })
     });
     const j = await jr(r);
+    if (r.status === 401 && j && j.gate) { show("gate"); throw new Error("门禁已失效，请重新验证"); }
     if (!r.ok) throw new Error(j.error || "登录失败");
     msg("登录成功，正在跳转…", "ok");
-    location.href = "/admin";
+    location.href = next;
   } catch (err) {
     msg(err.message);
   } finally {
     $("go").disabled = false;
   }
 });
+
+checkGate();
 </script>
 </body>
 </html>
