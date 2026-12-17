@@ -116,7 +116,7 @@ $("save").addEventListener("click", async () => {
 $("out").addEventListener("click", async (e) => {
   e.preventDefault();
   await fetch("/api/logout", { method: "POST" });
-  location.href = "/";
+  location.href = "/login?logout=1";
 });
 </script>
 </body>

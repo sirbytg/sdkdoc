@@ -1,6 +1,8 @@
 /* 后台与 API 保护层：HTTP Basic Auth（账号密码存 Pages 密钥，不写前端）。
-   未配置 BASIC_AUTH_USER / BASIC_AUTH_PASS 时返回 503，避免裸奔。 */
+   未配置 BASIC_AUTH_USER / BASIC_AUTH_PASS 时返回 503，避免裸奔。
+   退出登录后轮换 realm，强制浏览器重新弹出 Basic Auth 验证。 */
 let ready = false;
+let gateReady = false;
 
 function isProtectedPath(pathname) {
   const exact = [
@@ -10,6 +12,62 @@ function isProtectedPath(pathname) {
     "/register", "/register.html"
   ];
   return exact.includes(pathname) || pathname === "/api" || pathname.startsWith("/api/");
+}
+
+function cookieGet(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const i = part.indexOf("=");
+    if (i > -1 && part.slice(0, i).trim() === name) return decodeURIComponent(part.slice(i + 1).trim());
+  }
+  return "";
+}
+
+function gateCookie(gen, maxAge) {
+  return `g_admin=${encodeURIComponent(gen)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+function challengeCookie(gen, maxAge) {
+  return `g_chal=${encodeURIComponent(gen)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
+}
+function clearCookie(name) {
+  return `${name}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
+async function gateGeneration(env) {
+  const d = env.DB;
+  if (!d) return "1";
+  try {
+    if (!gateReady) {
+      await d.prepare(`CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)`).run();
+      gateReady = true;
+    }
+    let row = await d.prepare(`SELECT value FROM settings WHERE key='gate_gen'`).first();
+    if (!row) {
+      await d.prepare(`INSERT OR IGNORE INTO settings(key,value) VALUES('gate_gen','1')`).run();
+      row = await d.prepare(`SELECT value FROM settings WHERE key='gate_gen'`).first();
+    }
+    return String((row && row.value) || "1");
+  } catch (e) {
+    return "1";
+  }
+}
+
+function challenge(gen, clearGate) {
+  const headers = new Headers({
+    "WWW-Authenticate": `Basic realm="admin-g${gen}", charset="UTF-8"`,
+    "content-type": "text/plain; charset=utf-8",
+    "cache-control": "no-store"
+  });
+  headers.append("Set-Cookie", challengeCookie(gen, 120));
+  if (clearGate) headers.append("Set-Cookie", clearCookie("g_admin"));
+  return new Response("Unauthorized", { status: 401, headers });
+}
+
+async function nextWithCookies(next, cookies) {
+  const res = await next();
+  const headers = new Headers(res.headers);
+  for (const c of cookies) headers.append("Set-Cookie", c);
+  return new Response(res.body, { status: res.status, statusText: res.statusText, headers });
 }
 
 export async function onRequest(context) {
@@ -27,6 +85,7 @@ export async function onRequest(context) {
       });
     }
 
+    const gen = await gateGeneration(env);
     let authed = false;
     const header = request.headers.get("authorization") || "";
     const m = header.match(/^Basic\s+(.+)$/i);
@@ -40,14 +99,18 @@ export async function onRequest(context) {
       } catch (e) {}
     }
 
-    if (!authed) {
-      return new Response("Unauthorized", {
-        status: 401,
-        headers: {
-          "WWW-Authenticate": 'Basic realm="admin", charset="UTF-8"',
-          "content-type": "text/plain; charset=utf-8"
-        }
-      });
+    if (!authed) return challenge(gen, true);
+
+    /* 退出后服务器会递增 gate_gen 并清掉 g_admin；即使浏览器还缓存着旧的
+       Basic 凭据，也要用新的 realm 重新质询一次，用户重新输入并通过后才发新门禁。 */
+    const gate = cookieGet(request, "g_admin");
+    const chal = cookieGet(request, "g_chal");
+    if (gate === gen) {
+      /* 已通过本轮验证 */
+    } else if (chal === gen) {
+      return nextWithCookies(next, [gateCookie(gen, 30 * 86400), clearCookie("g_chal")]);
+    } else {
+      return challenge(gen, true);
     }
   }
 

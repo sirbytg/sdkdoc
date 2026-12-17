@@ -46,6 +46,15 @@ function setCookie(token, maxAge) {
   return `${COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${maxAge}`;
 }
 
+/* 退出登录：递增 Basic Auth 门禁代数，使旧 realm 的浏览器缓存失效，下次访问重新弹框验证 */
+async function bumpGateGeneration(d) {
+  await d.prepare(`CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)`).run();
+  await d.prepare(`INSERT OR IGNORE INTO settings(key,value) VALUES('gate_gen','1')`).run();
+  await d.prepare(`UPDATE settings SET value = CAST(CAST(value AS INTEGER) + 1 AS TEXT) WHERE key='gate_gen'`).run();
+  const row = await d.prepare(`SELECT value FROM settings WHERE key='gate_gen'`).first();
+  return String((row && row.value) || "1");
+}
+
 function clientIP(req) {
   return req.headers.get("CF-Connecting-IP") || req.headers.get("x-forwarded-for") || "";
 }
@@ -395,7 +404,15 @@ export async function onRequest(context) {
   if (path === "/logout" && method === "POST") {
     const t = cookieGet(request, COOKIE);
     if (t) await d.prepare(`DELETE FROM sessions WHERE token=?1`).bind(t).run();
-    return json({ ok: true }, 200, { "set-cookie": `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0` });
+    await bumpGateGeneration(d);
+    const headers = new Headers({
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store"
+    });
+    headers.append("Set-Cookie", `${COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`);
+    headers.append("Set-Cookie", "g_admin=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    headers.append("Set-Cookie", "g_chal=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0");
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers });
   }
 
   /* ---- 我是谁 ---- */

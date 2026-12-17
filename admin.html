@@ -421,7 +421,7 @@ document.querySelectorAll(".tabs a[data-tab]").forEach(a => {
 $("out").addEventListener("click", async (e) => {
   e.preventDefault();
   await fetch("/api/logout", { method:"POST" });
-  location.href = "/";
+  location.href = "/login?logout=1";
 });
 </script>
 </body>
