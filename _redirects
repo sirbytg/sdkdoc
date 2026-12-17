@@ -1,7 +1,6 @@
-# 戒色网站 · Cloudflare Pages 路由规则
-#
-# 纯静态站，无前端路由，不需要 SPA 兜底。
-# 已删除的旧页面（/notes /ai /api /risk /road）301 回首页，避免旧外链 404。
+# 静态站 · Cloudflare Pages 路由规则
+# 最终方案：不公开上线后台，不提供在线登录/注册/账号/API。
+# 内容在本地或 GitHub 仓库编辑，经 GitHub → Cloudflare Pages 部署。
 
 /robots.txt      /robots.txt      200
 /sitemap.xml     /sitemap.xml     200
@@ -9,11 +8,20 @@
 
 # 清理 .html 后缀
 /index.html      /                301
-/admin.html      /admin           301
-/legal            /               301
-/legal.html       /               301
+
+# 已下线的后台与账号入口统一回首页
+/admin           /                301
+/admin.html      /                301
+/login           /                301
+/login.html      /                301
+/register        /                301
+/register.html   /                301
+/account         /                301
+/account.html    /                301
 
 # 旧页面收敛
+/legal           /                301
+/legal.html      /                301
 /notes           /                301
 /ai              /                301
 /risk            /                301
