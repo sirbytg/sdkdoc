@@ -3,7 +3,7 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "jiese-v38-basic-auth";
+var VERSION = "jiese-v39-reauth";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var NAV_TIMEOUT = 1200;
@@ -60,6 +60,11 @@ function save(url, res) {
   }).catch(function () {});
 }
 
+function isProtectedPath(pathname) {
+  return ["/admin", "/admin.html", "/login", "/login.html", "/account", "/account.html", "/register", "/register.html"].indexOf(pathname) > -1 ||
+    pathname === "/api" || pathname.indexOf("/api/") === 0;
+}
+
 function fetchFresh(url) {
   return fetch(url, { cache: "no-cache" }).then(function (res) {
     if (res && res.ok && res.type === "basic") save(url, res);
@@ -70,8 +75,11 @@ function fetchFresh(url) {
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET") return;
-  if (new URL(req.url).origin !== location.origin) return;
+  var reqUrl = new URL(req.url);
+  if (reqUrl.origin !== location.origin) return;
   if (req.headers.get("range")) return;
+  /* 后台、登录、账号和 API 不走 Service Worker 缓存，保证 Basic Auth 质询和 401 能直达浏览器 */
+  if (isProtectedPath(reqUrl.pathname)) return;
 
   var url = key(req.url);
 
