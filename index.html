@@ -93,6 +93,14 @@ main{padding:8px 0 60px}
 footer{border-top:1px solid var(--line);background:#fff}
 .fin{padding:26px 28px;display:flex;flex-wrap:wrap;gap:10px 22px;font-size:13px;color:var(--ink3)}
 .fin a:hover{color:var(--blue)}
+/* 资料下载 */
+.dl{max-width:880px;margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 30px;display:flex;align-items:center;gap:22px;flex-wrap:wrap;scroll-margin-top:80px}
+.dl-cover{flex:0 0 auto;width:56px;height:76px;border-radius:8px;background:linear-gradient(150deg,#4d8bff,#2a63d6);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;letter-spacing:1px;line-height:1.3;text-align:center;box-shadow:0 10px 20px -12px rgba(42,99,214,.85)}
+.dl-txt{flex:1 1 260px;min-width:0}
+.dl-txt h3{margin:0 0 6px;font-size:16.5px;font-weight:700;color:var(--ink)}
+.dl-txt p{margin:0;font-size:13.5px;line-height:1.8;color:var(--ink3)}
+.dl-btn{flex:0 0 auto;background:var(--blue);color:#fff;height:42px;padding:0 22px;box-shadow:0 10px 22px -12px rgba(42,99,214,.9)}
+.dl-btn:hover{background:var(--blue-d);transform:translateY(-2px)}
 
 @media (max-width:900px){
   .wrap{padding:0 16px}
@@ -113,6 +121,9 @@ footer{border-top:1px solid var(--line);background:#fff}
   .block{padding:16px 0 4px}
   .list a{font-size:14px}
   .fin{padding:22px 16px}
+  .dl{padding:18px;gap:14px}
+  .dl-cover{display:none}
+  .dl-btn{width:100%}
 }
 </style>
 </head>
@@ -122,7 +133,8 @@ footer{border-top:1px solid var(--line);background:#fff}
     <a class="logo" href="/" aria-label="戒色网站"><i>戒色</i></a>
     <nav>
       <a href="#g0">目录</a>
-      <a class="ghost" href="#book">简介</a>
+      <a href="#book">简介</a>
+      <a href="#dl">下载</a>
       <a class="ghost" href="/admin">管理</a>
     </nav>
   </div>
@@ -161,6 +173,14 @@ footer{border-top:1px solid var(--line);background:#fff}
         恣其情欲，则命同朝露也！
         <em>—— 孙思邈</em>
       </blockquote>
+    </section>
+    <section class="dl" id="dl">
+      <div class="dl-cover">寿康<br>宝鉴</div>
+      <div class="dl-txt">
+        <h3>《寿康宝鉴》（白话版）</h3>
+        <p>完整版 PDF · 3.1 MB · 手机电脑都能直接打开，也可下载保存</p>
+      </div>
+      <a class="btn dl-btn" href="/files/shoukang-baojian-baihua.pdf" download="寿康宝鉴（白话版）.pdf">下载 PDF</a>
     </section>
     <div class="grid">
     <section class="block" id="g0">

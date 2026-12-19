@@ -19,3 +19,7 @@
 
 /favicon.svg
   Cache-Control: public, max-age=604800
+
+# 资料下载（PDF）允许浏览器缓存一天，减少重复下载
+/files/*
+  Cache-Control: public, max-age=86400

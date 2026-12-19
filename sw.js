@@ -3,7 +3,7 @@
    - 首访必须联网，慢在跨境往返，这不是缓存能解决的。
    - 二次访问：1500ms 内拿到新页面就用新的；拿不到就返回缓存，后台继续更新。
    改版时把 VERSION 改一下，旧缓存会在激活时清掉。 */
-var VERSION = "jiese-v40-gate";
+var VERSION = "jiese-v41-files";
 var CACHE = VERSION;
 var TIMEOUT = 1500;
 var NAV_TIMEOUT = 1200;
@@ -80,6 +80,8 @@ self.addEventListener("fetch", function (e) {
   if (req.headers.get("range")) return;
   /* 后台、登录、账号和 API 不走 Service Worker 缓存，保证 Basic Auth 质询和 401 能直达浏览器 */
   if (isProtectedPath(reqUrl.pathname)) return;
+  /* 资料下载（PDF 等大文件）不接管，交给浏览器原生预览/下载 */
+  if (reqUrl.pathname.indexOf("/files/") === 0) return;
 
   var url = key(req.url);
 
