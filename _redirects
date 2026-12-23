@@ -22,3 +22,6 @@
 /ai.html         /                301
 /risk.html       /                301
 /road.html       /                301
+
+# 资料页短路由
+/shoukang-baojian  /shoukang-baojian.html  200
