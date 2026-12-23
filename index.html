@@ -82,8 +82,8 @@ main{padding:26px 0 60px}
 .intro p b{color:var(--ink);font-weight:700}
 .intro .lead{font-size:15.5px;line-height:1.8;color:var(--ink);font-weight:700}
 .intro .sign{margin:-8px 0 16px;font-size:13px;color:var(--ink3);text-align:right}
-.intro blockquote{margin:14px 0 0;padding:0;background:none;border:0;font-size:14.5px;line-height:1.95;color:var(--ink2)}
-.intro blockquote em{display:block;margin-top:6px;font-style:normal;font-size:13px;color:var(--ink3)}
+.intro blockquote{margin:14px 0 0;padding:0;background:none;border:0;font-size:14.5px;line-height:1.95;color:var(--ink2);display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 26px}
+.intro blockquote em{margin-left:auto;font-style:normal;font-size:13px;color:var(--ink3);white-space:nowrap}
 .intro p:last-child{margin-bottom:0}
 .block{padding:20px 0 6px;scroll-margin-top:80px;border-bottom:1px solid #f0f3f8}
 .block:last-child{border-bottom:0}
@@ -136,6 +136,8 @@ footer{border-top:1px solid var(--line);background:#fff}
   .dl{padding:18px;gap:14px}
   .dl-cover{display:none}
   .dl-btn{width:100%}
+  .intro blockquote{font-size:14px;gap:4px 16px}
+  .intro blockquote em{margin-left:0}
 }
 </style>
 </head>
@@ -169,9 +171,9 @@ footer{border-top:1px solid var(--line);background:#fff}
       <p>如果你伤得不深，这本书可以给你提供足够的警示，如果你伤得很深，这本书可以为你指明一条痊愈之路！</p>
       <p class="sign">—— 飞翔</p>
       <blockquote>
-        精少则病！<br>
-        欲固寿命之原，莫先于色欲之戒也！<br>
-        恣其情欲，则命同朝露也！
+        <span>精少则病！</span>
+        <span>欲固寿命之原，莫先于色欲之戒也！</span>
+        <span>恣其情欲，则命同朝露也！</span>
         <em>—— 孙思邈</em>
       </blockquote>
     </section>
